@@ -99,4 +99,105 @@ return [
         ],
     ],
 
+    // PortailChargeurs.dc.html
+    'portal' => [
+
+        // Onglet « Offres numériques » (tableau « digital ») ; « platform » = clé de config('oic.platforms').
+        'digital' => [
+            [
+                'sigle' => 'BSC',
+                'title' => 'Bordereau de Suivi des Cargaisons',
+                'since' => 'Arrimé au GUCE depuis le 18 septembre 2020',
+                'text' => 'Outil électronique de traçabilité des marchandises en provenance et à destination de la Côte d’Ivoire, qui facilite et anticipe la procédure de dédouanement.',
+                'points' => ['Collecte de données pour les statistiques d’import et d’export', 'Fenêtre « Navire-équipage » : sûreté et sécurité des marchandises et du navire', 'Obtention en ligne, 24h/7'],
+                'cta' => 'Accéder au BSC en ligne',
+                'platform' => 'bsc',
+            ],
+            [
+                'sigle' => 'DUT',
+                'title' => 'Document Unique de Transport',
+                'since' => 'En vigueur depuis le 1er juin 2018',
+                'text' => 'Outil de suivi du trafic routier de marchandises, il remplace la lettre de voiture nationale, internationale et la feuille de route.',
+                'points' => ['Traçabilité du voyage et matérialisation du contrat', 'Sécurisation des relations entre transporteur et affréteur', 'Statistiques sur le trafic de marchandises et de camions'],
+                'cta' => 'Éditer un DUT',
+                'platform' => 'dut',
+            ],
+            [
+                'sigle' => 'FRET',
+                'title' => 'Bourse de Fret électronique',
+                'since' => 'Projet de l’OIC',
+                'text' => 'Plateforme de mise en relation des chargeurs et des transporteurs routiers pour une gestion rationnelle du fret.',
+                'points' => ['Offres de fret et capacités de transport', 'Mise en relation chargeurs et transporteurs', '[Fonctionnalités détaillées à confirmer]'],
+                'cta' => 'Accéder à la Bourse de Fret',
+                'platform' => 'bourse_fret',
+            ],
+            [
+                'sigle' => 'GEO',
+                'title' => 'Géolocalisation des convois',
+                'since' => 'Suivi du transport routier',
+                'text' => 'Suivi en temps réel des camions de transport de marchandises sur le territoire ivoirien.',
+                'points' => ['Position de l’ensemble des camions du convoi', 'Historique des déplacements et points d’intérêt', 'Zones de geofencing et corridors'],
+                'cta' => 'Se connecter au suivi',
+                'platform' => 'geolocalisation',
+            ],
+        ],
+
+        // Onglet « Offres de terrain » (tableau « field »).
+        'field' => [
+            ['kind' => 'Infrastructure', 'title' => 'Parcs de stationnement des camions', 'text' => 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.', 'points' => ['Formalités avant le départ des camions', 'Espaces de repos pour les chauffeurs', 'Gardiennage 24h/24'], 'cta' => 'Voir sur la carte', 'route' => 'contact.map'],
+            ['kind' => 'Infrastructure', 'title' => 'Entrepôt réel sous douane', 'text' => 'Infrastructure d’appui au commerce pour les opérateurs économiques à l’import.', 'points' => ['Dédouanement fractionné des marchandises', 'Stockage de longue durée', 'Tarifs préférentiels'], 'cta' => 'Demander une réservation', 'route' => 'contact.index'],
+            ['kind' => 'Service', 'title' => 'Transit', 'text' => 'Facilite et sécurise le transfert et la mise en entrepôt des marchandises à l’import, conformément au régime douanier IM 7 (ex D11).', 'points' => ['Transfert sécurisé', 'Mise en entrepôt conforme'], 'cta' => 'Nous contacter', 'route' => 'contact.index'],
+            ['kind' => 'Service', 'title' => 'Escorte', 'text' => 'Suivi physique des véhicules de transport de marchandises, du départ à l’arrivée, avec la participation des forces de défense et de sécurité.', 'points' => ['Sur tout le territoire ivoirien', 'Couplée à la géolocalisation'], 'cta' => 'Demander une escorte', 'route' => 'contact.index'],
+            ['kind' => 'Adhésion', 'title' => 'Carte du chargeur', 'text' => 'Service d’adhésion qui identifie le chargeur auprès de l’OIC et facilite l’accès à ses services.', 'points' => ['[Modalités d’adhésion à confirmer]', 'Accès facilité aux offres'], 'cta' => 'Prendre rendez-vous', 'route' => 'contact.appointment'],
+        ],
+
+        // « Procédures et formulaires » (tableau « forms ») : liens vers le Centre de documentation.
+        'forms' => [
+            ['name' => 'Procédure d’obtention du BSC en ligne', 'format' => 'PDF'],
+            ['name' => 'Guide d’édition du Document Unique de Transport', 'format' => 'PDF'],
+            ['name' => 'Formulaire de demande d’escorte', 'format' => 'PDF'],
+            ['name' => 'Demande de stockage en entrepôt sous douane', 'format' => 'PDF'],
+            ['name' => 'Formulaire d’adhésion — carte du chargeur', 'format' => 'PDF'],
+        ],
+    ],
+
+    // Sysanev.dc.html — questions fréquentes (tableau « qs »).
+    'sysanev' => [
+        'faq' => [
+            ['q' => 'SYSANEV remplace-t-il le simulateur de coûts ?', 'a' => 'Oui. SYSANEV reprend la simulation du coût total d’une importation et y ajoute la prévision, l’évaluation des risques douaniers et l’optimisation.'],
+            ['q' => 'Qui peut utiliser SYSANEV ?', 'a' => 'Les importateurs, les commissionnaires en douane, les institutions publiques, les banques et les organes de régulation.'],
+            ['q' => 'Le service est-il payant ?', 'a' => '[Conditions d’accès et tarifs à confirmer par l’OIC.]'],
+            // La maquette cite aussi « (ISO 27701) » pour la protection des données personnelles : mention retirée,
+            // l’OIC n’étant certifié qu’ISO 9001 et ISO 27001 (AFNOR). À confirmer par l’OIC.
+            ['q' => 'Mes données sont-elles protégées ?', 'a' => 'Oui. SYSANEV relève de la politique de sécurité de l’information (ISO 27001) et de protection des données personnelles de l’OIC.'],
+        ],
+    ],
+
+    // Ticketing.dc.html — listes des champs « Service concerné » et « Type de demande ».
+    'ticketing' => [
+        'services' => ['BSC — Bordereau de Suivi des Cargaisons', 'DUT — Document Unique de Transport', 'SYSANEV', 'Bourse de Fret', 'Géolocalisation / escorte', 'Parcs de stationnement', 'Entrepôt sous douane', 'Autre'],
+        'kinds' => ['Demande d’information', 'Demande d’assistance', 'Réclamation', 'Suggestion'],
+        // Étapes de suivi d'un ticket (affichées quand le suivi réel sera branché).
+        'steps' => ['Reçu', 'En cours', 'Résolu', 'Clôturé'],
+    ],
+
+    // Seminaires.dc.html
+    'seminars' => [
+        // Sessions (tableau « list ») : dates et lieux à fournir par la DACCSL.
+        // « id » : identifiant transmis par le formulaire d'inscription (champ session_id).
+        'sessions' => [
+            ['id' => 'commerce-international-abidjan', 'month' => '[Mois]', 'day' => '[JJ]', 'kind' => 'Séminaire', 'place' => 'Abidjan', 'title' => 'Techniques du commerce international pour les chargeurs', 'audience' => 'Importateurs, exportateurs, transitaires'],
+            ['id' => 'bsc-dut-san-pedro', 'month' => '[Mois]', 'day' => '[JJ]', 'kind' => 'Atelier', 'place' => 'San Pedro', 'title' => 'Maîtriser le BSC en ligne et le DUT', 'audience' => 'Chargeurs, commissionnaires en douane'],
+            ['id' => 'sysanev-abidjan', 'month' => '[Mois]', 'day' => '[JJ]', 'kind' => 'Atelier', 'place' => 'Abidjan', 'title' => 'Anticiper ses coûts d’importation avec SYSANEV', 'audience' => 'Importateurs, banques'],
+            ['id' => 'logistique-durable-bouake', 'month' => '[Mois]', 'day' => '[JJ]', 'kind' => 'Colloque', 'place' => 'Bouaké', 'title' => 'Logistique durable et responsabilité sociétale', 'audience' => 'Acteurs de la chaîne logistique'],
+        ],
+        'profiles' => ['Importateur', 'Exportateur', 'Transitaire', 'Commissionnaire en douane', 'Transporteur', 'Autre'],
+        // « Supports à télécharger » : liens vers le Centre de documentation.
+        'materials' => [
+            ['format' => 'PDF', 'name' => '[Support de formation — commerce international]'],
+            ['format' => 'PDF', 'name' => '[Support de formation — BSC et DUT]'],
+            ['format' => 'PDF', 'name' => '[Support — sensibilisation RSE des chauffeurs]'],
+        ],
+    ],
+
 ];

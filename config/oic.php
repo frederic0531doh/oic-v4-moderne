@@ -36,6 +36,8 @@ return [
         'sysanev' => env('OIC_URL_SYSANEV', '#'),
         'bourse_fret' => env('OIC_URL_BOURSE_FRET', '#'),
         'observatoire' => env('OIC_URL_OBSERVATOIRE', '#'),
+        // Ajout (Portail Chargeurs) : suivi des convois par géolocalisation.
+        'geolocalisation' => env('OIC_URL_GEOLOCALISATION', '#'),
     ],
 
     // Sections de la page « Informations légales » (route legal/{section?}).

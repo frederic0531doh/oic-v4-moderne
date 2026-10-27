@@ -1,3 +1,9 @@
+/* OIC — version moderne : jetons, composants, thème moderne, puis styles des pages */
+@import './oic/tokens.css';
+@import './oic/components.css';
+@import './oic/theme-moderne.css';
+@import './oic/pages/index.css';
+
 @import 'tailwindcss';
 
 @import 'tw-animate-css';

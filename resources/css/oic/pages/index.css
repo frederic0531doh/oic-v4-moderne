@@ -1,0 +1,4 @@
+/* OIC — styles propres aux pages et aux éléments communs (blocs <helmet><style> des écrans).
+   Ajouter ici un @import par page intégrée : @import './missions.css'; */
+@import './commun.css';
+@import './accueil.css';

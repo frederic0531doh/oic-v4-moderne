@@ -1,0 +1,121 @@
+/* OIC — Accueil moderne : bloc <helmet><style> de docs/oic/maquette/AccueilModerne.dc.html, valeurs identiques.
+   Différences avec la source :
+   - « body{margin:0;background:#FFFFFF} » non repris (déjà assuré par le layout / Tailwind) ;
+   - « .lg » non repris : déjà dans commun.css (.lg .lg-m, mêmes valeurs) ;
+   - « a{…} » ramené à :where(.mx) a pour garder la spécificité d'origine (0,0,1) sans toucher au reste du site ;
+   - les ajouts hors maquette sont signalés par « Ajout ». */
+
+:where(.mx) a{color:#065495}:where(.mx) a:hover{color:#043F70}
+.mx{--nuit:#061A33;--nuit-2:#0B2A52;--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.16)}
+.mx *{box-sizing:border-box}
+.mx-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mx-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+/* Hero */
+.mx-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease}
+.mx-hero-img.on{opacity:1;animation:mxKen 9s ease-out forwards}
+@keyframes mxKen{from{transform:scale(1.12)}to{transform:scale(1)}}
+.mx-htxt{position:absolute;left:0;top:0;right:0;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s}
+.mx-htxt.on{opacity:1;transform:none;pointer-events:auto;animation:mxUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mxUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.mx-route{stroke-dasharray:6 14;animation:mxDash 2.4s linear infinite}
+.mx-route.slow{animation-duration:4s}
+@keyframes mxDash{to{stroke-dashoffset:-200}}
+.mx-bar{position:relative;flex:1 1 0;height:4px;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;cursor:pointer}
+.mx-bar::before{content:"";position:absolute;inset:-14px 0}
+.mx-bar span{position:absolute;inset:0;width:0;background:#F27E2F}
+.mx-bar.done span{width:100%}
+.mx-bar.on span{animation:mxFill 6s linear forwards}
+@keyframes mxFill{from{width:0}to{width:100%}}
+.mx-nav a.mx-link{color:#FFFFFF;text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px;position:relative}
+.mx-nav a.mx-link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#F27E2F;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.mx-nav a.mx-link:hover::after,.mx-nav a.mx-link.on::after,.mx-item:focus-within a.mx-link::after{transform:scaleX(1)}
+.mx-nav a.mx-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.mx-chev{opacity:.85;transition:transform .3s}
+.mx-item{position:relative}
+.mx-item:hover .mx-chev,.mx-item:focus-within .mx-chev{transform:rotate(180deg)}
+.mx-panel{display:none;position:absolute;left:-20px;top:100%;z-index:30;width:560px;padding:16px;border-radius:22px;background:#FFFFFF;box-shadow:0 30px 60px rgba(0,0,0,.35);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mx-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.mx-item:hover .mx-panel,.mx-item:focus-within .mx-panel{display:grid;animation:mxPanel .25s ease-out}
+@keyframes mxPanel{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mx-sub{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#061A33;transition:background .2s}
+.mx-sub:hover{background:#F2F6FB;color:#061A33}
+.mx-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.mx-btn svg{transition:transform .25s}
+.mx-btn:hover svg{transform:translateX(4px)}
+.mx-btn--accent{background:#F27E2F;color:#FFFFFF}
+.mx-btn--accent:hover{color:#FFFFFF;transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,126,47,.45)}
+.mx-btn--glass{background:rgba(255,255,255,.1);color:#FFFFFF;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.mx-btn--glass:hover{color:#FFFFFF;background:rgba(255,255,255,.2)}
+.mx-btn--blue{background:#065495;color:#FFFFFF}
+.mx-btn--blue:hover{color:#FFFFFF;background:#043F70;transform:translateY(-2px);box-shadow:0 12px 28px rgba(6,84,149,.35)}
+.mx-btn--line{border:1.5px solid #065495;color:#065495}
+.mx-btn--line:hover{background:#E6EEF5;color:#043F70}
+.mx-tab{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:transparent;color:#BDC8DC;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.mx-tab.on{background:#FFFFFF;color:#061A33}
+.mx-input{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(6,26,51,.45);color:#FFFFFF;font:500 16px Montserrat,sans-serif;outline:none}
+.mx-input::placeholder{color:#9FB0C9}
+.mx-input:focus{border-color:#F27E2F;box-shadow:0 0 0 3px rgba(242,126,47,.3)}
+.mx-pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#46A24B;flex:none}
+.mx-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#46A24B;animation:mxPing 1.8s ease-out infinite}
+@keyframes mxPing{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+/* Ticker */
+.mx-ticker{display:flex;width:max-content;animation:mxMarq 38s linear infinite}
+.mx-ticker:hover{animation-play-state:paused}
+@keyframes mxMarq{to{transform:translateX(-50%)}}
+/* Cards */
+.mx-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:#FFFFFF;border:1px solid #DCE5EF;text-decoration:none;color:#1F2A37;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.mx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#065495,#46A24B 55%,#F27E2F);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.mx-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(6,84,149,.16);border-color:transparent;color:#1F2A37}
+.mx-card:hover::before{opacity:1}
+.mx-card .mx-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#E6EEF5;color:#065495;transition:background .35s,color .35s,transform .35s}
+.mx-card:hover .mx-ico{background:#065495;color:#FFFFFF;transform:rotate(-6deg)}
+.mx-card .mx-go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:600;font-size:15px;color:#065495}
+.mx-card .mx-go svg{transition:transform .3s}
+.mx-card:hover .mx-go svg{transform:translateX(6px)}
+.mx-chart i{display:block;flex:1 1 0;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#065495,#5FA8E8);transform-origin:bottom;animation:mxGrow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.mx-chart i.hi{background:linear-gradient(to top,#F27E2F,#FFB37A)}
+@keyframes mxGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.mx-news{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#FFFFFF;border:1px solid #DCE5EF;text-decoration:none;color:#1F2A37;transition:transform .35s,box-shadow .35s}
+.mx-news:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(6,84,149,.14);color:#1F2A37}
+.mx-news .mx-ph{height:220px;overflow:hidden}
+.mx-news img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mx-news:hover img{transform:scale(1.07)}
+.mx-glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mx-hub{animation:mxHub 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mxHub{50%{transform:scale(1.25)}}
+.mx-ring{transform-box:fill-box;transform-origin:center;animation:mxRing 2.6s ease-out infinite}
+@keyframes mxRing{from{transform:scale(.6);opacity:.8}to{transform:scale(2.6);opacity:0}}
+.mx a:focus-visible,.mx button:focus-visible,.mx input:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+@supports (animation-timeline: view()){
+  .rv{animation:mxRv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  @keyframes mxRv{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
+}
+@media (prefers-reduced-motion: reduce){
+  .mx *,.mx *::before,.mx *::after{animation:none !important;transition:none !important}
+  .mx-hero-img.on,.mx-htxt.on{opacity:1}
+}
+@media (max-width: 900px){
+  .mx-navlinks{display:none !important}
+  .mx-h1{font-size:44px !important;line-height:48px !important}
+  .mx-bento{grid-template-columns:1fr !important}
+  .mx-bento > *{grid-column:auto !important;grid-row:auto !important}
+}
+
+/* Ajout : pause du défilement des diapositives au survol et à la navigation clavier dans le bandeau
+   (la diapositive suivante est déclenchée par la fin de la barre de progression, voir home.blade.php). */
+.mx-hero:hover .mx-bar.on span,.mx-hero:has(:focus-visible) .mx-bar.on span{animation-play-state:paused}
+
+/* Ajout : sous-menus du menu flottant pilotés par Alpine (ouverture au toucher, fermeture par Échap). */
+.mx-item.is-open .mx-panel{display:grid;animation:mxPanel .25s ease-out}
+.mx-item.is-open a.mx-link::after{transform:scaleX(1)}
+.mx-item.is-open .mx-chev{transform:rotate(180deg)}
+.mx-item.is-closed .mx-panel{display:none}
+.mx-item.is-closed .mx-chev{transform:none}
+
+/* Ajout : menu en accordéon (classes .hdm-* de commun.css) affiché quand les liens du menu flottant
+   sont masqués, c'est-à-dire sous 900 px comme dans la maquette. */
+@media (min-width: 901px){.mx-nav .hdm-m{display:none !important}}
+.mx-nav .hdm-mobile{border-radius:0 0 22px 22px}
+
+/* Ajout : points mobiles du schéma réseau (animation SVG <animateMotion>, non arrêtée par la règle CSS ci-dessus). */
+@media (prefers-reduced-motion: reduce){.mx-mover{display:none}}

@@ -1,6 +1,6 @@
 {{--
     En-tête de la version moderne — bloc v-moderne de docs/oic/maquette/Header.dc.html.
-    Prop « active » : libellé complet de la rubrique (« À propos », « Services »,
+    Prop « active » : libellé français complet de la rubrique, traduit comme le menu (« À propos », « Services »,
     « Données & Statistiques », « Ressources », « Contact & Support », « Accueil » ou « Aucun »).
     Menu : config('oic.menu'). Sans JavaScript, les sous-menus s'ouvrent au survol et au focus (CSS) ;
     les attributs Alpine (x-data…) ajoutent l'ouverture au toucher, aria-expanded et la fermeture
@@ -14,14 +14,15 @@
             'label' => $child['label'],
             'description' => $child['description'] ?? null,
             'href' => route($child['route']),
-            'current' => request()->routeIs($child['route']),
+            'current' => request()->routeIs($child['route'], 'en.'.$child['route']),
         ])->all();
 
         return [
             'label' => $item['short'] ?? $item['label'],
             'href' => $children ? $children[0]['href'] : route($item['route']),
             'children' => $children,
-            'on' => $item['label'] === $active,
+            // Libellés du menu traduits avec la configuration (Localization::translateConfig()) : « active » aussi.
+            'on' => $item['label'] === __($active),
         ];
     });
     $contact = config('oic.contact');

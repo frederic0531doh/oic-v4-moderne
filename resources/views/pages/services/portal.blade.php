@@ -6,28 +6,28 @@
 --}}
 @extends('layouts.oic-moderne')
 
-@section('title', 'Portail Chargeurs')
-@section('description', 'Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors.')
+@section('title', __('Portail Chargeurs'))
+@section('description', __('Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors.'))
 
 @section('content')
 <div class="svc" style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
     <x-oic.page-head
-        crumb="Services"
-        title="Portail Chargeurs"
-        lead="Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors."
+        :crumb="__('Services')"
+        :title="__('Portail Chargeurs')"
+        :lead="__('Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors.')"
         :image="asset('images/oic/photos/autoroute-camions.jpg')"
     />
 
     <section style="padding: 56px 24px 80px;">
         <div x-data="oicTabs('num', ['num', 'ter'], 'pc')" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
-            <div role="tablist" aria-label="Type d’offre" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--surface-alt); align-self: flex-start;">
+            <div role="tablist" aria-label="{{ __('Type d’offre') }}" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--surface-alt); align-self: flex-start;">
                 @foreach (['num' => 'Offres numériques', 'ter' => 'Offres de terrain'] as $key => $label)
                     <button type="button" role="tab" id="pc-tab-{{ $key }}" aria-controls="pc-panel-{{ $key }}"
                             @class(['button', 'svc-tab', 'on' => $key === 'num']) :class="{ on: tab === '{{ $key }}' }"
                             aria-selected="{{ $key === 'num' ? 'true' : 'false' }}" :aria-selected="tab === '{{ $key }}' ? 'true' : 'false'"
                             tabindex="{{ $key === 'num' ? '0' : '-1' }}" :tabindex="tab === '{{ $key }}' ? '0' : '-1'"
                             @click="pick('{{ $key }}')" @keydown.right.prevent="move(1)" @keydown.left.prevent="move(-1)"
-                            @keydown.home.prevent="pick(keys[0], true)" @keydown.end.prevent="pick(keys[keys.length - 1], true)">{{ $label }}</button>
+                            @keydown.home.prevent="pick(keys[0], true)" @keydown.end.prevent="pick(keys[keys.length - 1], true)">{{ __($label) }}</button>
                 @endforeach
             </div>
 
@@ -51,7 +51,7 @@
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;">
                             {{-- Plateforme externe : URL dans config('oic.platforms') (« # » tant que l'OIC ne l'a pas fournie). --}}
                             <a href="{{ $o['href'] }}" @if ($isExternal) target="_blank" rel="noopener" @endif class="oic-btn oic-btn--primary oic-btn--sm button">{{ $o['cta'] }} <span aria-hidden="true">↗</span>@if ($isExternal)<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
-                            <a href="{{ route('resources.faq') }}" class="oic-btn oic-btn--ghost oic-btn--sm button">Guide et procédure<span class="oic-sr"> : {{ $o['title'] }}</span></a>
+                            <a href="{{ route('resources.faq') }}" class="oic-btn oic-btn--ghost oic-btn--sm button">{{ __('Guide et procédure') }}<span class="oic-sr"> : {{ $o['title'] }}</span></a>
                         </div>
                     </article>
                 @endforeach
@@ -81,22 +81,22 @@
     <section style="padding: 72px 24px; background: var(--surface-alt);">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px;">
             <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
-                <x-oic.section-title strong="Procédures" light="et formulaires" />
+                <x-oic.section-title :strong="__('Procédures')" :light="__('et formulaires')" />
                 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
                     @foreach ($forms as $f)
                         <li style="display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 18px; background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border);">
                             <span class="small" style="color: var(--ink);">{{ $f['name'] }}</span>
                             {{-- Fichiers à fournir par l'OIC : le lien mène au Centre de documentation. --}}
-                            <a href="{{ route('resources.docs') }}" class="caption" style="color: var(--bleu); white-space: nowrap;">{{ $f['format'] }} · Télécharger<span class="oic-sr"> : {{ $f['name'] }}</span></a>
+                            <a href="{{ route('resources.docs') }}" class="caption" style="color: var(--bleu); white-space: nowrap;">{{ $f['format'] }} · {{ __('Télécharger') }}<span class="oic-sr"> : {{ $f['name'] }}</span></a>
                         </li>
                     @endforeach
                 </ul>
             </div>
             <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
-                <x-oic.notice title="Une difficulté sur une plateforme ?">Créez un ticket : notre centre de services vous répond et suit votre demande jusqu’à sa résolution.</x-oic.notice>
+                <x-oic.notice :title="__('Une difficulté sur une plateforme ?')">{{ __('Créez un ticket : notre centre de services vous répond et suit votre demande jusqu’à sa résolution.') }}</x-oic.notice>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                    <a href="{{ route('services.ticketing') }}" class="oic-btn oic-btn--primary oic-btn--md button">Créer un ticket</a>
-                    <a href="{{ route('contact.map') }}" class="oic-btn oic-btn--secondary oic-btn--md button">Trouver une antenne</a>
+                    <a href="{{ route('services.ticketing') }}" class="oic-btn oic-btn--primary oic-btn--md button">{{ __('Créer un ticket') }}</a>
+                    <a href="{{ route('contact.map') }}" class="oic-btn oic-btn--secondary oic-btn--md button">{{ __('Trouver une antenne') }}</a>
                 </div>
             </div>
         </div>

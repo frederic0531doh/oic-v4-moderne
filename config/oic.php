@@ -29,14 +29,20 @@ return [
         'email' => 'info@oic.ci',
     ],
 
-    // Plateformes externes : URL réelles à fournir par l'OIC (« # » tant qu'inconnues).
+    // Destinataire des alertes « nouvelle demande » (formulaires du site), repris de la v3. À défaut : contact.email.
+    'forms_recipient' => env('OIC_FORMS_RECIPIENT'),
+
+    // Plateformes externes. Valeurs par défaut : URL de la v3 (oic-v3/config/oic.php, « platforms ») ;
+    // chacune peut être remplacée par sa variable OIC_URL_* (« # » tant que l'OIC n'a pas fourni l'adresse).
     'platforms' => [
-        'bsc' => env('OIC_URL_BSC', '#'),
-        'dut' => env('OIC_URL_DUT', '#'),
+        'bsc' => env('OIC_URL_BSC', 'https://bsci.sgs.com/Pages/Public/Default.aspx'),
+        'dut' => env('OIC_URL_DUT', 'https://dut-oic.ci/themes.g5plus.net/mowasalat/home-02/index.html'),
+        // La v3 n'a pas encore d'adresse pour SYSANEV.
         'sysanev' => env('OIC_URL_SYSANEV', '#'),
-        'bourse_fret' => env('OIC_URL_BOURSE_FRET', '#'),
+        'bourse_fret' => env('OIC_URL_BOURSE_FRET', 'https://www.boursedefret.ci/'),
+        // La v3 n'a pas encore d'adresse pour l'Observatoire.
         'observatoire' => env('OIC_URL_OBSERVATOIRE', '#'),
-        // Ajout (Portail Chargeurs) : suivi des convois par géolocalisation.
+        // Ajout (Portail Chargeurs) : suivi des convois par géolocalisation (pas d'adresse dans la v3).
         'geolocalisation' => env('OIC_URL_GEOLOCALISATION', '#'),
     ],
 

@@ -7,6 +7,12 @@ use Laravel\Fortify\Features;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Chaque test part du contenu initial du site (compte admin, implantations, actualités, séminaires),
+     * comme dans la v3 (database/seeders/DatabaseSeeder.php).
+     */
+    protected bool $seed = true;
+
     protected function skipUnlessFortifyHas(string $feature, ?string $message = null): void
     {
         if (! Features::enabled($feature)) {

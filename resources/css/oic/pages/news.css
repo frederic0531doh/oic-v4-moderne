@@ -1,0 +1,45 @@
+/* OIC — Actualités, Article et Hommage à M. Issoufou SIDIBÉ.
+   Sources : Actualites.dc.html, Article.dc.html, ArticleHommage.dc.html.
+   Valeurs reprises à l'identique des blocs <helmet><style> et des styles calculés par renderVals().
+   Les ajouts hors maquette sont signalés par « Ajout ». */
+
+/* <helmet> commun : couleur des liens (les styles inline de la maquette priment). */
+.nw a:not(.oic-btn){color:#065495}
+.nw a:not(.oic-btn):hover{color:#043F70}
+/* Ajout : le bloc « À la une » est un lien entier, en texte clair (styles inline de la maquette). */
+.nw a.nw-featured,.nw a.nw-featured:hover{color:var(--on-inverse)}
+
+/* Actualités : filtres en pastille (.rs-filter, resources.css) posés sur des liens : couleurs de renderVals() rétablies. */
+.nw a.rs-filter{color:var(--bleu-nuit)}
+.nw a.rs-filter.on{color:var(--on-inverse)}
+
+/* Actualités : pagination (styles inline de la maquette ; la page courante est pleine). */
+.nw-page{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);text-decoration:none}
+.nw a.nw-page[aria-current="page"]{border:0;background:var(--bleu);color:var(--on-inverse)}
+.nw-page--next{width:auto;padding:0 16px;border-radius:999px}
+
+/* ===== Hommage (ArticleHommage.dc.html, <helmet>) ===== */
+.ah-in{animation:ahUp 1s cubic-bezier(.2,.7,.2,1) both}
+.ah-in2{animation:ahUp 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ahUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ah-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px}
+.ah-tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:#E6EEF5;cursor:zoom-in}
+.ah-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.ah-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,46,.45),transparent 50%);opacity:0;transition:opacity .35s}
+.ah-tile:hover img,.ah-tile:focus-visible img{transform:scale(1.06)}
+.ah-tile:hover::after,.ah-tile:focus-visible::after{opacity:1}
+.ah-tile:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+.ah-wide{grid-column:span 2;grid-row:span 2}
+.ah-tall{grid-row:span 2}
+.ah-lb{position:fixed;inset:0;z-index:100;background:rgba(6,14,26,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;animation:ahFade .25s ease-out}
+@keyframes ahFade{from{opacity:0}to{opacity:1}}
+.ah-lb img{max-width:min(1200px,92vw);max-height:78vh;border-radius:12px;display:block;animation:ahZoom .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes ahZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ah-lbtn{min-width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#FFFFFF;font:600 15px Montserrat,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;cursor:pointer;transition:background .2s}
+.ah-lbtn:hover{background:rgba(255,255,255,.2)}
+.ah-lbtn:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+.th-moderne .ah-title{letter-spacing:-0.02em}
+@media (max-width: 900px){.ah-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.ah-photo{display:none !important}}
+/* Ajout : titre réduit sur petit écran (la maquette ne définit pas de version mobile). */
+@media (max-width: 640px){.ah-title{font-size:38px !important;line-height:44px !important}}
+@media (prefers-reduced-motion: reduce){.ah-in,.ah-in2,.ah-lb,.ah-lb img{animation:none}.ah-tile img{transition:none}}

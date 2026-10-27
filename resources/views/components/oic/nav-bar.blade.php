@@ -12,12 +12,12 @@
     <div class="oic-mh__inner">
         <a class="oic-mh__logo" href="{{ $homeHref }}">
             @if ($logoSrc)
-                <img src="{{ $logoSrc }}" alt="Office Ivoirien des Chargeurs — accueil">
+                <img src="{{ $logoSrc }}" alt="{{ __('Office Ivoirien des Chargeurs — accueil') }}">
             @else
                 <span class="h3">OIC</span>
             @endif
         </a>
-        <nav class="oic-mh__nav" :class="{ 'is-open': mobile }" aria-label="Menu principal">
+        <nav class="oic-mh__nav" :class="{ 'is-open': mobile }" aria-label="{{ __('Menu principal') }}">
             <ul class="oic-mh__list">
                 @foreach ($items as $i => $item)
                     @php
@@ -76,9 +76,9 @@
             </ul>
         </nav>
         <div class="oic-mh__tools">
-            <button class="oic-mh__icon-btn" aria-label="Rechercher" type="button"><x-oic.icon name="search" :size="20" /></button>
+            <button class="oic-mh__icon-btn" aria-label="{{ __('Rechercher') }}" type="button"><x-oic.icon name="search" :size="20" /></button>
             @if ($lang)
-                <div class="oic-mh__lang caption" role="group" aria-label="Langue">
+                <div class="oic-mh__lang caption" role="group" aria-label="{{ __('Langue') }}">
                     @foreach (['FR', 'EN'] as $code)
                         <a href="#" @if ($lang === $code) aria-current="true" @endif>{{ $code }}</a>
                     @endforeach
@@ -87,7 +87,7 @@
             @if ($cta)
                 <x-oic.button variant="primary" size="sm" :href="$cta['href'] ?? '#'" :external="! empty($cta['external'])" class="oic-mh__cta">{{ $cta['label'] }}</x-oic.button>
             @endif
-            <button class="oic-mh__burger oic-mh__icon-btn" aria-expanded="false" :aria-expanded="mobile ? 'true' : 'false'" aria-label="Menu" type="button" @click="mobile = ! mobile"><x-oic.icon name="menu" :size="22" /></button>
+            <button class="oic-mh__burger oic-mh__icon-btn" aria-expanded="false" :aria-expanded="mobile ? 'true' : 'false'" aria-label="{{ __('Menu') }}" type="button" @click="mobile = ! mobile"><x-oic.icon name="menu" :size="22" /></button>
         </div>
     </div>
 </header>

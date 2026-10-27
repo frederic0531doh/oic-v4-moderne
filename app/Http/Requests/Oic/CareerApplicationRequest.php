@@ -2,16 +2,23 @@
 
 namespace App\Http\Requests\Oic;
 
-/** Candidature (Recrutement.dc.html). */
+use Illuminate\Validation\Rule;
+
+/**
+ * Candidature (Recrutement.dc.html). Règles reprises de la v3 (StoreJobApplicationRequest) :
+ * CV obligatoire, lettre facultative, en PDF de 5 Mo maximum ; domaine et contrat parmi les listes de la page.
+ */
 class CareerApplicationRequest extends OicFormRequest
 {
     protected function fieldRules(): array
     {
+        $content = config('oic-content.careers');
+
         return [
-            'nom' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:160'],
-            'domaine' => ['nullable', 'string', 'max:120'],
-            'contrat' => ['nullable', 'string', 'max:80'],
+            'nom' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:190'],
+            'domaine' => ['nullable', Rule::in($content['domains'] ?? [])],
+            'contrat' => ['nullable', Rule::in($content['contracts'] ?? [])],
             'cv' => ['required', 'file', 'mimes:pdf', 'max:5120'],
             'lettre' => ['nullable', 'file', 'mimes:pdf', 'max:5120'],
         ];

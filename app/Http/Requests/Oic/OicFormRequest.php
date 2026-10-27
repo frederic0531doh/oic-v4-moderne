@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests\Oic;
 
+use App\Support\Localization;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Base des formulaires publics du site oic.ci : messages en français et champ anti-robot.
+ * En anglais (/en), les messages et noms de champs viennent de lang/en/validation.php (repris de la v3)
+ * et des messages anglais de Laravel : les textes français ci-dessous ne s'appliquent qu'au français.
  *
  * Le champ piège « site_web » est masqué dans les formulaires (voir <x-oic.honeypot />) :
  * il doit rester vide.
@@ -49,7 +52,7 @@ abstract class OicFormRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return $this->fieldAttributes();
+        return Localization::isDefault() ? $this->fieldAttributes() : [];
     }
 
     /**
@@ -57,6 +60,10 @@ abstract class OicFormRequest extends FormRequest
      */
     public function messages(): array
     {
+        if (! Localization::isDefault()) {
+            return [];
+        }
+
         return [
             'required' => 'Le champ « :attribute » est obligatoire.',
             'accepted' => 'Vous devez accepter le traitement de vos données pour envoyer ce formulaire.',
@@ -73,6 +80,7 @@ abstract class OicFormRequest extends FormRequest
             'date' => 'Saisissez une date valide pour « :attribute ».',
             'after_or_equal' => 'Choisissez une date à partir d’aujourd’hui.',
             'boolean' => 'La valeur du champ « :attribute » n’est pas valide.',
+            'in' => 'Choisissez une valeur de la liste pour « :attribute ».',
             self::HONEYPOT.'.prohibited' => 'Votre envoi n’a pas pu être traité.',
         ];
     }

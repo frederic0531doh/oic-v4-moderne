@@ -21,7 +21,11 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // DÉSACTIVÉ : aucune route Fortify (/login, /logout, /register, /forgot-password,
+        // /reset-password, /email/verify, /user/confirm-password, /two-factor-challenge,
+        // /user/two-factor-*, passkeys…). La connexion se fait par /admin/connexion.
+        // Pour réactiver le kit : supprimer cette ligne (et voir config/fortify.php).
+        Fortify::ignoreRoutes();
     }
 
     /**

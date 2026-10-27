@@ -1,0 +1,18 @@
+/* OIC — rubrique « Données & Statistiques » : Indicateurs clés, Observatoire logistique.
+   Sources : Indicateurs.dc.html, Observatoire.dc.html.
+   Valeurs reprises à l'identique des blocs <helmet><style> et des styles calculés par renderVals(). */
+
+/* <helmet> commun : couleur des liens (les styles inline de la maquette priment). */
+.dt a:not(.oic-btn){color:#065495}
+.dt a:not(.oic-btn):hover{color:#043F70}
+
+/* Indicateurs : onglets en pastille (renderVals() : « on » / « off »). */
+.dt-tab{border:0;cursor:pointer;padding:10px 20px;border-radius:999px;background:transparent;color:var(--bleu-nuit)}
+.dt-tab.on{background:var(--bleu);color:var(--on-inverse)}
+
+/* Indicateurs : panneau d'un mode de transport (la mise en page est en classe pour laisser x-show piloter l'affichage). */
+.dt-panel{display:flex;flex-direction:column;gap:28px}
+
+/* Observatoire : sources de données (services de l'OIC en bleu, partenaires en bleu brume). */
+.dt-source{padding:8px 14px;border-radius:var(--radius-pill);background:var(--bleu-brume);color:var(--bleu-nuit)}
+.dt-source.is-internal{background:var(--bleu);color:var(--on-inverse)}

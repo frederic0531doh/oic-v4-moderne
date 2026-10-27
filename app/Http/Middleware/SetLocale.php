@@ -2,24 +2,28 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Localization;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Applique la langue choisie avec le sélecteur FR | EN (stockée en session),
- * le français par défaut (config('oic.default_locale')).
+ * Langue de la requête (comme dans la v3) : anglais sous /en, français ailleurs.
+ * Traduit aussi les contenus de config/oic.php et config/oic-content.php.
+ *
+ * Paramètre facultatif « fr » (alias locale.default, groupe /admin) : impose le français,
+ * quelle que soit l'adresse ou la page visitée avant.
  */
 class SetLocale
 {
-    public function handle(Request $request, Closure $next): Response
+    /**
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next, ?string $force = null): Response
     {
-        /** @var array<int, string> $locales */
-        $locales = config('oic.locales', ['fr', 'en']);
-        $default = (string) config('oic.default_locale', 'fr');
-        $locale = $request->hasSession() ? $request->session()->get('locale', $default) : $default;
+        $locale = in_array($force, Localization::LOCALES, true) ? $force : Localization::fromRequest($request);
 
-        app()->setLocale(in_array($locale, $locales, true) ? $locale : $default);
+        Localization::apply($locale);
 
         return $next($request);
     }

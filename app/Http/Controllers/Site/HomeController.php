@@ -3,19 +3,29 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Support\OicDirectory;
+use App\Support\OicNews;
 use Illuminate\Contracts\View\View;
 
-/** Accueil moderne (AccueilModerne.dc.html). Contenus : config/oic-content.php (« home »). */
+/**
+ * Accueil moderne (AccueilModerne.dc.html). Contenus : config/oic-content.php (« home »), actualités placées
+ * sur l'accueil dans l'administration (OicNews::home()) et chiffres du réseau calculés à partir des
+ * implantations publiées (OicDirectory::counts()).
+ */
 class HomeController extends Controller
 {
     public function __invoke(): View
     {
         $content = config('oic-content.home');
+        $network = OicDirectory::counts();
+        $figures = [':delegations' => $network['delegations'], ':antennas' => $network['antennas']];
 
         $link = fn (array $item): string => route($item['route'], $item['params'] ?? []);
 
         $slides = collect($content['slides'])->map(fn (array $slide) => [
             ...$slide,
+            'subtitle' => strtr($slide['subtitle'], $figures),
             'image' => asset($slide['image']),
             'href' => $link($slide),
         ])->all();
@@ -25,11 +35,24 @@ class HomeController extends Controller
             'href' => $link($service),
         ])->all();
 
-        $news = collect($content['news'])->map(fn (array $item) => [
-            ...$item,
-            'image' => asset($item['image']),
-            'href' => $link($item),
-        ])->all();
+        // « À la une » : l'hommage en premier, puis les articles placés sur l'accueil dans l'administration,
+        // dans la limite des 3 cartes de la maquette (Article::HOME_SLOTS).
+        $tribute = $content['tribute_news'];
+        $placeholder = asset(config('oic-content.news.placeholder_image'));
+        $news = collect(OicNews::home())
+            ->map(fn (array $article): array => [
+                'href' => $article['href'],
+                'image' => $article['image'] ?? $placeholder,
+                'alt' => $article['image'] ? $article['image_alt'] : '',
+                'cat' => $article['category'],
+                'date' => $article['date'],
+                'title' => $article['title'],
+                'text' => $article['home_excerpt'] ?: $article['excerpt'],
+            ])
+            ->prepend([...$tribute, 'image' => asset($tribute['image']), 'href' => $link($tribute)])
+            ->take(Article::HOME_SLOTS)
+            ->values()
+            ->all();
 
         // Menu flottant : même source que l'en-tête commun (config/oic.php, « menu »).
         $menu = collect(config('oic.menu', []))->map(function (array $item) {
@@ -43,7 +66,7 @@ class HomeController extends Controller
                 'label' => $item['short'] ?? $item['label'],
                 'href' => $children ? $children[0]['href'] : route($item['route']),
                 'children' => $children,
-                'on' => $item['label'] === 'Accueil',
+                'on' => $item['label'] === __('Accueil'),
             ];
         })->all();
 
@@ -52,9 +75,10 @@ class HomeController extends Controller
             'menu' => $menu,
             'slides' => $slides,
             'tracks' => $content['tracks'],
-            'ticker' => $content['ticker'],
+            'ticker' => array_map(fn (string $item): string => strtr($item, $figures), $content['ticker']),
             'services' => $services,
             'antennas' => $content['antennas'],
+            'network' => $network,
             'news' => $news,
         ]);
     }

@@ -9,8 +9,8 @@
 @extends('layouts.oic-moderne')
 
 @section('hide_header', true)
-@section('title', 'Accueil')
-@section('description', 'Office Ivoirien des Chargeurs : le catalyseur d’une logistique nationale moderne et durable, au service des chargeurs et de la compétitivité de la Côte d’Ivoire.')
+@section('title', __('Accueil'))
+@section('description', __('Office Ivoirien des Chargeurs : le catalyseur d’une logistique nationale moderne et durable, au service des chargeurs et de la compétitivité de la Côte d’Ivoire.'))
 
 @php
     $arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
@@ -121,7 +121,7 @@
                             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
                                 <a href="{{ $s['href'] }}" class="mx-btn mx-btn--accent">{{ $s['cta'] }}
                                     {!! $arrow !!}</a>
-                                <a href="{{ route('about.missions') }}" class="mx-btn mx-btn--glass">Découvrir l'OIC</a>
+                                <a href="{{ route('about.missions') }}" class="mx-btn mx-btn--glass">{{ __('Découvrir l\'OIC') }}</a>
                             </div>
                         </div>
                     @endforeach
@@ -129,7 +129,7 @@
                 <div style="display: flex; gap: 10px; align-items: center; margin-top: 40px; max-width: 420px">
                     @foreach ($slides as $k => $s)
                         <button type="button" @class(['mx-bar', 'on' => $k === 0]) :class="{ on: slide === {{ $k }}, done: {{ $k }} < slide }"
-                                @click="pick({{ $k }})" aria-label="Diapositive {{ $k + 1 }} : {{ $s['eyebrow'] }}"
+                                @click="pick({{ $k }})" aria-label="{{ __('oic.a11y.slide', ['number' => $k + 1]) }} : {{ $s['eyebrow'] }}"
                                 aria-current="{{ $k === 0 ? 'true' : 'false' }}" :aria-current="slide === {{ $k }} ? 'true' : 'false'"><span @animationend="if (slide === {{ $k }}) next()"></span></button>
                     @endforeach
                     <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: #BDC8DC; margin-left: 8px; min-width: 44px"><span x-text="String(slide + 1).padStart(2, '0')">01</span> / {{ $slideCount }}</span>
@@ -139,11 +139,11 @@
             {{-- Carte de suivi --}}
             <div class="mx-glass" x-data="oicHomeTrack(@js($tracks))" style="flex: 0 1 400px; min-width: 300px; border-radius: 26px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.3)">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-                    <span class="mx-eyebrow" style="color: #BDC8DC">Suivi express</span>
+                    <span class="mx-eyebrow" style="color: #BDC8DC">{{ __('Suivi express') }}</span>
                     <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #D5DEEA"><span class="mx-pulse"></span>{{ __('oic.header.online') }}</span>
                 </div>
-                <p style="margin: 14px 0 18px; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFFFFF">Où en est votre cargaison ?</p>
-                <div role="tablist" aria-label="Type de document" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(6,26,51,.5); border: 1px solid rgba(255,255,255,.14)">
+                <p style="margin: 14px 0 18px; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFFFFF">{{ __('Où en est votre cargaison ?') }}</p>
+                <div role="tablist" aria-label="{{ __('Type de document') }}" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(6,26,51,.5); border: 1px solid rgba(255,255,255,.14)">
                     @foreach ($tracks as $k => $t)
                         <button type="button" role="tab" id="mx-tab-{{ $k }}" aria-controls="mx-track-panel"
                                 @class(['mx-tab', 'on' => $k === 0]) :class="{ on: track === {{ $k }} }"
@@ -157,10 +157,10 @@
                     <label for="mx-track" style="display: block; margin: 18px 0 8px; font-size: 14px; color: #D5DEEA" x-text="tracks[track].field">{{ $tracks[0]['field'] }}</label>
                     <input id="mx-track" class="mx-input" type="text" placeholder="{{ $tracks[0]['placeholder'] }}" :placeholder="tracks[track].placeholder" autocomplete="off">
                     {{-- Branchement réel aux plateformes à définir avec l'OIC : le bouton mène au Portail Chargeurs, aucun résultat n'est simulé. --}}
-                    <a href="{{ route('services.portal') }}" class="mx-btn mx-btn--accent" style="width: 100%; justify-content: center; margin-top: 14px">Lancer la recherche
+                    <a href="{{ route('services.portal') }}" class="mx-btn mx-btn--accent" style="width: 100%; justify-content: center; margin-top: 14px">{{ __('Lancer la recherche') }}
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
                 </div>
-                <p style="margin: 14px 0 0; font-size: 13px; line-height: 19px; color: #9FB0C9">Recherche de démonstration : le branchement aux plateformes BSC, DUT et SYSANEV reste à définir avec l'OIC.</p>
+                <p style="margin: 14px 0 0; font-size: 13px; line-height: 19px; color: #9FB0C9">{{ __('Recherche de démonstration : le branchement aux plateformes BSC, DUT et SYSANEV reste à définir avec l\'OIC.') }}</p>
             </div>
         </div>
     </header>
@@ -170,14 +170,14 @@
         <span class="mx-wrap" style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px">
             <span style="display: flex; align-items: center; gap: 14px">
                 <img src="{{ asset('images/oic/photos/dg-portrait.jpg') }}" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid rgba(255,255,255,.4)">
-                <span style="font-size: 15px; line-height: 22px"><strong>En mémoire de M. Issoufou SIDIBÉ</strong>, Directeur Général de l'OIC (1964 – 2026) · « À jamais dans nos cœurs »</span>
+                <span style="font-size: 15px; line-height: 22px"><strong>{{ __('En mémoire de M. Issoufou SIDIBÉ') }}</strong>{{ __(', Directeur Général de l\'OIC (1964 – 2026) · « À jamais dans nos cœurs »') }}</span>
             </span>
-            <span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #FFA765">Voir l'hommage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #FFA765">{{ __('Voir l\'hommage') }} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         </span>
     </a>
 
     {{-- ===== BANDEAU DÉFILANT ===== --}}
-    <div role="group" aria-label="Domaines d'intervention" style="background: #065495; color: #FFFFFF; overflow: hidden; border-top: 1px solid rgba(255,255,255,.12)">
+    <div role="group" aria-label="{{ __('Domaines d\'intervention') }}" style="background: #065495; color: #FFFFFF; overflow: hidden; border-top: 1px solid rgba(255,255,255,.12)">
         <div class="mx-ticker">
             @foreach ([false, true] as $copy)
                 @foreach ($ticker as $k)
@@ -192,11 +192,11 @@
         <div class="mx-wrap">
             <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px">
                 <div style="max-width: 680px">
-                    <span class="mx-eyebrow" style="color: #B4500E">01 — Services en ligne</span>
-                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">Toute votre chaîne logistique, <span style="color: #065495">digitalisée.</span></h2>
-                    <p style="margin: 16px 0 0; font-size: 18px; line-height: 28px; color: #4A4C4E">Des plateformes numériques disponibles 24h/7 pour les chargeurs, importateurs, exportateurs, transitaires et transporteurs.</p>
+                    <span class="mx-eyebrow" style="color: #B4500E">{{ __('01 — Services en ligne') }}</span>
+                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">{{ __('Toute votre chaîne logistique,') }} <span style="color: #065495">{{ __('digitalisée.') }}</span></h2>
+                    <p style="margin: 16px 0 0; font-size: 18px; line-height: 28px; color: #4A4C4E">{{ __('Des plateformes numériques disponibles 24h/7 pour les chargeurs, importateurs, exportateurs, transitaires et transporteurs.') }}</p>
                 </div>
-                <a href="{{ route('services.portal') }}" class="mx-btn mx-btn--line">Portail Chargeurs
+                <a href="{{ route('services.portal') }}" class="mx-btn mx-btn--line">{{ __('Portail Chargeurs') }}
                     {!! $arrow !!}</a>
             </div>
 
@@ -204,18 +204,18 @@
                 {{-- SYSANEV --}}
                 <a href="{{ route('services.sysanev') }}" class="mx-card rv" style="grid-column: span 2; grid-row: span 2; background: #061A33; border-color: #061A33; color: #FFFFFF; padding: 36px">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
-                        <span style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: #F27E2F; color: #FFFFFF; font-weight: 700; font-size: 13px">Nouveau · depuis le 19 mai 2026</span>
-                        <span class="mx-eyebrow" style="color: #BDC8DC">SYSANEV</span>
+                        <span style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: #F27E2F; color: #FFFFFF; font-weight: 700; font-size: 13px">{{ __('Nouveau · depuis le 19 mai 2026') }}</span>
+                        <span class="mx-eyebrow" style="color: #BDC8DC">{{ __('SYSANEV') }}</span>
                     </div>
-                    <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 36px; line-height: 42px; color: #FFFFFF">Anticipez et maîtrisez le coût de vos importations</span>
-                    <span style="font-size: 16px; line-height: 25px; color: #BDC8DC">Système d'Analyse et d'Évaluation des Opérations d'Importation : prévision, évaluation des risques douaniers, simulation du coût total.</span>
+                    <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 36px; line-height: 42px; color: #FFFFFF">{{ __('Anticipez et maîtrisez le coût de vos importations') }}</span>
+                    <span style="font-size: 16px; line-height: 25px; color: #BDC8DC">{{ __('Système d\'Analyse et d\'Évaluation des Opérations d\'Importation : prévision, évaluation des risques douaniers, simulation du coût total.') }}</span>
                     <div class="mx-glass" style="border-radius: 18px; padding: 20px; margin-top: 8px">
-                        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #BDC8DC; margin-bottom: 14px"><span>Coût total d'importation</span><span>Aperçu illustratif</span></div>
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #BDC8DC; margin-bottom: 14px"><span>{{ __('Coût total d\'importation') }}</span><span>{{ __('Aperçu illustratif') }}</span></div>
                         <div class="mx-chart" aria-hidden="true" style="display: flex; align-items: flex-end; gap: 10px; height: 130px">
                             <i style="height: 42%; animation-delay: .05s"></i><i style="height: 58%; animation-delay: .12s"></i><i style="height: 50%; animation-delay: .19s"></i><i style="height: 72%; animation-delay: .26s"></i><i style="height: 64%; animation-delay: .33s"></i><i class="hi" style="height: 88%; animation-delay: .4s"></i><i style="height: 70%; animation-delay: .47s"></i><i style="height: 80%; animation-delay: .54s"></i>
                         </div>
                     </div>
-                    <span class="mx-go" style="color: #F27E2F">Découvrir SYSANEV {!! $arrow !!}</span>
+                    <span class="mx-go" style="color: #F27E2F">{{ __('Découvrir SYSANEV') }} {!! $arrow !!}</span>
                 </a>
 
                 @foreach ($services as $sv)
@@ -225,6 +225,9 @@
                                 @switch($sv['icon'])
                                     @case('doc')
                                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+                                        @break
+                                    @case('ship')
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.189V14"></path><path d="M12 2v3"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"></path><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg>
                                         @break
                                     @case('truck')
                                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
@@ -256,33 +259,33 @@
         <img src="{{ asset('images/oic/motifs/motif-transports-blanc.svg') }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .05">
         <div class="mx-wrap" style="position: relative; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
             <div class="rv" style="flex: 1 1 440px; min-width: 0">
-                <span class="mx-eyebrow" style="color: #F27E2F">02 — Notre réseau</span>
-                <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em">Aux côtés des chargeurs, sur tout le territoire.</h2>
-                <p style="margin: 18px 0 0; font-size: 18px; line-height: 28px; color: #BDC8DC; max-width: 52ch">Route, rail et mer : l'OIC accompagne les chargeurs du port jusqu'aux frontières, depuis Abidjan et ses implantations régionales.</p>
+                <span class="mx-eyebrow" style="color: #F27E2F">{{ __('02 — Notre réseau') }}</span>
+                <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em">{{ __('Aux côtés des chargeurs, sur tout le territoire.') }}</h2>
+                <p style="margin: 18px 0 0; font-size: 18px; line-height: 28px; color: #BDC8DC; max-width: 52ch">{{ __('Route, rail et mer : l\'OIC accompagne les chargeurs du port jusqu\'aux frontières, depuis Abidjan et ses implantations régionales.') }}</p>
                 <div x-data="oicHomeCounters" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px">
                     <div class="mx-glass" style="border-radius: 20px; padding: 22px">
-                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px" x-text="value(1)">1</span>
-                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">siège à Abidjan</span>
+                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px" x-text="value({{ $network['headquarters'] }})">{{ $network['headquarters'] }}</span>
+                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">{{ __('siège à Abidjan') }}</span>
                     </div>
                     <div class="mx-glass" style="border-radius: 20px; padding: 22px">
-                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #7FD483" x-text="value(2)">2</span>
-                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">délégations régionales</span>
+                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #7FD483" x-text="value({{ $network['delegations'] }})">{{ $network['delegations'] }}</span>
+                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">{{ __('délégations régionales') }}</span>
                     </div>
                     <div class="mx-glass" style="border-radius: 20px; padding: 22px">
-                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #FFA765" x-text="value(23)">23</span>
-                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">antennes</span>
+                        <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #FFA765" x-text="value({{ $network['antennas'] }})">{{ $network['antennas'] }}</span>
+                        <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">{{ __('antennes') }}</span>
                     </div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
-                    <a href="{{ route('contact.map') }}" class="mx-btn mx-btn--accent">Trouver une antenne
+                    <a href="{{ route('contact.map') }}" class="mx-btn mx-btn--accent">{{ __('Trouver une antenne') }}
                         {!! $arrow !!}</a>
-                    <a href="{{ route('data.observatory') }}" class="mx-btn mx-btn--glass">Observatoire logistique</a>
+                    <a href="{{ route('data.observatory') }}" class="mx-btn mx-btn--glass">{{ __('Observatoire logistique') }}</a>
                 </div>
             </div>
 
             <div class="rv" style="flex: 1 1 480px; min-width: 0">
                 <div class="mx-glass" style="border-radius: 28px; padding: 20px">
-                    <svg role="img" aria-label="Schéma du réseau OIC : siège d'Abidjan, délégations de San Pedro et Bouaké, antennes reliées par la route, le rail et la mer" viewBox="0 0 520 460" style="display: block; width: 100%; height: auto">
+                    <svg role="img" aria-label="{{ __('Schéma du réseau OIC : siège d\'Abidjan, délégations de San Pedro et Bouaké, antennes reliées par la route, le rail et la mer') }}" viewBox="0 0 520 460" style="display: block; width: 100%; height: auto">
                         <defs>
                             <radialGradient id="mxGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#065495" stop-opacity=".55"></stop><stop offset="1" stop-color="#065495" stop-opacity="0"></stop></radialGradient>
                         </defs>
@@ -303,23 +306,23 @@
                         <g>
                             <circle class="mx-ring" cx="330" cy="380" r="16" fill="none" stroke="#F27E2F" stroke-width="2"></circle>
                             <circle class="mx-hub" cx="330" cy="380" r="11" fill="#F27E2F"></circle>
-                            <text x="352" y="376" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="700" font-size="18">Abidjan</text>
-                            <text x="352" y="396" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Siège · Zone portuaire</text>
+                            <text x="352" y="376" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="700" font-size="18">{{ __('Abidjan') }}</text>
+                            <text x="352" y="396" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">{{ __('Siège · Zone portuaire') }}</text>
                         </g>
                         <g>
                             <circle class="mx-ring" cx="280" cy="170" r="12" fill="none" stroke="#46A24B" stroke-width="2"></circle>
                             <circle class="mx-hub" cx="280" cy="170" r="8" fill="#46A24B"></circle>
-                            <text x="298" y="166" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">Bouaké</text>
-                            <text x="298" y="184" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Délégation régionale</text>
+                            <text x="298" y="166" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">{{ __('Bouaké') }}</text>
+                            <text x="298" y="184" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">{{ __('Délégation régionale') }}</text>
                         </g>
                         <g>
                             <circle class="mx-ring" cx="120" cy="405" r="12" fill="none" stroke="#46A24B" stroke-width="2"></circle>
                             <circle class="mx-hub" cx="120" cy="405" r="8" fill="#46A24B"></circle>
-                            <text x="60" y="438" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">San Pedro</text>
-                            <text x="60" y="455" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Délégation régionale</text>
+                            <text x="60" y="438" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">{{ __('San Pedro') }}</text>
+                            <text x="60" y="455" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">{{ __('Délégation régionale') }}</text>
                         </g>
                     </svg>
-                    <p style="margin: 8px 8px 4px; font-size: 13px; color: #9FB0C9">Schéma indicatif : la position des 23 antennes sera reprise de la Cartographie OIC.</p>
+                    <p style="margin: 8px 8px 4px; font-size: 13px; color: #9FB0C9">{{ __('Schéma indicatif : la position des :count antennes sera reprise de la Cartographie OIC.', ['count' => $network['antennas']]) }}</p>
                 </div>
             </div>
         </div>
@@ -330,23 +333,23 @@
         <div class="mx-wrap">
             <div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
                 <div style="padding: 32px; border-radius: 24px; background: linear-gradient(135deg, #065495, #21468B); color: #FFFFFF">
-                    <span class="mx-eyebrow" style="color: #BDC8DC">Depuis</span>
+                    <span class="mx-eyebrow" style="color: #BDC8DC">{{ __('Depuis') }}</span>
                     <span style="display: block; margin-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 72px">1969</span>
-                    <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #E6EEF5">Création du Conseil Ivoirien des Chargeurs, premier conseil au sud du Sahara</span>
+                    <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #E6EEF5">{{ __('Création du Conseil Ivoirien des Chargeurs, premier conseil au sud du Sahara') }}</span>
                 </div>
                 <div style="padding: 32px; border-radius: 24px; background: #F5F8FC; border: 1px solid #DCE5EF">
-                    <span class="mx-eyebrow" style="color: #4A4C4E">Capital social</span>
-                    <span style="display: block; margin-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 72px; color: #065495">752,74<span style="font-size: 28px"> M FCFA</span></span>
-                    <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #4A4C4E">depuis le 28 mars 2024</span>
+                    <span class="mx-eyebrow" style="color: #4A4C4E">{{ __('Capital social') }}</span>
+                    <span style="display: block; margin-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 72px; color: #065495">752,74<span style="font-size: 28px"> {{ __('M FCFA') }}</span></span>
+                    <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #4A4C4E">{{ __('depuis le 28 mars 2024') }}</span>
                 </div>
                 <a href="{{ route('about.values') }}" class="mx-card" style="padding: 32px; border-radius: 24px; gap: 8px">
-                    <span class="mx-eyebrow" style="color: #4A4C4E">Certifications AFNOR</span>
+                    <span class="mx-eyebrow" style="color: #4A4C4E">{{ __('Certifications AFNOR') }}</span>
                     <span style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
-                        <img src="{{ asset('images/oic/certifications/afaq-iso9001.png') }}" alt="AFAQ ISO 9001" style="height: 64px; width: auto">
-                        <img src="{{ asset('images/oic/certifications/afaq-iso27001.jpg') }}" alt="AFAQ ISO 27001" style="height: 64px; width: auto">
+                        <img src="{{ asset('images/oic/certifications/afaq-iso9001.png') }}" alt="{{ __('AFAQ ISO 9001') }}" style="height: 64px; width: auto">
+                        <img src="{{ asset('images/oic/certifications/afaq-iso27001.jpg') }}" alt="{{ __('AFAQ ISO 27001') }}" style="height: 64px; width: auto">
                     </span>
-                    <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">ISO 9001 (qualité) et ISO 27001 (sécurité de l'information)</span>
-                    <span class="mx-go">Nos engagements {!! $arrow !!}</span>
+                    <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">{{ __('ISO 9001 (qualité) et ISO 27001 (sécurité de l\'information)') }}</span>
+                    <span class="mx-go">{{ __('Nos engagements') }} {!! $arrow !!}</span>
                 </a>
             </div>
         </div>
@@ -357,15 +360,15 @@
         <div class="mx-wrap">
             <div class="rv" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px; border-radius: 32px; background: #F5F8FC; border: 1px solid #DCE5EF">
                 <div style="flex: 0 0 auto; position: relative">
-                    <img src="{{ asset('images/oic/photos/dg-portrait.jpg') }}" alt="M. SIDIBE Issoufou, Directeur Général de l'OIC" style="width: 240px; height: 280px; border-radius: 24px; object-fit: cover; object-position: center top; display: block">
+                    <img src="{{ asset('images/oic/photos/dg-portrait.jpg') }}" alt="{{ __('M. SIDIBE Issoufou, Directeur Général de l\'OIC') }}" style="width: 240px; height: 280px; border-radius: 24px; object-fit: cover; object-position: center top; display: block">
                     <span aria-hidden="true" style="position: absolute; right: -14px; bottom: -14px; width: 72px; height: 72px; border-radius: 20px; background: #F27E2F; display: flex; align-items: center; justify-content: center; color: #061A33; font-family: Jost, sans-serif; font-weight: 700; font-size: 56px; line-height: 1">“</span>
                 </div>
                 <div style="flex: 1 1 480px; min-width: 0">
-                    <span class="mx-eyebrow" style="color: #B4500E">03 — En mémoire de notre Directeur Général</span>
-                    <p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-weight: 500; font-size: 26px; line-height: 38px; color: #061A33">« L'OIC s'est engagé dans une perspective nouvelle : être le catalyseur d'une logistique nationale moderne et durable au service des chargeurs. »</p>
-                    <p style="margin: 20px 0 0; font-weight: 700; color: #21468B; text-transform: uppercase; letter-spacing: .04em">M. SIDIBE Issoufou</p>
-                    <p style="margin: 2px 0 0; font-size: 15px; color: #4A4C4E">Directeur Général de l'Office Ivoirien des Chargeurs</p>
-                    <a href="{{ route('news.tribute') }}" class="mx-btn mx-btn--line" style="margin-top: 24px">Voir l'hommage
+                    <span class="mx-eyebrow" style="color: #B4500E">{{ __('03 — En mémoire de notre Directeur Général') }}</span>
+                    <p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-weight: 500; font-size: 26px; line-height: 38px; color: #061A33">{{ __('« L\'OIC s\'est engagé dans une perspective nouvelle : être le catalyseur d\'une logistique nationale moderne et durable au service des chargeurs. »') }}</p>
+                    <p style="margin: 20px 0 0; font-weight: 700; color: #21468B; text-transform: uppercase; letter-spacing: .04em">{{ __('M. SIDIBE Issoufou') }}</p>
+                    <p style="margin: 2px 0 0; font-size: 15px; color: #4A4C4E">{{ __('Directeur Général de l\'Office Ivoirien des Chargeurs') }}</p>
+                    <a href="{{ route('news.tribute') }}" class="mx-btn mx-btn--line" style="margin-top: 24px">{{ __('Voir l\'hommage') }}
                         {!! $arrow !!}</a>
                 </div>
             </div>
@@ -377,10 +380,10 @@
         <div class="mx-wrap">
             <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
                 <div>
-                    <span class="mx-eyebrow" style="color: #B4500E">04 — Actualités</span>
-                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">À la une</h2>
+                    <span class="mx-eyebrow" style="color: #B4500E">{{ __('04 — Actualités') }}</span>
+                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">{{ __('À la une') }}</h2>
                 </div>
-                <a href="{{ route('news.index') }}" class="mx-btn mx-btn--line">Toutes les actualités
+                <a href="{{ route('news.index') }}" class="mx-btn mx-btn--line">{{ __('Toutes les actualités') }}
                     {!! $arrow !!}</a>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
@@ -405,22 +408,22 @@
     <section style="padding: 0 0 112px; background: #FFFFFF">
         <div class="mx-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
             <a href="{{ route('data.observatory') }}" class="mx-card rv" style="background: linear-gradient(140deg, #065495, #061A33); border-color: transparent; color: #FFFFFF; min-height: 260px">
-                <span class="mx-eyebrow" style="color: #BDC8DC">Données &amp; statistiques</span>
-                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Observatoire logistique</span>
-                <span style="font-size: 15px; line-height: 23px; color: #D5DEEA">Une plateforme unique d'information sur la chaîne logistique ivoirienne.</span>
-                <span class="mx-go" style="color: #FFA765">Découvrir {!! $arrow !!}</span>
+                <span class="mx-eyebrow" style="color: #BDC8DC">{{ __('Données & statistiques') }}</span>
+                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">{{ __('Observatoire logistique') }}</span>
+                <span style="font-size: 15px; line-height: 23px; color: #D5DEEA">{{ __('Une plateforme unique d\'information sur la chaîne logistique ivoirienne.') }}</span>
+                <span class="mx-go" style="color: #FFA765">{{ __('Découvrir') }} {!! $arrow !!}</span>
             </a>
             <a href="{{ route('data.indicators') }}" class="mx-card rv" style="min-height: 260px">
-                <span class="mx-eyebrow" style="color: #4A4C4E">Statistiques</span>
-                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">Bulletin Statistique du Chargeur</span>
-                <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">Trafic maritime, portuaire et routier des marchandises et des camions.</span>
-                <span class="mx-go">Voir les indicateurs {!! $arrow !!}</span>
+                <span class="mx-eyebrow" style="color: #4A4C4E">{{ __('Statistiques') }}</span>
+                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">{{ __('Bulletin Statistique du Chargeur') }}</span>
+                <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">{{ __('Trafic maritime, portuaire et routier des marchandises et des camions.') }}</span>
+                <span class="mx-go">{{ __('Voir les indicateurs') }} {!! $arrow !!}</span>
             </a>
             <a href="{{ route('resources.docs') }}" class="mx-card rv" style="min-height: 260px">
-                <span class="mx-eyebrow" style="color: #4A4C4E">Ressources</span>
-                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">Centre de documentation</span>
-                <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">Guides, réglementations, formulaires et FAQ pour vos démarches.</span>
-                <span class="mx-go">Consulter {!! $arrow !!}</span>
+                <span class="mx-eyebrow" style="color: #4A4C4E">{{ __('Ressources') }}</span>
+                <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">{{ __('Centre de documentation') }}</span>
+                <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">{{ __('Guides, réglementations, formulaires et FAQ pour vos démarches.') }}</span>
+                <span class="mx-go">{{ __('Consulter') }} {!! $arrow !!}</span>
             </a>
         </div>
     </section>
@@ -432,14 +435,14 @@
             <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061A33 30%, rgba(6,26,51,.4))"></div>
             <div style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
                 <div style="max-width: 620px">
-                    <span class="mx-eyebrow" style="color: #F27E2F">Contact &amp; support</span>
-                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 42px; line-height: 48px; letter-spacing: -0.02em">Besoin d'accompagnement pour vos opérations ?</h2>
-                    <p style="margin: 14px 0 0; font-size: 17px; line-height: 27px; color: #BDC8DC">Un siège, 2 délégations régionales et 23 antennes à votre service. {{ $contact['phone'] }} · {{ $contact['email'] }}</p>
+                    <span class="mx-eyebrow" style="color: #F27E2F">{{ __('Contact & support') }}</span>
+                    <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 42px; line-height: 48px; letter-spacing: -0.02em">{{ __('Besoin d\'accompagnement pour vos opérations ?') }}</h2>
+                    <p style="margin: 14px 0 0; font-size: 17px; line-height: 27px; color: #BDC8DC">{{ __('Un siège, :delegations délégations régionales et :antennas antennes à votre service.', ['delegations' => $network['delegations'], 'antennas' => $network['antennas']]) }} {{ $contact['phone'] }} · {{ $contact['email'] }}</p>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-                    <a href="{{ route('contact.appointment') }}" class="mx-btn mx-btn--accent">Prendre rendez-vous
+                    <a href="{{ route('contact.appointment') }}" class="mx-btn mx-btn--accent">{{ __('Prendre rendez-vous') }}
                         {!! $arrow !!}</a>
-                    <a href="{{ route('services.ticketing') }}" class="mx-btn mx-btn--glass">Créer un ticket</a>
+                    <a href="{{ route('services.ticketing') }}" class="mx-btn mx-btn--glass">{{ __('Créer un ticket') }}</a>
                 </div>
             </div>
         </div>
@@ -454,7 +457,7 @@
     - Diaporama : la diapositive suivante est déclenchée par la fin de l'animation de la barre orange (6 s).
       La pause au survol est donc assurée en CSS (animation-play-state) et, avec prefers-reduced-motion,
       l'animation étant supprimée, le défilement automatique s'arrête de lui-même.
-    - Compteurs 1 / 2 / 23 : montée en 1,8 s quand la section apparaît (IntersectionObserver).
+    - Compteurs siège / délégations / antennes (OicDirectory::counts(), 1 / 2 / 23 dans la maquette) : montée en 1,8 s quand la section apparaît (IntersectionObserver).
 --}}
 <script>
     document.addEventListener('alpine:init', () => {

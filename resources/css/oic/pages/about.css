@@ -1,0 +1,29 @@
+/* OIC — rubrique « À propos » : Missions & Vision, Valeurs & Engagements, Mot du Directeur Général,
+   Histoire & Chiffres clés, Gouvernance, Partenaires.
+   Sources : Missions.dc.html, Valeurs.dc.html, MotDG.dc.html, Histoire.dc.html, Gouvernance.dc.html, Partenaires.dc.html.
+   Valeurs reprises à l'identique des blocs <helmet><style>. */
+
+/* <helmet> commun aux six écrans : couleur des liens (les styles inline de la maquette priment). */
+.apr a:not(.oic-btn){color:#065495}
+.apr a:not(.oic-btn):hover{color:#043F70}
+
+/* Histoire.dc.html — frise verticale (la règle .th-epure de la maquette est omise : variante non reproduite). */
+.hist-v{max-width:880px}
+.hist-v .oic-tl{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:0;overflow:visible}
+.hist-v .oic-tl .oic-tl__item{grid-template-columns:120px 20px minmax(0,1fr);grid-template-rows:auto;align-items:start;column-gap:28px;padding-bottom:40px}
+.hist-v .oic-tl .oic-tl__item::before{left:calc(120px + 28px + 9px);right:auto;top:20px;bottom:-20px;width:2px;height:auto;background:var(--bleu-pale)}
+.hist-v .oic-tl .oic-tl__item:last-child::before{display:none}
+.hist-v .oic-tl .oic-tl__year{font-size:44px;line-height:40px;text-align:right}
+.hist-v .oic-tl .oic-tl__dot{margin-top:10px}
+.hist-v .oic-tl .oic-tl__text{padding-top:2px}
+.th-moderne .hist-v .oic-tl .oic-tl__item::before{width:3px;background:linear-gradient(180deg,#065495,#46A24B)}
+@supports (animation-timeline: view()){
+  .hist-v .oic-tl .oic-tl__item{animation:hvIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+  @keyframes hvIn{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+}
+@media (max-width: 640px){
+  .hist-v .oic-tl .oic-tl__item{grid-template-columns:64px 20px minmax(0,1fr);column-gap:16px}
+  .hist-v .oic-tl .oic-tl__item::before{left:calc(64px + 16px + 9px)}
+  .hist-v .oic-tl .oic-tl__year{font-size:28px;line-height:32px}
+}
+@media (prefers-reduced-motion: reduce){.hist-v .oic-tl .oic-tl__item{animation:none}}

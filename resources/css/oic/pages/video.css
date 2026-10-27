@@ -1,0 +1,51 @@
+/* OIC — lecteur vidéo aux couleurs de l'OIC (x-oic.video, resources/js/oic-video.js).
+   Repris de la v3 (components.css + pages.css), adapté au thème moderne :
+   fond bleu nuit #061A33 (--surface-inverse sous .th-moderne), grand bouton de lecture orange
+   à icône blanche (comme les boutons orange), focus visible orange. */
+
+.oic-video { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.oic-video__player { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--surface-inverse); box-shadow: var(--shadow-md); }
+.oic-video__caption { color: var(--ink-muted); }
+
+.oic-video__frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-inverse); box-shadow: var(--shadow-md); }
+.oic-video__frame .oic-video__player { border-radius: 0; box-shadow: none; }
+.oic-video__frame.is-ready .oic-video__player { cursor: pointer; }
+.oic-video__frame.is-idle, .oic-video__frame.is-idle .oic-video__player { cursor: none; }
+
+/* Grand bouton de lecture, au centre. */
+.oic-video__big-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; display: grid; place-items: center; padding: 0 0 0 4px; border: 3px solid var(--blanc); border-radius: var(--radius-pill); background: var(--orange); color: var(--on-accent); box-shadow: var(--shadow-lg); cursor: pointer; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.oic-video__big-play:hover { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 12px 28px rgba(242, 126, 47, .45); }
+
+/* Barre de commandes. */
+.oic-video__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-3) var(--space-3); background: linear-gradient(to top, color-mix(in srgb, var(--surface-inverse) 92%, transparent), transparent); color: var(--blanc); transition: opacity 0.3s ease; }
+.oic-video__frame.is-idle .oic-video__bar { opacity: 0; }
+.oic-video__frame.is-idle:focus-within .oic-video__bar { opacity: 1; }
+.oic-video__btn { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--blanc); cursor: pointer; }
+.oic-video__btn:hover { background: color-mix(in srgb, var(--blanc) 18%, transparent); }
+.oic-video__btn--main { background: var(--bleu); }
+.oic-video__btn--main:hover { background: var(--bleu-fonce); }
+.oic-video__btn[aria-pressed="true"] { background: var(--bleu); }
+.oic-video__btn span { display: grid; }
+.oic-video__time { flex: none; color: var(--blanc); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oic-video__big-play:focus-visible, .oic-video__btn:focus-visible, .oic-video__progress:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* Barre de progression : partie lue en orange. */
+.oic-video__progress { --oic-video-progress: 0%; flex: 1 1 auto; min-width: 60px; height: 20px; margin: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.oic-video__progress::-webkit-slider-runnable-track { height: 6px; border-radius: var(--radius-pill); background: linear-gradient(to right, var(--orange) var(--oic-video-progress), color-mix(in srgb, var(--blanc) 35%, transparent) var(--oic-video-progress)); }
+.oic-video__progress::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border: 3px solid var(--orange); border-radius: 50%; background: var(--blanc); }
+.oic-video__progress::-moz-range-track { height: 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--blanc) 35%, transparent); }
+.oic-video__progress::-moz-range-progress { height: 6px; border-radius: var(--radius-pill); background: var(--orange); }
+.oic-video__progress::-moz-range-thumb { width: 10px; height: 10px; border: 3px solid var(--orange); border-radius: 50%; background: var(--blanc); }
+
+/* Plein écran : la vidéo occupe tout l'écran, commandes comprises. */
+.oic-video__frame:fullscreen { display: flex; align-items: center; border-radius: 0; }
+.oic-video__frame:fullscreen .oic-video__player { width: 100%; height: 100%; aspect-ratio: auto; }
+
+@media (max-width: 560px) {
+  .oic-video__big-play { width: 60px; height: 60px; }
+  .oic-video__bar { gap: var(--space-1); padding: var(--space-4) var(--space-2) var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oic-video__big-play, .oic-video__bar { transition: none; }
+  .oic-video__big-play:hover { transform: translate(-50%, -50%); }
+}

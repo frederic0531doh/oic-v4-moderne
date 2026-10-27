@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests\Oic;
 
+use Illuminate\Validation\Rule;
+
 /**
- * Signalement éthique (Transparence.dc.html).
- * Si « anonyme » est coché, le nom et le contact sont exclus des données validées.
+ * Signalement éthique (Transparence.dc.html). Règles reprises de la v3 (StoreEthicsReportRequest).
+ * Si « anonyme » est coché, le nom et le contact sont exclus des données validées : ils ne sont jamais conservés.
  */
 class EthicsReportRequest extends OicFormRequest
 {
@@ -12,11 +14,11 @@ class EthicsReportRequest extends OicFormRequest
     {
         return [
             'anonyme' => ['nullable', 'boolean'],
-            'nom' => ['exclude_if:anonyme,1', 'nullable', 'string', 'max:120'],
-            'contact' => ['exclude_if:anonyme,1', 'nullable', 'string', 'max:160'],
-            'nature' => ['nullable', 'string', 'max:120'],
-            'description' => ['required', 'string', 'max:5000'],
-            'piece_jointe' => ['nullable', 'file', 'mimes:pdf,jpg,png', 'max:5120'],
+            'nom' => ['exclude_if:anonyme,1', 'nullable', 'string', 'max:150'],
+            'contact' => ['exclude_if:anonyme,1', 'nullable', 'string', 'max:190'],
+            'nature' => ['nullable', Rule::in(config('oic-content.transparency.report_kinds', []))],
+            'description' => ['required', 'string', 'max:10000'],
+            'piece_jointe' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
         ];
     }
 

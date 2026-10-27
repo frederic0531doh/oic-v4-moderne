@@ -131,7 +131,8 @@ return [
     |
     */
 
-    'views' => true,
+    // DÉSACTIVÉ : la connexion se fait par l'administration (/admin/connexion). Valeur d'origine : true.
+    'views' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -160,18 +161,21 @@ return [
     |
     */
 
+    // DÉSACTIVÉES : inscription, mot de passe oublié, vérification d'e-mail, 2FA et passkeys du kit
+    // (l'administration de la v3 a sa propre connexion, /admin/connexion). Pour les réactiver,
+    // décommenter les lignes ci-dessous et retirer Fortify::ignoreRoutes() de FortifyServiceProvider.
     'features' => [
-        Features::registration(),
-        Features::resetPasswords(),
-        Features::emailVerification(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0
-        ]),
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]),
+        // Features::registration(),
+        // Features::resetPasswords(),
+        // Features::emailVerification(),
+        // Features::twoFactorAuthentication([
+        //     'confirm' => true,
+        //     'confirmPassword' => true,
+        //     // 'window' => 0
+        // ]),
+        // Features::passkeys([
+        //     'confirmPassword' => true,
+        // ]),
     ],
 
 ];

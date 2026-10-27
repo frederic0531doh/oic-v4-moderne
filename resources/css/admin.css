@@ -1,0 +1,18 @@
+/*
+ * Administration OIC — AdminLTE v4 (Bootstrap 5.3 inclus) et Bootstrap Icons.
+ * Feuille séparée du site public : aucun style OIC ni Tailwind n'est chargé dans l'administration.
+ */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'admin-lte/dist/css/adminlte.css';
+
+:root {
+  --oic-bleu: #065495;
+  --oic-bleu-nuit: #21468B;
+  --oic-orange: #F27E2F;
+}
+
+.oic-admin-brand { background: var(--oic-bleu-nuit); }
+.oic-admin-brand .brand-text { font-weight: 600; }
+.login-page .login-logo img { max-width: 160px; }
+.oic-admin-thumb { width: 64px; height: 44px; object-fit: cover; border-radius: 4px; background: #e9ecef; }
+.oic-admin-pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; margin: 0; }

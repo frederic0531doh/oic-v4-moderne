@@ -13,6 +13,9 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.ts',
                 'resources/js/oic.js',
+                // Administration (AdminLTE v4, reprise de la v3).
+                'resources/css/admin.css',
+                'resources/js/admin.js',
             ],
             refresh: true,
             fonts: [

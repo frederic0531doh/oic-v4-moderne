@@ -2,10 +2,21 @@
 
 namespace App\Providers;
 
+use App\Models\FormSubmission;
+use App\Routing\LocalizedUrlGenerator;
+use App\Support\Localization;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Http\Request;
+use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,7 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Site bilingue (comme la v3) : route('nom') donne l'adresse de la langue courante (/en/… en anglais).
+        $this->app->extend('url', fn (UrlGenerator $url): UrlGenerator => LocalizedUrlGenerator::fromGenerator($url));
     }
 
     /**
@@ -23,7 +35,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Le français est la langue par défaut du site (comme APP_LOCALE=fr dans la v3), quelle que soit
+        // APP_LOCALE : hors requête (tests, console, files d'attente), route('nom') donne l'adresse française.
+        Localization::apply(Localization::DEFAULT);
+
         $this->configureDefaults();
+        $this->configureAdmin();
     }
 
     /**
@@ -46,5 +63,20 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Administration (/admin, reprise de la v3) : adresses en français (/nouveau, /modifier),
+     * compteur des demandes à traiter dans le menu, limitation des tentatives de connexion.
+     */
+    protected function configureAdmin(): void
+    {
+        Route::resourceVerbs(['create' => 'nouveau', 'edit' => 'modifier']);
+
+        View::composer('layouts.admin', fn (ViewContract $view) => $view->with('adminPendingCount', FormSubmission::query()->unhandled()->count()));
+
+        RateLimiter::for('admin-login', fn (Request $request): Limit => Limit::perMinute(5)->by(
+            Str::transliterate(Str::lower($request->string('username')).'|'.$request->ip())
+        ));
     }
 }

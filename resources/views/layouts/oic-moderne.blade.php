@@ -19,10 +19,15 @@
     @hasSection('description')
         <meta name="description" content="@yield('description')">
     @endif
+    {{-- Versions linguistiques de la page (comme la v3) : /… en français, /en/… en anglais. --}}
+    @php($alternates = \App\Support\Localization::alternates())
+    <link rel="canonical" href="{{ $alternates[app()->getLocale()] ?? url()->current() }}">
+    @foreach ($alternates as $alternateLocale => $alternateUrl)
+        <link rel="alternate" hreflang="{{ $alternateLocale }}" href="{{ $alternateUrl }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ $alternates[\App\Support\Localization::DEFAULT] }}">
 
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="{{ asset('images/oic/logos/oic-mark.svg') }}" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +42,12 @@
             <x-oic.header :active="$active ?? 'Accueil'" />
         @endunless
 
-        <main id="contenu">
+        <main id="contenu" tabindex="-1">
             @yield('content')
         </main>
 
         <x-oic.footer />
+        <x-oic.back-to-top />
     </div>
     @stack('scripts')
 </body>

@@ -1,0 +1,18 @@
+/* OIC — pages du pied de page : Espace presse, Transparence, Recrutement, Informations légales.
+   Sources : Presse.dc.html, Transparence.dc.html, Recrutement.dc.html, Legal.dc.html.
+   Valeurs reprises à l'identique des blocs <helmet><style> et des styles calculés par renderVals().
+   Les ajouts hors maquette sont signalés par « Ajout ». */
+
+/* <helmet> commun : couleur des liens (les styles inline de la maquette priment). */
+.pg a:not(.oic-btn){color:#065495}
+.pg a:not(.oic-btn):hover{color:#043F70}
+
+/* Transparence : champs d'identité masqués tant que « Je souhaite rester anonyme » est coché
+   (équivalent de <sc-if value="{{named}}"> ; fonctionne sans JavaScript). Alpine les désactive en plus : ils ne sont pas envoyés. */
+.pg-identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.pg-ethics:has(input[name="anonyme"]:checked) .pg-identity{display:none}
+
+/* Informations légales : rubriques (renderVals() : styles « on » / « off »). */
+.pg-legal-tab{cursor:pointer;text-align:left;padding:12px 16px;border-radius:8px;border:0;background:transparent;color:var(--ink);font-family:var(--font-body);text-decoration:none}
+.pg a.pg-legal-tab{color:var(--ink)}
+.pg a.pg-legal-tab[aria-current="page"]{background:var(--bleu-brume);color:var(--bleu);font-weight:600}

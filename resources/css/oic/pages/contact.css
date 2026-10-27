@@ -1,0 +1,33 @@
+/* OIC — rubrique « Contact & Support » : Nous contacter, Rendez-vous en ligne, Cartographie OIC.
+   Sources : Contact.dc.html, RendezVous.dc.html, Cartographie.dc.html.
+   Valeurs reprises à l'identique des blocs <helmet><style> et des styles calculés par renderVals(). */
+
+/* <helmet> commun aux trois écrans : couleur des liens (les styles inline de la maquette priment). */
+.ct a:not(.oic-btn){color:#065495}
+.ct a:not(.oic-btn):hover{color:#043F70}
+
+/* Rendez-vous : pastilles objet et créneau (renderVals() : « chipOn » / « chipOff »). */
+.rdv-chip{cursor:pointer;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--bleu-nuit)}
+.rdv-chip.on{border:1px solid var(--bleu);background:var(--bleu);color:var(--on-inverse)}
+
+/* Rendez-vous : jours (renderVals() : « dayOn » / « dayOff »), grille de 5 colonnes. */
+.rdv-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rdv-day{cursor:pointer;padding:12px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.rdv-day.on{border:2px solid var(--bleu);background:var(--bleu-brume);color:var(--bleu-nuit)}
+
+/* Cartographie : filtres (renderVals() : « on » / « off »). */
+.map-filter{cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--bleu-nuit)}
+.map-filter.on{border:1px solid var(--bleu);background:var(--bleu);color:var(--on-inverse)}
+
+/* Cartographie : emplacement de la carte (min-height 560px dans la maquette). */
+.map-canvas{min-height:560px}
+
+/* Cartographie : fiche de site (renderVals() : « card » + bordure selon la sélection). */
+.map-site{cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:8px;font-family:var(--font-body);background:var(--surface);border:1px solid var(--border)}
+.map-site.on{border:2px solid var(--bleu)}
+
+/* Ajout : en dessous de 600 px, grille des jours sur 3 colonnes et carte moins haute (lisibilité à 390 px). */
+@media (max-width: 600px){
+  .rdv-days{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .map-canvas{min-height:320px}
+}

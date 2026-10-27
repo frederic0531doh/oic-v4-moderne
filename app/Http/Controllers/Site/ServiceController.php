@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\Seminar;
 use Illuminate\Contracts\View\View;
 
 /** Rubrique « Services ». Contenus : config/oic-content.php (clés « portal », « sysanev », « ticketing », « seminars »). */
@@ -33,24 +34,35 @@ class ServiceController extends Controller
         ]);
     }
 
-    /** SYSANEV (Sysanev.dc.html). */
+    /** SYSANEV (Sysanev.dc.html). La vidéo remplace les bénéfices (conservés dans la config), comme dans la v3. */
     public function sysanev(): View
     {
+        $content = config('oic-content.sysanev');
+
         return view('pages.services.sysanev', [
             'active' => self::ACTIVE,
-            'faq' => config('oic-content.sysanev.faq'),
+            'video' => $content['video'],
+            'functions' => $content['functions'],
+            'audiences' => $content['audiences'],
+            'steps' => $content['steps'],
+            'faq' => $content['faq'],
             'platformUrl' => config('oic.platforms.sysanev', '#'),
         ]);
     }
 
-    /** Séminaires & formations (Seminaires.dc.html). */
+    /**
+     * Séminaires & formations (Seminaires.dc.html). Sessions publiées et à venir de la base
+     * (administration › Séminaires), comme dans la v3 ; profils et supports dans la config.
+     */
     public function seminars(): View
     {
         $content = config('oic-content.seminars');
 
         return view('pages.services.seminars', [
             'active' => self::ACTIVE,
-            'sessions' => $content['sessions'],
+            'sessions' => Seminar::query()->published()->upcoming()->ordered()->get()
+                ->map(fn (Seminar $seminar): array => $seminar->toPresentation())
+                ->all(),
             'profiles' => $content['profiles'],
             'materials' => $content['materials'],
         ]);
@@ -70,7 +82,7 @@ class ServiceController extends Controller
             'kinds' => $content['kinds'],
             'steps' => $content['steps'],
             'tab' => $tab,
-            // Résultat du suivi : fourni par tickets.track quand le suivi réel sera branché (aucun résultat simulé).
+            // Résultat du suivi : ticket trouvé en base par tickets.track (FormController@trackTicket).
             'tracked' => session('tracked_ticket'),
         ]);
     }

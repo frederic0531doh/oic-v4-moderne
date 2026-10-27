@@ -23,9 +23,9 @@
         @endif
     </div>
     @if ($slides > 1)
-        <div class="oic-hero__dots" role="tablist" aria-label="Diapositives">
+        <div class="oic-hero__dots" role="tablist" aria-label="{{ __('Diapositives') }}">
             @for ($i = 0; $i < $slides; $i++)
-                <button type="button" role="tab" aria-label="Diapositive {{ $i + 1 }}"
+                <button type="button" role="tab" aria-label="{{ __('oic.a11y.slide', ['number' => $i + 1]) }}"
                         @class(['oic-hero__dot', 'is-active' => $i === (int) $current]) aria-selected="{{ $i === (int) $current ? 'true' : 'false' }}"
                         :class="{ 'is-active': cur === {{ $i }} }" :aria-selected="cur === {{ $i }} ? 'true' : 'false'"
                         @click="cur = {{ $i }}; $dispatch('oic-hero-select', {{ $i }})"></button>

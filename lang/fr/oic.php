@@ -6,6 +6,8 @@ return [
 
     'site_name' => 'Office Ivoirien des Chargeurs',
 
+    'back_to_top' => 'Revenir en haut de la page',
+
     'header' => [
         'online' => 'Plateformes en ligne 24h/7',
         'press' => 'Espace presse',
@@ -42,9 +44,43 @@ return [
         'read_more' => 'En savoir plus',
     ],
 
-    // Message technique provisoire : les formulaires ne sont pas encore reliés à l'envoi.
+    // Formulaires (textes repris de la v3, lang/fr/oic.php « forms »).
     'forms' => [
-        'not_connected' => 'Ce formulaire n’est pas encore relié : votre demande n’a pas été transmise.',
+        'sent_title' => 'Demande envoyée',
+        'sent' => 'Merci. Votre demande a bien été transmise sous le numéro :reference. Un accusé de réception vous a été adressé par e-mail.',
+        'ticket_not_found_title' => 'Ticket introuvable',
+        'ticket_not_found' => 'Aucun ticket ne correspond au numéro :number. Vérifiez le numéro, ou contactez-nous à :email ou au :phone.',
+        // Messages de confirmation de la maquette moderne (textes des écrans d'origine), par formulaire.
+        'contact_sent_title' => 'Message envoyé',
+        'contact_sent' => 'Merci. Votre message a bien été transmis sous le numéro :reference. Un accusé de réception vous a été adressé par e-mail.',
+        'career_sent_title' => 'Candidature envoyée',
+        'career_sent' => 'Merci. Votre candidature a bien été transmise sous le numéro :reference. Un accusé de réception vous a été adressé par e-mail.',
+        'appointment_confirmed' => 'Rendez-vous confirmé. Une confirmation et un rappel vous seront envoyés. Numéro de référence : :reference.',
+        'ethics_sent_title' => 'Signalement transmis',
+        'ethics_sent' => 'Votre signalement a bien été transmis au Comité d’éthique sous le numéro :reference. Conservez ce numéro si vous souhaitez y faire référence.',
+        'ticket_created_title' => 'Votre ticket :reference a été créé',
+        'ticket_created' => 'Un accusé de réception vous a été envoyé par e-mail. Conservez ce numéro pour suivre votre demande.',
+    ],
+
+    'a11y' => [
+        'slide' => 'Diapositive :number',
+    ],
+
+    // Compteurs (repris de la v3, lang/fr/oic.php « map » et « search »).
+    'map' => [
+        'site_singular' => 'site',
+        'site_plural' => 'sites',
+    ],
+
+    'search' => [
+        'document_singular' => 'document',
+        'document_plural' => 'documents',
+    ],
+
+    // Partage d'un article (repris de la v3).
+    'share' => [
+        'copy' => 'Copier le lien',
+        'copied' => 'Lien copié',
     ],
 
     // Bandeau provisoire des pages en attente d'intégration.

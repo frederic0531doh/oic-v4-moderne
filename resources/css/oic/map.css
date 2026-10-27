@@ -1,0 +1,15 @@
+/* Carte interactive de la Cartographie (chargée avec Leaflet par resources/js/oic-map.js), reprise de la v3.
+   Le cadre (.map-canvas : arrondis, bordure, hauteur) reste celui de la maquette (pages/contact.css). */
+
+/* Contexte d'empilement propre : les calques Leaflet (z-index jusqu'à 1000) restent sous l'en-tête et ses menus. */
+.oic-map__canvas { position: absolute; inset: 0; z-index: 0; isolation: isolate; font-family: var(--font-body); }
+.oic-map--ready { padding: 0 !important; }
+.oic-map__locate { position: absolute; top: 12px; right: 12px; z-index: 1; }
+.oic-map__message { position: absolute; left: 12px; right: 12px; bottom: 28px; z-index: 1; margin: 0; padding: 8px 12px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+
+.oic-map__popup { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); }
+.oic-map__popup .caption { color: var(--ink-muted); }
+.oic-map__popup strong { color: var(--bleu-nuit); }
+.oic-map__popup a { color: var(--bleu); font-weight: 600; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--ink-muted); }
+.leaflet-container a:focus-visible { outline: 3px solid #F27E2F; outline-offset: 2px; }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Informations légales</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Aucun" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Informations légales" title="Informations légales" lead="Mentions légales, politique de confidentialité, conditions générales d’utilisation et gestion des cookies du site oic.ci." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 48px 24px 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+      <nav aria-label="Rubriques" style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button type="button" aria-current="{{t.current}}" onClick="{{t.pick}}" class="body" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </nav>
+      <article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; max-width: 76ch;">
+        <h2 class="h2" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">{{doc.title}}</h2>
+        <p class="caption" style="margin: 0; color: var(--ink-muted);">Dernière mise à jour : [date]</p>
+        <sc-for list="{{doc.sections}}" as="s" hint-placeholder-count="4">
+          <section style="display: flex; flex-direction: column; gap: 8px;">
+            <h3 class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{s.h}}</h3>
+            <p class="body" style="margin: 0;">{{s.p}}</p>
+          </section>
+        </sc-for>
+      </article>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0 }; }
+  renderVals() {
+    const docs = [
+      { label: 'Mentions légales', title: 'Mentions légales', sections: [
+        { h: 'Éditeur', p: 'Office Ivoirien des Chargeurs (OIC), société anonyme à participation financière publique majoritaire au capital de 752 740 000 FCFA. Siège : Abidjan, Treichville, rue Le Havre, Zone portuaire — 01 BP 3709 Abidjan 01. Tél. : +225 27 21 25 99 33 — info@oic.ci. RCCM : [à compléter].' },
+        { h: 'Directeur de la publication', p: 'Le Directeur général de l’OIC.' },
+        { h: 'Hébergement', p: '[Nom, adresse et contact de l’hébergeur à compléter].' },
+        { h: 'Propriété intellectuelle', p: 'Le logo, la charte graphique, les textes et les photos du site sont la propriété de l’OIC ou de leurs auteurs. Toute reproduction sans autorisation est interdite. Les logos officiels sont disponibles dans l’espace presse.' }
+      ] },
+      { label: 'Politique de confidentialité', title: 'Politique de confidentialité', sections: [
+        { h: 'Notre engagement', p: 'Conformément à sa politique de protection de la vie privée (ISO 27701) et à la loi ivoirienne de 2013 relative à la protection des données à caractère personnel, l’OIC ne collecte que les données strictement nécessaires et les protège.' },
+        { h: 'Données collectées', p: 'Identité et coordonnées saisies dans les formulaires (contact, ticket, rendez-vous, inscription, candidature, signalement), et données techniques de navigation.' },
+        { h: 'Finalités et durée', p: 'Répondre à vos demandes, suivre vos tickets et rendez-vous, gérer les inscriptions et candidatures. Chaque donnée est conservée pendant une durée limitée : [durées à préciser par type de traitement].' },
+        { h: 'Vos droits', p: 'Vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression. Pour l’exercer : [adresse du correspondant données personnelles]. Vous pouvez saisir l’ARTCI, autorité de protection des données en Côte d’Ivoire.' }
+      ] },
+      { label: 'Conditions générales d’utilisation', title: 'Conditions générales d’utilisation', sections: [
+        { h: 'Objet', p: 'Les présentes conditions encadrent l’accès au site oic.ci et à ses services d’information. Les plateformes BSC, DUT, SYSANEV et Bourse de Fret disposent de leurs propres conditions.' },
+        { h: 'Accès au site', p: 'Le site est accessible gratuitement, 24h/24 et 7j/7, sauf interruption pour maintenance ou cas de force majeure.' },
+        { h: 'Responsabilité', p: 'L’OIC veille à l’exactitude des informations publiées, qui ont une valeur indicative. Les textes officiels font seuls foi.' },
+        { h: 'Liens externes', p: 'Les liens vers des sites tiers sont fournis pour information ; l’OIC n’est pas responsable de leur contenu.' }
+      ] },
+      { label: 'Cookies', title: 'Gestion des cookies', sections: [
+        { h: 'Cookies nécessaires', p: 'Indispensables au fonctionnement du site (langue, sécurité des formulaires). Ils ne peuvent pas être désactivés.' },
+        { h: 'Mesure d’audience', p: 'Utilisés seulement avec votre accord, pour améliorer le site. [Outil de mesure à préciser].' },
+        { h: 'Vos choix', p: 'Vous pouvez modifier vos préférences à tout moment depuis le lien « Cookies » du pied de page.' }
+      ] }
+    ];
+    const i = this.state.tab;
+    const on = 'cursor: pointer; text-align: left; padding: 12px 16px; border-radius: 8px; border: 0; background: var(--bleu-brume); color: var(--bleu); font-weight: 600; font-family: var(--font-body);';
+    const off = 'cursor: pointer; text-align: left; padding: 12px 16px; border-radius: 8px; border: 0; background: transparent; color: var(--ink); font-family: var(--font-body);';
+    return {
+      tabs: docs.map((d, k) => ({ label: d.label, current: i === k ? 'page' : 'false', style: i === k ? on : off, pick: () => this.setState({ tab: k }) })),
+      doc: docs[i]
+    };
+  }
+}
+</script>
+</body>
+</html>

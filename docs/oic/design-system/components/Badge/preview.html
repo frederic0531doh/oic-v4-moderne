@@ -1,0 +1,17 @@
+<!-- @dsCard group="Statuts" height=64 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Badge — aperçu</title></head>
+<body>
+<div id="root" style="padding:20px;display:flex;flex-wrap:wrap;gap:8px"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.Badge,{tone:'info'},'BSC · En cours de traitement'),
+ h(O.Badge,{tone:'succes'},'DUT · Traité'),
+ h(O.Badge,{tone:'attente'},'Ticket · En attente'),
+ h(O.Badge,{tone:'danger'},'Rejeté'),
+ h(O.Badge,{tone:'neutre'},'Brouillon')));
+</script>
+</body>
+</html>

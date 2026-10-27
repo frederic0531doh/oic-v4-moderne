@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Observatoire logistique</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Données &amp; Statistiques" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Données &amp; Statistiques" title="Observatoire logistique" lead="Une plateforme unique d’information sur la chaîne logistique ivoirienne, pour éclairer les décisions de l’ensemble des acteurs." image="/_blob/4e84a67c9642fd91b861d1cd576e665c" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 64px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Une tour de contrôle" light="de la supply chain"></x-import>
+        <p class="body" style="margin: 0;">L’Observatoire des transports et de la logistique répond à la première orientation stratégique du PSD 2025-2029 : mettre à disposition des informations sur tout ou partie de la chaîne d’approvisionnement au sein d’une plateforme unique, pour l’ensemble des acteurs, afin de favoriser les prises de décision.</p>
+        <p class="body" style="margin: 0;">Il est porté par la Direction Observatoire, Prospective et Performance Logistique (DOPPL), au sein de son Département de l’Observatoire des transports et de la logistique.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#" target="_blank" rel="noopener" class="oic-btn oic-btn--primary oic-btn--lg button">Ouvrir le portail de l’Observatoire ↗</a>
+          <a href="Indicateurs.dc.html" class="oic-btn oic-btn--secondary oic-btn--lg button">Voir les indicateurs clés</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; display: flex; justify-content: center;">
+        <x-import component-from-global-scope="OIC.CircleFrame" src="/_blob/8c6e5d0aad01db4408e6ee6d171237f2" alt="Corridor rail et route" size="{{size}}"></x-import>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Ce que" light="vous y trouvez"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Flux de marchandises</p><p class="small" style="margin: 0;">Connaissance des flux à l’import et à l’export, par port et par corridor.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Performance logistique</p><p class="small" style="margin: 0;">Mesure de la performance de la chaîne : coûts, délais, fluidité.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Veille et prospective</p><p class="small" style="margin: 0;">Études, rapports de veille et documentation du secteur logistique.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Logistique durable</p><p class="small" style="margin: 0;">Données utiles à une logistique durable et à la feuille de route de la logistique urbaine.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Sources" light="de données"></x-import>
+      <p class="body" style="margin: 0; max-width: 72ch;">L’Observatoire consolide les données des services de l’OIC et des partenaires de la chaîne logistique, dans le cadre juridique de gouvernance des données en cours de mise en place.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu); color: var(--on-inverse);">BSC</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu); color: var(--on-inverse);">DUT</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu); color: var(--on-inverse);">Géolocalisation</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Port Autonome d’Abidjan</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Port Autonome de San-Pedro</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Douanes ivoiriennes</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Observatoire de la Fluidité des Transports</span>
+        <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">DGTTC</span>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return { size: 340 }; }
+}
+</script>
+</body>
+</html>

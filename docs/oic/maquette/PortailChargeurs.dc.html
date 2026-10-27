@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Portail Chargeurs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Services" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Services" title="Portail Chargeurs" lead="Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors." image="/_blob/6711f76262f9f8b850f6f58019e9b472" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 56px 24px 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+      <div role="tablist" aria-label="Type d’offre" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--surface-alt); align-self: flex-start;">
+        <button type="button" role="tab" aria-selected="{{tabNum.selected}}" onClick="{{tabNum.pick}}" class="button" style="{{tabNum.style}}">Offres numériques</button>
+        <button type="button" role="tab" aria-selected="{{tabTer.selected}}" onClick="{{tabTer.pick}}" class="button" style="{{tabTer.style}}">Offres de terrain</button>
+      </div>
+
+      <sc-if value="{{showNum}}" hint-placeholder-val="{{true}}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 24px;">
+          <sc-for list="{{digital}}" as="o" hint-placeholder-count="4">
+            <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 14px; background: var(--surface);">
+              <div style="display: flex; gap: 16px; align-items: center;">
+                <span style="flex: none; width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--bleu-brume); color: var(--bleu); display: grid; place-items: center; font-family: var(--font-condensed); font-weight: 800; font-size: 20px;">{{o.sigle}}</span>
+                <div><h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">{{o.title}}</h2><p class="caption" style="margin: 2px 0 0; color: var(--ink-muted);">{{o.since}}</p></div>
+              </div>
+              <p class="small" style="margin: 0;">{{o.text}}</p>
+              <ul class="small" style="margin: 0; padding-left: 18px; color: var(--ink-muted);"><sc-for list="{{o.points}}" as="p" hint-placeholder-count="3"><li>{{p}}</li></sc-for></ul>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;">
+                <a href="#" target="_blank" rel="noopener" class="oic-btn oic-btn--primary oic-btn--sm button">{{o.cta}} ↗</a>
+                <a href="Faq.dc.html" class="oic-btn oic-btn--ghost oic-btn--sm button">Guide et procédure</a>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showTer}}" hint-placeholder-val="{{false}}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
+          <sc-for list="{{field}}" as="o" hint-placeholder-count="5">
+            <article style="padding: 28px; border-radius: var(--radius-lg); background: var(--surface-alt); display: flex; flex-direction: column; gap: 12px;">
+              <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{o.kind}}</span>
+              <h2 class="h3" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{o.title}}</h2>
+              <p class="small" style="margin: 0;">{{o.text}}</p>
+              <ul class="small" style="margin: 0; padding-left: 18px; color: var(--ink-muted);"><sc-for list="{{o.points}}" as="p" hint-placeholder-count="3"><li>{{p}}</li></sc-for></ul>
+              <a href="{{o.href}}" class="button" style="margin-top: auto; color: var(--bleu); text-decoration: none;">{{o.cta}} →</a>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px;">
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Procédures" light="et formulaires"></x-import>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{forms}}" as="f" hint-placeholder-count="5">
+            <li style="display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 18px; background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <span class="small" style="color: var(--ink);">{{f.name}}</span>
+              <a href="Documentation.dc.html" class="caption" style="color: var(--bleu); white-space: nowrap;">{{f.format}} · Télécharger</a>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+        <x-import component-from-global-scope="OIC.Notice" title="Une difficulté sur une plateforme ?">Créez un ticket : notre centre de services vous répond et suit votre demande jusqu’à sa résolution.</x-import>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="Ticketing.dc.html" class="oic-btn oic-btn--primary oic-btn--md button">Créer un ticket</a>
+          <a href="Cartographie.dc.html" class="oic-btn oic-btn--secondary oic-btn--md button">Trouver une antenne</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'num' }; }
+  renderVals() {
+    const on = 'border: 0; cursor: pointer; padding: 12px 24px; border-radius: 999px; background: var(--bleu); color: var(--on-inverse);';
+    const off = 'border: 0; cursor: pointer; padding: 12px 24px; border-radius: 999px; background: transparent; color: var(--bleu-nuit);';
+    const t = this.state.tab;
+    return {
+      showNum: t === 'num', showTer: t === 'ter',
+      tabNum: { selected: t === 'num' ? 'true' : 'false', style: t === 'num' ? on : off, pick: () => this.setState({ tab: 'num' }) },
+      tabTer: { selected: t === 'ter' ? 'true' : 'false', style: t === 'ter' ? on : off, pick: () => this.setState({ tab: 'ter' }) },
+      digital: [
+        { sigle: 'BSC', title: 'Bordereau de Suivi des Cargaisons', since: 'Arrimé au GUCE depuis le 18 septembre 2020', text: 'Outil électronique de traçabilité des marchandises en provenance et à destination de la Côte d’Ivoire, qui facilite et anticipe la procédure de dédouanement.', points: ['Collecte de données pour les statistiques d’import et d’export', 'Fenêtre « Navire-équipage » : sûreté et sécurité des marchandises et du navire', 'Obtention en ligne, 24h/7'], cta: 'Accéder au BSC en ligne' },
+        { sigle: 'DUT', title: 'Document Unique de Transport', since: 'En vigueur depuis le 1er juin 2018', text: 'Outil de suivi du trafic routier de marchandises, il remplace la lettre de voiture nationale, internationale et la feuille de route.', points: ['Traçabilité du voyage et matérialisation du contrat', 'Sécurisation des relations entre transporteur et affréteur', 'Statistiques sur le trafic de marchandises et de camions'], cta: 'Éditer un DUT' },
+        { sigle: 'FRET', title: 'Bourse de Fret électronique', since: 'Projet de l’OIC', text: 'Plateforme de mise en relation des chargeurs et des transporteurs routiers pour une gestion rationnelle du fret.', points: ['Offres de fret et capacités de transport', 'Mise en relation chargeurs et transporteurs', '[Fonctionnalités détaillées à confirmer]'], cta: 'Accéder à la Bourse de Fret' },
+        { sigle: 'GEO', title: 'Géolocalisation des convois', since: 'Suivi du transport routier', text: 'Suivi en temps réel des camions de transport de marchandises sur le territoire ivoirien.', points: ['Position de l’ensemble des camions du convoi', 'Historique des déplacements et points d’intérêt', 'Zones de geofencing et corridors'], cta: 'Se connecter au suivi' }
+      ],
+      field: [
+        { kind: 'Infrastructure', title: 'Parcs de stationnement des camions', text: 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.', points: ['Formalités avant le départ des camions', 'Espaces de repos pour les chauffeurs', 'Gardiennage 24h/24'], cta: 'Voir sur la carte', href: 'Cartographie.dc.html' },
+        { kind: 'Infrastructure', title: 'Entrepôt réel sous douane', text: 'Infrastructure d’appui au commerce pour les opérateurs économiques à l’import.', points: ['Dédouanement fractionné des marchandises', 'Stockage de longue durée', 'Tarifs préférentiels'], cta: 'Demander une réservation', href: 'Contact.dc.html' },
+        { kind: 'Service', title: 'Transit', text: 'Facilite et sécurise le transfert et la mise en entrepôt des marchandises à l’import, conformément au régime douanier IM 7 (ex D11).', points: ['Transfert sécurisé', 'Mise en entrepôt conforme'], cta: 'Nous contacter', href: 'Contact.dc.html' },
+        { kind: 'Service', title: 'Escorte', text: 'Suivi physique des véhicules de transport de marchandises, du départ à l’arrivée, avec la participation des forces de défense et de sécurité.', points: ['Sur tout le territoire ivoirien', 'Couplée à la géolocalisation'], cta: 'Demander une escorte', href: 'Contact.dc.html' },
+        { kind: 'Adhésion', title: 'Carte du chargeur', text: 'Service d’adhésion qui identifie le chargeur auprès de l’OIC et facilite l’accès à ses services.', points: ['[Modalités d’adhésion à confirmer]', 'Accès facilité aux offres'], cta: 'Prendre rendez-vous', href: 'RendezVous.dc.html' }
+      ],
+      forms: [
+        { name: 'Procédure d’obtention du BSC en ligne', format: 'PDF' },
+        { name: 'Guide d’édition du Document Unique de Transport', format: 'PDF' },
+        { name: 'Formulaire de demande d’escorte', format: 'PDF' },
+        { name: 'Demande de stockage en entrepôt sous douane', format: 'PDF' },
+        { name: 'Formulaire d’adhésion — carte du chargeur', format: 'PDF' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

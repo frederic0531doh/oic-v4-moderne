@@ -1,0 +1,16 @@
+<!-- @dsCard group="Données" height=170 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>StatTile — aperçu</title></head>
+<body>
+<div id="root" style="padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.StatTile,{value:'+ 40',unit:'ans',label:'au service des opérateurs économiques de la chaîne des transports'}),
+ h(O.StatTile,{value:'1969',label:'Création par la loi n° 69-240 du 9 juin 1969'}),
+ h(O.StatTile,{value:'2',unit:'antennes',label:'Abidjan et San Pedro'}),
+ h('div',{style:{background:'var(--bleu-nuit)'}},h(O.StatTile,{inverse:true,value:'1968',label:'CNUCED de New Delhi, à l’origine des conseils de chargeurs'}))));
+</script>
+</body>
+</html>

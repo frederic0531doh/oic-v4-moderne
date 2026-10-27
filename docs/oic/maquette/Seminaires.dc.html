@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Séminaires &amp; formations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Services" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Services" title="Séminaires &amp; formations" lead="L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management." image="/_blob/ac697535dfb98b4dcacdbe7a07050557" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 64px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+      <div style="flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Prochaines" light="sessions">Choisissez une session pour vous inscrire.</x-import>
+        <sc-for list="{{sessions}}" as="s" hint-placeholder-count="4">
+          <article style="{{s.cardStyle}}">
+            <div style="flex: none; width: 88px; text-align: center; padding: 10px 0; border-radius: var(--radius-md); background: var(--bleu-brume);">
+              <p class="caption" style="margin: 0; color: var(--bleu); text-transform: uppercase;">{{s.month}}</p>
+              <p class="stat" style="margin: 0; color: var(--bleu); font-family: var(--font-condensed); font-size: 36px; line-height: 40px;">{{s.day}}</p>
+            </div>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+              <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{s.kind}} · {{s.place}}</span>
+              <h3 class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{s.title}}</h3>
+              <p class="small" style="margin: 0; color: var(--ink-muted);">{{s.audience}}</p>
+            </div>
+            <button type="button" onClick="{{s.pick}}" class="oic-btn oic-btn--secondary oic-btn--sm button" style="align-self: center;">{{s.label}}</button>
+          </article>
+        </sc-for>
+        <p class="caption" style="margin: 0; color: var(--ink-muted);">[Calendrier et lieux à fournir par la DACCSL]</p>
+      </div>
+
+      <form style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); background: var(--surface);">
+        <h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Inscription</h2>
+        <div style="padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface-alt);">
+          <p class="caption" style="margin: 0; color: var(--ink-muted);">Session choisie</p>
+          <p class="body-strong" style="margin: 2px 0 0; color: var(--bleu-nuit);">{{chosen}}</p>
+        </div>
+        <x-import component-from-global-scope="OIC.FormField" label="Nom et prénom" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Entreprise" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Profil" as="select" options="{{profiles}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Adresse e-mail" type="email" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Téléphone" type="tel" hint="Format : +225 07 00 00 00 00"></x-import>
+        <x-import component-from-global-scope="OIC.Button" variant="primary" type="submit" icon-right="arrow-right">Confirmer mon inscription</x-import>
+        <p class="caption" style="margin: 0; color: var(--ink-muted);">Vous recevrez une confirmation par e-mail, puis une attestation de participation à l’issue de la session.</p>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding: 64px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Supports" light="à télécharger"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+        <a href="Documentation.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 18px; background: var(--surface); border-radius: var(--radius-md); text-decoration: none; color: var(--ink);"><span class="caption" style="padding: 4px 8px; border-radius: var(--radius-sm); background: var(--bleu-brume); color: var(--bleu);">PDF</span><span class="small">[Support de formation — commerce international]</span></a>
+        <a href="Documentation.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 18px; background: var(--surface); border-radius: var(--radius-md); text-decoration: none; color: var(--ink);"><span class="caption" style="padding: 4px 8px; border-radius: var(--radius-sm); background: var(--bleu-brume); color: var(--bleu);">PDF</span><span class="small">[Support de formation — BSC et DUT]</span></a>
+        <a href="Documentation.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 18px; background: var(--surface); border-radius: var(--radius-md); text-decoration: none; color: var(--ink);"><span class="caption" style="padding: 4px 8px; border-radius: var(--radius-sm); background: var(--bleu-brume); color: var(--bleu);">PDF</span><span class="small">[Support — sensibilisation RSE des chauffeurs]</span></a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 0 }; }
+  renderVals() {
+    const list = [
+      { month: '[Mois]', day: '[JJ]', kind: 'Séminaire', place: 'Abidjan', title: 'Techniques du commerce international pour les chargeurs', audience: 'Importateurs, exportateurs, transitaires' },
+      { month: '[Mois]', day: '[JJ]', kind: 'Atelier', place: 'San Pedro', title: 'Maîtriser le BSC en ligne et le DUT', audience: 'Chargeurs, commissionnaires en douane' },
+      { month: '[Mois]', day: '[JJ]', kind: 'Atelier', place: 'Abidjan', title: 'Anticiper ses coûts d’importation avec SYSANEV', audience: 'Importateurs, banques' },
+      { month: '[Mois]', day: '[JJ]', kind: 'Colloque', place: 'Bouaké', title: 'Logistique durable et responsabilité sociétale', audience: 'Acteurs de la chaîne logistique' }
+    ];
+    const base = 'display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 20px; border-radius: var(--radius-lg); background: var(--surface);';
+    return {
+      yes: true,
+      profiles: ['Importateur', 'Exportateur', 'Transitaire', 'Commissionnaire en douane', 'Transporteur', 'Autre'],
+      chosen: list[this.state.picked].title,
+      sessions: list.map((s, i) => ({ ...s, label: this.state.picked === i ? 'Sélectionnée' : 'Choisir', cardStyle: base + (this.state.picked === i ? ' border: 2px solid var(--bleu);' : ' border: 1px solid var(--border);'), pick: () => this.setState({ picked: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

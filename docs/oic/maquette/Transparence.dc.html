@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Transparence</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Aucun" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Transparence" title="Transparence" lead="Rapports annuels, rapport de responsabilité sociétale, certifications et dispositif d’éthique : l’OIC rend compte de sa gestion et de sa performance." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 56px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;">
+      <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Rapports</span>
+        <h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Rapports annuels</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+          <li style="display: flex; justify-content: space-between;"><span class="small">Rapport annuel [2025]</span><a href="#" class="caption">PDF</a></li>
+          <li style="display: flex; justify-content: space-between;"><span class="small">Rapport annuel [2024]</span><a href="#" class="caption">PDF</a></li>
+          <li style="display: flex; justify-content: space-between;"><span class="small">Rapport annuel [2023]</span><a href="#" class="caption">PDF</a></li>
+        </ul>
+      </article>
+      <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">RSE · GRI</span>
+        <h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Rapport de responsabilité sociétale</h2>
+        <p class="small" style="margin: 0;">Établi selon les bonnes pratiques de la Global Reporting Initiative : fondamentaux de l’engagement sociétal, avancées de l’année écoulée et état de conformité légale, environnementale, sociale et sociétale.</p>
+        <a href="#" class="oic-btn oic-btn--primary oic-btn--sm button" style="align-self: flex-start;">Télécharger le rapport [année]</a>
+      </article>
+      <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Certifications</span>
+        <h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Certifié ISO 9001 et ISO 27001</h2>
+        <div style="display: flex; gap: 16px; align-items: center;">
+          <img src="/_blob/be4eea63d6e5289aebae2afa3ec7d6ed" alt="AFAQ ISO 9001 Qualité" style="width: 88px; height: auto;">
+          <img src="/_blob/62d2553cc382d6aa470d7d270a930ab0" alt="AFAQ ISO 27001 Sécurité de l’information" style="width: 88px; height: auto;">
+        </div>
+        <p class="small" style="margin: 0;">Deux certifications délivrées par AFNOR Certification : qualité (ISO 9001) et sécurité de l’information (ISO 27001). Le périmètre figure dans les certificats. Un diagnostic de performance globale et durable est réalisé chaque année depuis janvier 2018.</p>
+        <a href="https://certificats-attestations.afnor.org" target="_blank" rel="noopener" class="oic-btn oic-btn--secondary oic-btn--sm button" style="align-self: flex-start;">Certificats AFNOR ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Éthique" light="et signalement"></x-import>
+        <p class="body" style="margin: 0;">Le code d’éthique et de conduite de l’OIC décline ses sept valeurs. Le Comité d’éthique veille à leur respect et traite en toute indépendance les signalements et remontées d’alerte.</p>
+        <p class="body" style="margin: 0;">La politique de bonne gouvernance (ISO 37001) engage l’OIC à des services transparents et équitables, au respect des intérêts de chaque partie et à une gestion conforme des flux financiers.</p>
+        <a href="#" class="oic-btn oic-btn--secondary oic-btn--md button" style="align-self: flex-start;">Lire le code d’éthique (PDF)</a>
+      </div>
+      <form style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border);">
+        <h2 class="h3" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">Signaler un manquement</h2>
+        <x-import component-from-global-scope="OIC.Notice" title="Confidentiel">Votre signalement est transmis uniquement au Comité d’éthique. Vous pouvez rester anonyme.</x-import>
+        <label class="small" style="display: flex; gap: 10px; align-items: center;"><input type="checkbox" checked="{{anon}}" onChange="{{toggleAnon}}"> Je souhaite rester anonyme</label>
+        <sc-if value="{{named}}" hint-placeholder-val="{{true}}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <x-import component-from-global-scope="OIC.FormField" label="Nom et prénom"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="E-mail ou téléphone"></x-import>
+          </div>
+        </sc-if>
+        <x-import component-from-global-scope="OIC.FormField" label="Nature du signalement" as="select" options="{{kinds}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Description des faits" as="textarea" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Pièce jointe" type="file" hint="PDF ou image, 5 Mo maximum."></x-import>
+        <x-import component-from-global-scope="OIC.Button" variant="primary" type="submit">Envoyer au Comité d’éthique</x-import>
+      </form>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { anon: true }; }
+  renderVals() {
+    return {
+      yes: true,
+      anon: this.state.anon,
+      named: !this.state.anon,
+      toggleAnon: () => this.setState({ anon: !this.state.anon }),
+      kinds: ['Corruption ou conflit d’intérêts', 'Fraude', 'Manquement au code d’éthique', 'Discrimination ou harcèlement', 'Atteinte aux données personnelles', 'Autre']
+    };
+  }
+}
+</script>
+</body>
+</html>

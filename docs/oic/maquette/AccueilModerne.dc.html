@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Accueil (version moderne)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<link rel="stylesheet" href="themes/moderne.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;800&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+.lg{min-width:44px;min-height:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#BDC8DC;font:600 13px Montserrat,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lg:hover{color:#FFFFFF}.lg.on,.lg.on:hover{background:#FFFFFF;color:#061A33}
+a{color:#065495}a:hover{color:#043F70}
+.mx{--nuit:#061A33;--nuit-2:#0B2A52;--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.16)}
+.mx *{box-sizing:border-box}
+.mx-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mx-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+/* Hero */
+.mx-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease}
+.mx-hero-img.on{opacity:1;animation:mxKen 9s ease-out forwards}
+@keyframes mxKen{from{transform:scale(1.12)}to{transform:scale(1)}}
+.mx-htxt{position:absolute;left:0;top:0;right:0;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s}
+.mx-htxt.on{opacity:1;transform:none;pointer-events:auto;animation:mxUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mxUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.mx-route{stroke-dasharray:6 14;animation:mxDash 2.4s linear infinite}
+.mx-route.slow{animation-duration:4s}
+@keyframes mxDash{to{stroke-dashoffset:-200}}
+.mx-bar{position:relative;flex:1 1 0;height:4px;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;cursor:pointer}
+.mx-bar::before{content:"";position:absolute;inset:-14px 0}
+.mx-bar span{position:absolute;inset:0;width:0;background:#F27E2F}
+.mx-bar.done span{width:100%}
+.mx-bar.on span{animation:mxFill 6s linear forwards}
+@keyframes mxFill{from{width:0}to{width:100%}}
+.mx-nav a.mx-link{color:#FFFFFF;text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px;position:relative}
+.mx-nav a.mx-link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#F27E2F;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.mx-nav a.mx-link:hover::after,.mx-nav a.mx-link.on::after,.mx-item:focus-within a.mx-link::after{transform:scaleX(1)}
+.mx-nav a.mx-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.mx-chev{opacity:.85;transition:transform .3s}
+.mx-item{position:relative}
+.mx-item:hover .mx-chev,.mx-item:focus-within .mx-chev{transform:rotate(180deg)}
+.mx-panel{display:none;position:absolute;left:-20px;top:100%;z-index:30;width:560px;padding:16px;border-radius:22px;background:#FFFFFF;box-shadow:0 30px 60px rgba(0,0,0,.35);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mx-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.mx-item:hover .mx-panel,.mx-item:focus-within .mx-panel{display:grid;animation:mxPanel .25s ease-out}
+@keyframes mxPanel{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mx-sub{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#061A33;transition:background .2s}
+.mx-sub:hover{background:#F2F6FB;color:#061A33}
+.mx-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.mx-btn svg{transition:transform .25s}
+.mx-btn:hover svg{transform:translateX(4px)}
+.mx-btn--accent{background:#F27E2F;color:#FFFFFF}
+.mx-btn--accent:hover{color:#FFFFFF;transform:translateY(-2px);box-shadow:0 12px 28px rgba(242,126,47,.45)}
+.mx-btn--glass{background:rgba(255,255,255,.1);color:#FFFFFF;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.mx-btn--glass:hover{color:#FFFFFF;background:rgba(255,255,255,.2)}
+.mx-btn--blue{background:#065495;color:#FFFFFF}
+.mx-btn--blue:hover{color:#FFFFFF;background:#043F70;transform:translateY(-2px);box-shadow:0 12px 28px rgba(6,84,149,.35)}
+.mx-btn--line{border:1.5px solid #065495;color:#065495}
+.mx-btn--line:hover{background:#E6EEF5;color:#043F70}
+.mx-tab{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:transparent;color:#BDC8DC;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.mx-tab.on{background:#FFFFFF;color:#061A33}
+.mx-input{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(6,26,51,.45);color:#FFFFFF;font:500 16px Montserrat,sans-serif;outline:none}
+.mx-input::placeholder{color:#9FB0C9}
+.mx-input:focus{border-color:#F27E2F;box-shadow:0 0 0 3px rgba(242,126,47,.3)}
+.mx-pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#46A24B;flex:none}
+.mx-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#46A24B;animation:mxPing 1.8s ease-out infinite}
+@keyframes mxPing{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+/* Ticker */
+.mx-ticker{display:flex;width:max-content;animation:mxMarq 38s linear infinite}
+.mx-ticker:hover{animation-play-state:paused}
+@keyframes mxMarq{to{transform:translateX(-50%)}}
+/* Cards */
+.mx-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:#FFFFFF;border:1px solid #DCE5EF;text-decoration:none;color:#1F2A37;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.mx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#065495,#46A24B 55%,#F27E2F);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.mx-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(6,84,149,.16);border-color:transparent;color:#1F2A37}
+.mx-card:hover::before{opacity:1}
+.mx-card .mx-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#E6EEF5;color:#065495;transition:background .35s,color .35s,transform .35s}
+.mx-card:hover .mx-ico{background:#065495;color:#FFFFFF;transform:rotate(-6deg)}
+.mx-card .mx-go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:600;font-size:15px;color:#065495}
+.mx-card .mx-go svg{transition:transform .3s}
+.mx-card:hover .mx-go svg{transform:translateX(6px)}
+.mx-chart i{display:block;flex:1 1 0;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#065495,#5FA8E8);transform-origin:bottom;animation:mxGrow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.mx-chart i.hi{background:linear-gradient(to top,#F27E2F,#FFB37A)}
+@keyframes mxGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.mx-news{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#FFFFFF;border:1px solid #DCE5EF;text-decoration:none;color:#1F2A37;transition:transform .35s,box-shadow .35s}
+.mx-news:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(6,84,149,.14);color:#1F2A37}
+.mx-news .mx-ph{height:220px;overflow:hidden}
+.mx-news img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mx-news:hover img{transform:scale(1.07)}
+.mx-glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mx-hub{animation:mxHub 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mxHub{50%{transform:scale(1.25)}}
+.mx-ring{transform-box:fill-box;transform-origin:center;animation:mxRing 2.6s ease-out infinite}
+@keyframes mxRing{from{transform:scale(.6);opacity:.8}to{transform:scale(2.6);opacity:0}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+@supports (animation-timeline: view()){
+  .rv{animation:mxRv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  @keyframes mxRv{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
+}
+@media (prefers-reduced-motion: reduce){
+  .mx *,.mx *::before,.mx *::after{animation:none !important;transition:none !important}
+  .mx-hero-img.on,.mx-htxt.on{opacity:1}
+}
+@media (max-width: 900px){
+  .mx-navlinks{display:none !important}
+  .mx-h1{font-size:44px !important;line-height:48px !important}
+  .mx-bento{grid-template-columns:1fr !important}
+  .mx-bento > *{grid-column:auto !important;grid-row:auto !important}
+}
+</style>
+</helmet>
+<div class="mx th-moderne" style="font-family: Montserrat, sans-serif; color: #1F2A37; background: #FFFFFF; overflow-x: hidden">
+
+  <!-- ===== HERO ===== -->
+  <header style="position: relative; min-height: 800px; background: #061A33; color: #FFFFFF; overflow: hidden; isolation: isolate">
+    <sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+      <img class="mx-hero-img {{s.cls}}" src="{{s.image}}" alt="">
+    </sc-for>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6,26,51,.94) 0%, rgba(6,26,51,.78) 42%, rgba(6,26,51,.25) 100%), linear-gradient(to top, rgba(6,26,51,.9), rgba(6,26,51,0) 40%)"></div>
+    <svg aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55">
+      <path class="mx-route" d="M-40 640 C 300 560, 520 700, 820 560 S 1260 380, 1500 420" fill="none" stroke="#F27E2F" stroke-width="2"></path>
+      <path class="mx-route slow" d="M-40 720 C 380 660, 640 760, 980 640 S 1300 560, 1500 600" fill="none" stroke="#BDC8DC" stroke-width="1.5"></path>
+      <path class="mx-route" d="M600 820 C 700 600, 900 480, 1180 300 S 1400 120, 1520 60" fill="none" stroke="#46A24B" stroke-width="1.5"></path>
+      <circle cx="820" cy="560" r="5" fill="#F27E2F"></circle><circle class="mx-ring" cx="820" cy="560" r="10" fill="none" stroke="#F27E2F" stroke-width="2"></circle>
+      <circle cx="1180" cy="300" r="5" fill="#46A24B"></circle><circle class="mx-ring" cx="1180" cy="300" r="10" fill="none" stroke="#46A24B" stroke-width="2"></circle>
+    </svg>
+
+    <!-- Navigation flottante -->
+    <nav class="mx-nav" aria-label="Navigation principale" style="position: relative; z-index: 3; padding: 20px 24px 0">
+      <div class="mx-glass" style="max-width: 1240px; margin: 0 auto; min-height: 76px; padding: 10px 12px 10px 24px; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+        <a href="AccueilModerne.dc.html" style="display: flex; align-items: center"><img src="/_blob/acce9b363c93bcd44d97f0256f18c0a7" alt="Office Ivoirien des Chargeurs — accueil" style="height: 48px; width: auto; display: block"></a>
+        <div class="mx-navlinks" style="display: flex; gap: 26px; align-items: center">
+          <sc-for list="{{navItems}}" as="it" hint-placeholder-count="6">
+            <div class="mx-item">
+              <a class="mx-link {{it.cls}}" href="{{it.href}}" aria-current="{{it.current}}" aria-haspopup="{{it.popup}}">{{it.label}}<sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}"><svg class="mx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if></a>
+              <sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}">
+                <div class="mx-panel">
+                  <span style="grid-column: 1 / -1; padding: 4px 14px 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #B4500E">{{it.label}}</span>
+                  <sc-for list="{{it.children}}" as="c" hint-placeholder-count="4">
+                    <a class="mx-sub" href="{{c.href}}"><span style="font-weight: 600; font-size: 15px">{{c.label}}</span><span style="font-size: 13px; color: #4A4C4E">{{c.description}}</span></a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <div role="group" aria-label="Langue du site" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3)">
+            <button type="button" class="lg {{frCls}}" onClick="{{setFr}}" aria-pressed="{{frOn}}" lang="fr">FR</button>
+            <button type="button" class="lg {{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}" lang="en">EN</button>
+          </div>
+          <a href="Moderne-Sysanev.dc.html" class="mx-btn mx-btn--accent">Découvrez SYSANEV
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mx-wrap" style="position: relative; z-index: 2; padding-top: 96px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+      <div style="flex: 1 1 560px; min-width: 0; max-width: 700px">
+        <div style="position: relative; min-height: 380px">
+          <sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+            <div class="mx-htxt {{s.cls}}" aria-hidden="{{s.hidden}}">
+              <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2)">
+                <span class="mx-pulse"></span><span class="mx-eyebrow" style="color: #FFFFFF; font-size: 14px">{{s.eyebrow}}</span>
+              </div>
+              <h1 class="mx-h1" style="margin: 24px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 64px; line-height: 68px; letter-spacing: -0.02em; color: #FFFFFF">{{s.title}}</h1>
+              <p style="margin: 20px 0 0; font-size: 20px; line-height: 30px; color: #D5DEEA; max-width: 56ch">{{s.subtitle}}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+                <a href="{{s.href}}" class="mx-btn mx-btn--accent">{{s.cta}}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                <a href="Moderne-Missions.dc.html" class="mx-btn mx-btn--glass">Découvrir l'OIC</a>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 40px; max-width: 420px">
+          <sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+            <button type="button" class="mx-bar {{s.barCls}}" onClick="{{s.pick}}" aria-label="{{s.label}}" aria-current="{{s.current}}"><span></span></button>
+          </sc-for>
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; color: #BDC8DC; margin-left: 8px; min-width: 44px">{{slideNo}} / 04</span>
+        </div>
+      </div>
+
+      <!-- Carte de suivi -->
+      <div class="mx-glass" style="flex: 0 1 400px; min-width: 300px; border-radius: 26px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.3)">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <span class="mx-eyebrow" style="color: #BDC8DC">Suivi express</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #D5DEEA"><span class="mx-pulse"></span>Plateformes en ligne 24h/7</span>
+        </div>
+        <p style="margin: 14px 0 18px; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFFFFF">Où en est votre cargaison ?</p>
+        <div role="tablist" aria-label="Type de document" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(6,26,51,.5); border: 1px solid rgba(255,255,255,.14)">
+          <sc-for list="{{tracks}}" as="t" hint-placeholder-count="3">
+            <button type="button" role="tab" class="mx-tab {{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <label for="mx-track" style="display: block; margin: 18px 0 8px; font-size: 14px; color: #D5DEEA">{{trackLabel}}</label>
+        <input id="mx-track" class="mx-input" type="text" placeholder="{{trackPlaceholder}}">
+        <a href="Moderne-PortailChargeurs.dc.html" class="mx-btn mx-btn--accent" style="width: 100%; justify-content: center; margin-top: 14px">Lancer la recherche
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
+        <p style="margin: 14px 0 0; font-size: 13px; line-height: 19px; color: #9FB0C9">Recherche de démonstration : le branchement aux plateformes BSC, DUT et SYSANEV reste à définir avec l'OIC.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== EN MÉMOIRE ===== -->
+  <a href="Moderne-ArticleHommage.dc.html" style="display: block; background: #0D1B2E; color: #FFFFFF; text-decoration: none; border-top: 1px solid rgba(255,255,255,.12)">
+    <span class="mx-wrap" style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px">
+      <span style="display: flex; align-items: center; gap: 14px">
+        <img src="/_blob/07ba3098396bc39f2c81f483551e6757" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid rgba(255,255,255,.4)">
+        <span style="font-size: 15px; line-height: 22px"><strong>En mémoire de M. Issoufou SIDIBÉ</strong>, Directeur Général de l'OIC (1964 – 2026) · « À jamais dans nos cœurs »</span>
+      </span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #FFA765">Voir l'hommage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </span>
+  </a>
+
+  <!-- ===== BANDEAU DÉFILANT ===== -->
+  <div aria-label="Domaines d'intervention" style="background: #065495; color: #FFFFFF; overflow: hidden; border-top: 1px solid rgba(255,255,255,.12)">
+    <div class="mx-ticker">
+      <sc-for list="{{tickerLoop}}" as="k" hint-placeholder-count="10">
+        <span style="display: inline-flex; align-items: center; gap: 18px; padding: 18px 28px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap">{{k}}<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #F27E2F; transform: rotate(45deg)"></span></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES (BENTO) ===== -->
+  <section style="padding: 112px 0 96px; background: #F5F8FC">
+    <div class="mx-wrap">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 48px">
+        <div style="max-width: 680px">
+          <span class="mx-eyebrow" style="color: #B4500E">01 — Services en ligne</span>
+          <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">Toute votre chaîne logistique, <span style="color: #065495">digitalisée.</span></h2>
+          <p style="margin: 16px 0 0; font-size: 18px; line-height: 28px; color: #4A4C4E">Des plateformes numériques disponibles 24h/7 pour les chargeurs, importateurs, exportateurs, transitaires et transporteurs.</p>
+        </div>
+        <a href="Moderne-PortailChargeurs.dc.html" class="mx-btn mx-btn--line">Portail Chargeurs
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+
+      <div class="mx-bento" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+        <!-- SYSANEV -->
+        <a href="Moderne-Sysanev.dc.html" class="mx-card rv" style="grid-column: span 2; grid-row: span 2; background: #061A33; border-color: #061A33; color: #FFFFFF; padding: 36px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <span style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: #F27E2F; color: #FFFFFF; font-weight: 700; font-size: 13px">Nouveau · depuis le 19 mai 2026</span>
+            <span class="mx-eyebrow" style="color: #BDC8DC">SYSANEV</span>
+          </div>
+          <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 36px; line-height: 42px; color: #FFFFFF">Anticipez et maîtrisez le coût de vos importations</span>
+          <span style="font-size: 16px; line-height: 25px; color: #BDC8DC">Système d'Analyse et d'Évaluation des Opérations d'Importation : prévision, évaluation des risques douaniers, simulation du coût total.</span>
+          <div class="mx-glass" style="border-radius: 18px; padding: 20px; margin-top: 8px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: #BDC8DC; margin-bottom: 14px"><span>Coût total d'importation</span><span>Aperçu illustratif</span></div>
+            <div class="mx-chart" aria-hidden="true" style="display: flex; align-items: flex-end; gap: 10px; height: 130px">
+              <i style="height: 42%; animation-delay: .05s"></i><i style="height: 58%; animation-delay: .12s"></i><i style="height: 50%; animation-delay: .19s"></i><i style="height: 72%; animation-delay: .26s"></i><i style="height: 64%; animation-delay: .33s"></i><i class="hi" style="height: 88%; animation-delay: .4s"></i><i style="height: 70%; animation-delay: .47s"></i><i style="height: 80%; animation-delay: .54s"></i>
+            </div>
+          </div>
+          <span class="mx-go" style="color: #F27E2F">Découvrir SYSANEV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        </a>
+
+        <sc-for list="{{services}}" as="sv" hint-placeholder-count="5">
+          <a href="{{sv.href}}" class="mx-card rv" style="grid-column: {{sv.span}}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start">
+              <span class="mx-ico">
+                <sc-if value="{{sv.isDoc}}" hint-placeholder-val="{{yes}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></sc-if>
+                <sc-if value="{{sv.isTruck}}" hint-placeholder-val="{{no}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></sc-if>
+                <sc-if value="{{sv.isLink}}" hint-placeholder-val="{{no}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"></path></svg></sc-if>
+                <sc-if value="{{sv.isCap}}" hint-placeholder-val="{{no}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></sc-if>
+                <sc-if value="{{sv.isHelp}}" hint-placeholder-val="{{no}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"></path><rect x="2" y="13" width="5" height="7" rx="2"></rect><rect x="17" y="13" width="5" height="7" rx="2"></rect></svg></sc-if>
+              </span>
+              <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .06em; color: #BDC8DC">{{sv.sigle}}</span>
+            </div>
+            <span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px; color: #061A33">{{sv.title}}</span>
+            <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">{{sv.text}}</span>
+            <span class="mx-go">{{sv.cta}} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RÉSEAU ===== -->
+  <section style="padding: 112px 0; background: #061A33; color: #FFFFFF; position: relative; overflow: hidden">
+    <img src="/_blob/75b1cecaa5e859dc3b34d373a62fb58e" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .05">
+    <div class="mx-wrap" style="position: relative; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+      <div class="rv" style="flex: 1 1 440px; min-width: 0">
+        <span class="mx-eyebrow" style="color: #F27E2F">02 — Notre réseau</span>
+        <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em">Aux côtés des chargeurs, sur tout le territoire.</h2>
+        <p style="margin: 18px 0 0; font-size: 18px; line-height: 28px; color: #BDC8DC; max-width: 52ch">Route, rail et mer : l'OIC accompagne les chargeurs du port jusqu'aux frontières, depuis Abidjan et ses implantations régionales.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px">
+          <div class="mx-glass" style="border-radius: 20px; padding: 22px">
+            <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px">{{cSiege}}</span>
+            <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">siège à Abidjan</span>
+          </div>
+          <div class="mx-glass" style="border-radius: 20px; padding: 22px">
+            <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #7FD483">{{cDeleg}}</span>
+            <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">délégations régionales</span>
+          </div>
+          <div class="mx-glass" style="border-radius: 20px; padding: 22px">
+            <span style="display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 60px; line-height: 60px; color: #FFA765">{{cAnt}}</span>
+            <span style="display: block; margin-top: 8px; font-size: 15px; color: #BDC8DC">antennes</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+          <a href="Moderne-Cartographie.dc.html" class="mx-btn mx-btn--accent">Trouver une antenne
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a href="Moderne-Observatoire.dc.html" class="mx-btn mx-btn--glass">Observatoire logistique</a>
+        </div>
+      </div>
+
+      <div class="rv" style="flex: 1 1 480px; min-width: 0">
+        <div class="mx-glass" style="border-radius: 28px; padding: 20px">
+          <svg role="img" aria-label="Schéma du réseau OIC : siège d'Abidjan, délégations de San Pedro et Bouaké, antennes reliées par la route, le rail et la mer" viewBox="0 0 520 460" style="display: block; width: 100%; height: auto">
+            <defs>
+              <radialGradient id="mxGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#065495" stop-opacity=".55"></stop><stop offset="1" stop-color="#065495" stop-opacity="0"></stop></radialGradient>
+            </defs>
+            <circle cx="330" cy="370" r="170" fill="url(#mxGlow)"></circle>
+            <g fill="none" stroke-linecap="round">
+              <path id="mxR1" class="mx-route" d="M330 380 C 300 300, 290 230, 280 170" stroke="#F27E2F" stroke-width="2.5"></path>
+              <path id="mxR2" class="mx-route slow" d="M330 380 C 250 390, 190 400, 120 405" stroke="#46A24B" stroke-width="2.5"></path>
+              <path class="mx-route slow" d="M280 170 C 270 120, 250 80, 240 40" stroke="#BDC8DC" stroke-width="1.5"></path>
+              <path class="mx-route" d="M280 170 C 340 140, 400 110, 470 90" stroke="#BDC8DC" stroke-width="1.5"></path>
+              <path class="mx-route slow" d="M280 170 C 200 150, 120 140, 50 120" stroke="#BDC8DC" stroke-width="1.5"></path>
+              <path d="M330 380 C 380 420, 430 440, 520 446" stroke="#5FA8E8" stroke-width="2" stroke-dasharray="2 8"></path>
+            </g>
+            <sc-for list="{{antennes}}" as="p" hint-placeholder-count="23">
+              <circle cx="{{p.x}}" cy="{{p.y}}" r="3.5" fill="#BDC8DC" opacity=".85"></circle>
+            </sc-for>
+            <circle r="6" fill="#FFFFFF"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#mxR1"></mpath></animateMotion></circle>
+            <circle r="6" fill="#FFFFFF"><animateMotion dur="6.5s" repeatCount="indefinite"><mpath href="#mxR2"></mpath></animateMotion></circle>
+            <g>
+              <circle class="mx-ring" cx="330" cy="380" r="16" fill="none" stroke="#F27E2F" stroke-width="2"></circle>
+              <circle class="mx-hub" cx="330" cy="380" r="11" fill="#F27E2F"></circle>
+              <text x="352" y="376" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="700" font-size="18">Abidjan</text>
+              <text x="352" y="396" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Siège · Zone portuaire</text>
+            </g>
+            <g>
+              <circle class="mx-ring" cx="280" cy="170" r="12" fill="none" stroke="#46A24B" stroke-width="2"></circle>
+              <circle class="mx-hub" cx="280" cy="170" r="8" fill="#46A24B"></circle>
+              <text x="298" y="166" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">Bouaké</text>
+              <text x="298" y="184" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Délégation régionale</text>
+            </g>
+            <g>
+              <circle class="mx-ring" cx="120" cy="405" r="12" fill="none" stroke="#46A24B" stroke-width="2"></circle>
+              <circle class="mx-hub" cx="120" cy="405" r="8" fill="#46A24B"></circle>
+              <text x="60" y="438" fill="#FFFFFF" font-family="Jost, sans-serif" font-weight="600" font-size="16">San Pedro</text>
+              <text x="60" y="455" fill="#BDC8DC" font-family="Montserrat, sans-serif" font-size="12">Délégation régionale</text>
+            </g>
+          </svg>
+          <p style="margin: 8px 8px 4px; font-size: 13px; color: #9FB0C9">Schéma indicatif : la position des 23 antennes sera reprise de la Cartographie OIC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHIFFRES CLÉS ===== -->
+  <section style="padding: 96px 0; background: #FFFFFF">
+    <div class="mx-wrap">
+      <div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+        <div style="padding: 32px; border-radius: 24px; background: linear-gradient(135deg, #065495, #21468B); color: #FFFFFF">
+          <span class="mx-eyebrow" style="color: #BDC8DC">Depuis</span>
+          <span style="display: block; margin-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 72px">1969</span>
+          <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #E6EEF5">Création du Conseil Ivoirien des Chargeurs, premier conseil au sud du Sahara</span>
+        </div>
+        <div style="padding: 32px; border-radius: 24px; background: #F5F8FC; border: 1px solid #DCE5EF">
+          <span class="mx-eyebrow" style="color: #4A4C4E">Capital social</span>
+          <span style="display: block; margin-top: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 72px; line-height: 72px; color: #065495">752,74<span style="font-size: 28px"> M FCFA</span></span>
+          <span style="display: block; margin-top: 12px; font-size: 15px; line-height: 23px; color: #4A4C4E">depuis le 28 mars 2024</span>
+        </div>
+        <a href="Moderne-Valeurs.dc.html" class="mx-card" style="padding: 32px; border-radius: 24px; gap: 8px">
+          <span class="mx-eyebrow" style="color: #4A4C4E">Certifications AFNOR</span>
+          <span style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
+            <img src="/_blob/be4eea63d6e5289aebae2afa3ec7d6ed" alt="AFAQ ISO 9001" style="height: 64px; width: auto">
+            <img src="/_blob/62d2553cc382d6aa470d7d270a930ab0" alt="AFAQ ISO 27001" style="height: 64px; width: auto">
+          </span>
+          <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">ISO 9001 (qualité) et ISO 27001 (sécurité de l'information)</span>
+          <span class="mx-go">Nos engagements <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MOT DU DG ===== -->
+  <section style="padding: 0 0 112px; background: #FFFFFF">
+    <div class="mx-wrap">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px; border-radius: 32px; background: #F5F8FC; border: 1px solid #DCE5EF">
+        <div style="flex: 0 0 auto; position: relative">
+          <img src="/_blob/07ba3098396bc39f2c81f483551e6757" alt="M. SIDIBE Issoufou, Directeur Général de l'OIC" style="width: 240px; height: 280px; border-radius: 24px; object-fit: cover; object-position: center top; display: block">
+          <span aria-hidden="true" style="position: absolute; right: -14px; bottom: -14px; width: 72px; height: 72px; border-radius: 20px; background: #F27E2F; display: flex; align-items: center; justify-content: center; color: #061A33; font-family: Jost, sans-serif; font-weight: 700; font-size: 56px; line-height: 1">“</span>
+        </div>
+        <div style="flex: 1 1 480px; min-width: 0">
+          <span class="mx-eyebrow" style="color: #B4500E">03 — En mémoire de notre Directeur Général</span>
+          <p style="margin: 16px 0 0; font-family: Jost, sans-serif; font-weight: 500; font-size: 26px; line-height: 38px; color: #061A33">« L'OIC s'est engagé dans une perspective nouvelle : être le catalyseur d'une logistique nationale moderne et durable au service des chargeurs. »</p>
+          <p style="margin: 20px 0 0; font-weight: 700; color: #21468B; text-transform: uppercase; letter-spacing: .04em">M. SIDIBE Issoufou</p>
+          <p style="margin: 2px 0 0; font-size: 15px; color: #4A4C4E">Directeur Général de l'Office Ivoirien des Chargeurs</p>
+          <a href="Moderne-ArticleHommage.dc.html" class="mx-btn mx-btn--line" style="margin-top: 24px">Voir l'hommage
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACTUALITÉS ===== -->
+  <section style="padding: 0 0 112px; background: #FFFFFF">
+    <div class="mx-wrap">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+        <div>
+          <span class="mx-eyebrow" style="color: #B4500E">04 — Actualités</span>
+          <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: #061A33">À la une</h2>
+        </div>
+        <a href="Moderne-Actualites.dc.html" class="mx-btn mx-btn--line">Toutes les actualités
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+        <sc-for list="{{news}}" as="n" hint-placeholder-count="3">
+          <a href="{{n.href}}" class="mx-news rv">
+            <div class="mx-ph"><img src="{{n.image}}" alt="{{n.alt}}"></div>
+            <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px">
+              <div style="display: flex; gap: 10px; align-items: center; font-size: 13px">
+                <span style="padding: 4px 12px; border-radius: 999px; background: #E6EEF5; color: #065495; font-weight: 600">{{n.cat}}</span>
+                <span style="color: #4A4C4E">{{n.date}}</span>
+              </div>
+              <span style="font-family: Jost, sans-serif; font-weight: 600; font-size: 21px; line-height: 28px; color: #061A33">{{n.title}}</span>
+              <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">{{n.text}}</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DONNÉES & RESSOURCES ===== -->
+  <section style="padding: 0 0 112px; background: #FFFFFF">
+    <div class="mx-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      <a href="Moderne-Observatoire.dc.html" class="mx-card rv" style="background: linear-gradient(140deg, #065495, #061A33); border-color: transparent; color: #FFFFFF; min-height: 260px">
+        <span class="mx-eyebrow" style="color: #BDC8DC">Données &amp; statistiques</span>
+        <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Observatoire logistique</span>
+        <span style="font-size: 15px; line-height: 23px; color: #D5DEEA">Une plateforme unique d'information sur la chaîne logistique ivoirienne.</span>
+        <span class="mx-go" style="color: #FFA765">Découvrir <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+      <a href="Moderne-Indicateurs.dc.html" class="mx-card rv" style="min-height: 260px">
+        <span class="mx-eyebrow" style="color: #4A4C4E">Statistiques</span>
+        <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">Bulletin Statistique du Chargeur</span>
+        <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">Trafic maritime, portuaire et routier des marchandises et des camions.</span>
+        <span class="mx-go">Voir les indicateurs <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+      <a href="Moderne-Documentation.dc.html" class="mx-card rv" style="min-height: 260px">
+        <span class="mx-eyebrow" style="color: #4A4C4E">Ressources</span>
+        <span style="font-family: Jost, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; color: #061A33">Centre de documentation</span>
+        <span style="font-size: 15px; line-height: 23px; color: #4A4C4E">Guides, réglementations, formulaires et FAQ pour vos démarches.</span>
+        <span class="mx-go">Consulter <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== APPEL À L'ACTION ===== -->
+  <section style="padding: 0 24px 96px; background: #FFFFFF">
+    <div class="rv" style="max-width: 1240px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 32px; background: #061A33; color: #FFFFFF; padding: 64px 56px">
+      <img src="/_blob/6711f76262f9f8b850f6f58019e9b472" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061A33 30%, rgba(6,26,51,.4))"></div>
+      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+        <div style="max-width: 620px">
+          <span class="mx-eyebrow" style="color: #F27E2F">Contact &amp; support</span>
+          <h2 style="margin: 12px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 42px; line-height: 48px; letter-spacing: -0.02em">Besoin d'accompagnement pour vos opérations ?</h2>
+          <p style="margin: 14px 0 0; font-size: 17px; line-height: 27px; color: #BDC8DC">Un siège, 2 délégations régionales et 23 antennes à votre service. +225 27 21 25 99 33 · info@oic.ci</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="Moderne-RendezVous.dc.html" class="mx-btn mx-btn--accent">Prendre rendez-vous
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a href="Moderne-Ticketing.dc.html" class="mx-btn mx-btn--glass">Créer un ticket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"autoplay":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, track: 0, t: 0, lang: 'FR' };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.autoplay === false) return;
+      this.setState({ slide: (this.state.slide + 1) % 4 });
+    }, 6000);
+    const start = Date.now();
+    this.counter = setInterval(() => {
+      const t = Math.min(1, (Date.now() - start) / 1800);
+      this.setState({ t });
+      if (t >= 1) clearInterval(this.counter);
+    }, 40);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.counter); }
+  renderVals() {
+    const base = [
+      { image: '/_blob/c1efa1afaeb33dea3b2dee80f6df3fbf', eyebrow: 'Office Ivoirien des Chargeurs', title: 'Le catalyseur d’une logistique nationale moderne et durable', subtitle: 'Au service des chargeurs et de la compétitivité de la Côte d’Ivoire.', cta: 'Découvrir nos services', href: 'Moderne-PortailChargeurs.dc.html' },
+      { image: '/_blob/a7ea867737513a5a6f6029cb223a07f9', eyebrow: 'Nouveau · SYSANEV', title: 'Anticipez et maîtrisez le coût de vos importations', subtitle: 'Système d’Analyse et d’Évaluation des Opérations d’Importation.', cta: 'Découvrir SYSANEV', href: 'Moderne-Sysanev.dc.html' },
+      { image: '/_blob/8c6e5d0aad01db4408e6ee6d171237f2', eyebrow: 'Route · Rail · Mer', title: 'Aux côtés des chargeurs sur toute la chaîne des transports', subtitle: 'Un siège, 2 délégations régionales et 23 antennes sur le territoire.', cta: 'Trouver une antenne', href: 'Moderne-Cartographie.dc.html' },
+      { image: '/_blob/6711f76262f9f8b850f6f58019e9b472', eyebrow: 'Bourse de Fret', title: 'Chargeurs et transporteurs routiers, mis en relation', subtitle: 'Trouvez un transporteur ou du fret en quelques clics.', cta: 'Portail Chargeurs', href: 'Moderne-PortailChargeurs.dc.html' }
+    ];
+    const i = this.state.slide;
+    const slides = base.map((s, k) => ({
+      ...s,
+      cls: k === i ? 'on' : '',
+      barCls: k === i ? 'on' : (k < i ? 'done' : ''),
+      hidden: k === i ? 'false' : 'true',
+      current: k === i ? 'true' : 'false',
+      label: 'Diapositive ' + (k + 1) + ' : ' + s.eyebrow,
+      pick: () => this.setState({ slide: k })
+    }));
+    const trackDefs = [
+      { label: 'BSC', field: 'Numéro de BSC', ph: 'Ex. BSC-2026-000000' },
+      { label: 'DUT', field: 'Numéro de DUT', ph: 'Ex. DUT-2026-000000' },
+      { label: 'Ticket', field: 'Numéro de ticket', ph: 'Ex. TCK-000000' }
+    ];
+    const tr = this.state.track;
+    const tracks = trackDefs.map((d, k) => ({ label: d.label, on: k === tr ? 'true' : 'false', cls: k === tr ? 'on' : '', pick: () => this.setState({ track: k }) }));
+    const ticker = ['Bordereau de Suivi des Cargaisons', 'Document Unique de Transport', 'SYSANEV', 'Bourse de Fret', 'Route · Rail · Mer', '1 siège · 2 délégations · 23 antennes', 'Certifié ISO 9001 et ISO 27001', 'Séminaires & formations', 'Observatoire logistique'];
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    const e = ease(this.state.t);
+    const pts = [[200,250],[230,300],[260,330],[300,300],[360,320],[390,270],[420,230],[350,230],[230,210],[190,180],[330,120],[380,150],[430,180],[180,330],[160,260],[120,200],[90,160],[250,120],[310,70],[200,90],[440,300],[410,360],[230,370]];
+    return {
+      navItems: [
+        { label: 'Accueil', href: 'AccueilModerne.dc.html', children: [] },
+        { label: 'À propos', children: [
+          { label: 'Missions & Vision', href: 'Moderne-Missions.dc.html', description: 'Le rôle de l’OIC auprès des chargeurs' },
+          { label: 'Valeurs & Engagements', href: 'Moderne-Valeurs.dc.html', description: '7 valeurs, politiques et certifications' },
+          { label: 'Mot du Directeur Général', href: 'Moderne-MotDG.dc.html', description: 'L’engagement de la Direction générale' },
+          { label: 'Histoire & Chiffres clés', href: 'Moderne-Histoire.dc.html', description: 'Depuis la création du CIC en 1969' },
+          { label: 'Gouvernance & Équipe dirigeante', href: 'Moderne-Gouvernance.dc.html', description: 'Organes, directions et instances' },
+          { label: 'Partenaires & Institutions', href: 'Moderne-Partenaires.dc.html', description: 'Partenaires stratégiques et opérationnels' }] },
+        { label: 'Services', children: [
+          { label: 'Portail Chargeurs', href: 'Moderne-PortailChargeurs.dc.html', description: 'BSC, DUT, Bourse de Fret, parcs, entrepôt, escorte' },
+          { label: 'SYSANEV', href: 'Moderne-Sysanev.dc.html', description: 'Analyse et évaluation des importations' },
+          { label: 'Séminaires & formations', href: 'Moderne-Seminaires.dc.html', description: 'Calendrier et inscriptions' },
+          { label: 'Ticketing & Support', href: 'Moderne-Ticketing.dc.html', description: 'Créer et suivre une demande' }] },
+        { label: 'Données', children: [
+          { label: 'Indicateurs clés', href: 'Moderne-Indicateurs.dc.html', description: 'Trafic maritime, portuaire et routier' },
+          { label: 'Observatoire logistique', href: 'Moderne-Observatoire.dc.html', description: 'Observatoire des transports et de la logistique' }] },
+        { label: 'Ressources', children: [
+          { label: 'Centre de documentation', href: 'Moderne-Documentation.dc.html', description: 'Guides, réglementations, bulletins' },
+          { label: 'FAQ & Tutoriels', href: 'Moderne-Faq.dc.html', description: 'Questions fréquentes, vidéos, fiches' }] },
+        { label: 'Contact', children: [
+          { label: 'Nous contacter', href: 'Moderne-Contact.dc.html', description: 'Formulaire, WhatsApp, e-mail' },
+          { label: 'Rendez-vous en ligne', href: 'Moderne-RendezVous.dc.html', description: 'Réserver un créneau' },
+          { label: 'Cartographie OIC', href: 'Moderne-Cartographie.dc.html', description: 'Siège, délégations, antennes, parcs' }] }
+      ].map((it, k) => ({ ...it, href: it.href || it.children[0].href, hasKids: it.children.length > 0, popup: it.children.length > 0 ? 'true' : 'false', cls: k === 0 ? 'on' : '', current: k === 0 ? 'page' : 'false' })),
+      frCls: this.state.lang === 'FR' ? 'on' : '', enCls: this.state.lang === 'EN' ? 'on' : '',
+      frOn: this.state.lang === 'FR' ? 'true' : 'false', enOn: this.state.lang === 'EN' ? 'true' : 'false',
+      setFr: () => this.setState({ lang: 'FR' }), setEn: () => this.setState({ lang: 'EN' }),
+      slides,
+      slideNo: '0' + (i + 1),
+      tracks,
+      trackLabel: trackDefs[tr].field,
+      trackPlaceholder: trackDefs[tr].ph,
+      tickerLoop: ticker.concat(ticker),
+      cSiege: Math.round(1 * e),
+      cDeleg: Math.round(2 * e),
+      cAnt: Math.round(23 * e),
+      antennes: pts.map(([x, y]) => ({ x, y })),
+      yes: true,
+      no: false,
+      services: [
+        { sigle: 'BSC', title: 'Bordereau de Suivi des Cargaisons', text: 'Traçabilité des marchandises à l’import et à l’export, arrimée au GUCE.', cta: 'Accéder au BSC', href: 'Moderne-PortailChargeurs.dc.html', span: 'span 2', isDoc: true },
+        { sigle: 'DUT', title: 'Document Unique de Transport', text: 'Suivi du transport routier de marchandises, en vigueur depuis 2018.', cta: 'Éditer un DUT', href: 'Moderne-PortailChargeurs.dc.html', span: 'span 2', isTruck: true },
+        { sigle: 'FRET', title: 'Bourse de Fret', text: 'Mise en relation des chargeurs et des transporteurs routiers.', cta: 'Accéder', href: 'Moderne-PortailChargeurs.dc.html', span: 'span 1', isLink: true },
+        { sigle: 'FORM', title: 'Séminaires & formations', text: 'Séminaires, ateliers et colloques.', cta: 'Calendrier', href: 'Moderne-Seminaires.dc.html', span: 'span 1', isCap: true },
+        { sigle: 'AIDE', title: 'Ticketing & Support', text: 'Créez une demande et suivez son traitement.', cta: 'Créer un ticket', href: 'Moderne-Ticketing.dc.html', span: 'span 2', isHelp: true }
+      ],
+      news: [
+        { href: 'Moderne-ArticleHommage.dc.html', image: '/_blob/083dd17f359571af4739a3d1d651dcef', alt: 'Haie d’honneur lors des obsèques de M. Issoufou SIDIBÉ', cat: 'Hommage', date: 'Octobre 2026', title: 'Hommage à Monsieur Issoufou SIDIBÉ, Directeur Général de l’OIC', text: 'L’OIC rend hommage à son Directeur Général à travers les images des différentes étapes de ses obsèques.' },
+        { href: 'Moderne-Article.dc.html', image: '/_blob/25ace9b3be8b8655d4156046c7092ca6', alt: 'Corridor multimodal à Abidjan', cat: 'Communiqué', date: '20 mai 2026', title: 'L’OIC lance officiellement SYSANEV, une plateforme au service des importateurs', text: 'Un outil moderne d’aide à la décision pour mieux maîtriser et anticiper le coût des importations.' },
+        { href: 'Moderne-Article.dc.html', image: '/_blob/ac697535dfb98b4dcacdbe7a07050557', alt: 'Train de conteneurs et camions', cat: 'Actualité', date: 'Mai 2026', title: 'SYSANEV et Bourse de Fret : des outils de digitalisation de l’importation et du transport', text: 'Deux plateformes numériques pour moderniser la chaîne logistique ivoirienne.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

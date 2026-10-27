@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Gouvernance &amp; Équipe dirigeante</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="À propos" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="À propos" title="Gouvernance &amp; Équipe dirigeante" lead="Trois organes collaborent pour garantir la transparence de la gestion, l’efficacité des activités et la satisfaction des chargeurs." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 72px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Les organes" light="de gouvernance"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;"><span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Organe souverain</span><h3 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Assemblée générale</h3><p class="small" style="margin: 0;">Composée de structures étatiques, des ports, d’auxiliaires de transport, d’organisations professionnelles de chargeurs et d’opérateurs économiques. Elle approuve les orientations de la politique générale.</p></article>
+        <article style="padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;"><span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Orientation stratégique</span><h3 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Conseil d’administration</h3><p class="small" style="margin: 0;">Approuve la stratégie et ses lignes de mise en œuvre (organigramme, budget) proposées par le Directeur général, et propose la politique générale à l’Assemblée générale.</p></article>
+        <article style="padding: 28px; border-radius: var(--radius-lg); border: 2px solid var(--bleu); background: var(--bleu-brume); display: flex; flex-direction: column; gap: 10px;"><span class="eyebrow" style="color: var(--bleu); text-transform: uppercase;">Gestion opérationnelle</span><h3 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Direction générale</h3><p class="small" style="margin: 0;">Conduit les activités au quotidien avec des conseillers chargés de missions et un comité de direction hebdomadaire. Directeur général : M. SIDIBE Issoufou.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 80px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Organigramme" light="et équipe dirigeante">Six directions et cinq départements rattachés à la Direction générale.</x-import>
+      <div style="display: flex; justify-content: center;">
+        <div style="padding: 20px 32px; border-radius: var(--radius-lg); background: var(--bleu-nuit); color: var(--on-inverse); text-align: center; min-width: 320px;">
+          <p class="eyebrow" style="margin: 0; color: var(--on-inverse-muted); text-transform: uppercase;">Direction générale</p>
+          <p class="h4" style="margin: 4px 0 0; font-family: var(--font-display);">M. SIDIBE Issoufou, Directeur général</p>
+        </div>
+      </div>
+      <div style="height: 24px; width: 2px; background: var(--bleu-pale); margin: -32px auto -8px;"></div>
+      <div style="padding: 20px; border-radius: var(--radius-lg); background: var(--surface); border: 1px dashed var(--border-strong);">
+        <p class="eyebrow" style="margin: 0 0 12px; color: var(--ink-muted); text-transform: uppercase;">Départements rattachés à la Direction générale</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="small" style="padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Audit interne</span>
+          <span class="small" style="padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Contrôle de gestion</span>
+          <span class="small" style="padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Pilotage stratégique et performance</span>
+          <span class="small" style="padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Juridique et contentieux</span>
+          <span class="small" style="padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Communication, commercial et marketing</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
+        <sc-for list="{{directions}}" as="d" hint-placeholder-count="6">
+          <article style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); border-top: 4px solid var(--bleu); display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--bleu-brume); color: var(--bleu); display: grid; place-items: center; font-family: var(--font-condensed); font-weight: 800; font-size: 15px;">{{d.code}}</span>
+              <div><h3 class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{d.name}}</h3><p class="caption" style="margin: 2px 0 0; color: var(--ink-muted);">[Nom du directeur]</p></div>
+            </div>
+            <ul class="small" style="margin: 0; padding-left: 18px; color: var(--ink-muted);"><sc-for list="{{d.depts}}" as="x" hint-placeholder-count="2"><li>{{x}}</li></sc-for></ul>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" strong="Les instances" light="du management responsable"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <sc-for list="{{instances}}" as="i" hint-placeholder-count="6">
+          <div style="padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px;"><p class="body-strong" style="margin: 0; color: var(--bleu);">{{i.name}}</p><p class="small" style="margin: 0; color: var(--ink-muted);">{{i.text}}</p></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      directions: [
+        { code: 'DFC', name: 'Direction financière et comptable', depts: ['Finances et comptabilité', 'Facturation et recouvrement'] },
+        { code: 'DOPPL', name: 'Direction Observatoire, prospective et performance logistique', depts: ['Observatoire des transports et de la logistique', 'Veille, prospective et documentation'] },
+        { code: 'DPESTL', name: 'Direction planification et exploitation des services des transports et logistiques', depts: ['Exploitation des services des transports et logistiques', 'Planification des projets et maîtrise d’ouvrage logistiques'] },
+        { code: 'DACCSL', name: 'Direction de l’assistance aux chargeurs et de la coordination du secteur logistique', depts: ['Conseil et coordination du secteur logistique', 'Suivi du trafic maritime'] },
+        { code: 'DSI', name: 'Direction des systèmes d’information', depts: ['Infrastructures et réseaux', 'Transformation digitale'] },
+        { code: 'DRH', name: 'Direction des ressources humaines', depts: ['Administration et social', 'Développement des ressources humaines', 'Moyens généraux'] }
+      ],
+      instances: [
+        { name: 'Pilotes de processus', text: 'Un pilote et un copilote par processus suivent les objectifs et identifient les améliorations.' },
+        { name: 'Correspondants système de management', text: 'Un par direction, pour faciliter l’appropriation du système de management.' },
+        { name: 'Correspondants continuité d’activité', text: 'Un par activité critique, mobilisé en cas de crise.' },
+        { name: 'Comité d’éthique', text: 'Veille au respect des valeurs et traite en toute indépendance les signalements.' },
+        { name: 'Comité de recrutement', text: 'Garantit la pertinence des besoins et le traitement conforme des candidatures.' },
+        { name: 'Comité de sélection du meilleur agent', text: 'Évalue et choisit chaque trimestre le meilleur agent en toute transparence.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

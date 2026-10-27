@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Hommage à Monsieur Issoufou SIDIBÉ</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+.ah-in{animation:ahUp 1s cubic-bezier(.2,.7,.2,1) both}
+.ah-in2{animation:ahUp 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ahUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ah-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px}
+.ah-tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:#E6EEF5;cursor:zoom-in}
+.ah-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.ah-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,46,.45),transparent 50%);opacity:0;transition:opacity .35s}
+.ah-tile:hover img,.ah-tile:focus-visible img{transform:scale(1.06)}
+.ah-tile:hover::after,.ah-tile:focus-visible::after{opacity:1}
+.ah-tile:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+.ah-wide{grid-column:span 2;grid-row:span 2}
+.ah-tall{grid-row:span 2}
+.ah-lb{position:fixed;inset:0;z-index:100;background:rgba(6,14,26,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;animation:ahFade .25s ease-out}
+@keyframes ahFade{from{opacity:0}to{opacity:1}}
+.ah-lb img{max-width:min(1200px,92vw);max-height:78vh;border-radius:12px;display:block;animation:ahZoom .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes ahZoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ah-lbtn{min-width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#FFFFFF;font:600 15px Montserrat,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;cursor:pointer;transition:background .2s}
+.ah-lbtn:hover{background:rgba(255,255,255,.2)}
+.ah-lbtn:focus-visible{outline:3px solid #F27E2F;outline-offset:3px}
+.th-epure .ah-hero{border-radius:32px}
+.th-epure .ah-title{font-weight:300 !important}
+.th-epure .ah-tile{border-radius:22px}
+.th-moderne .ah-title{letter-spacing:-0.02em}
+@media (max-width: 900px){.ah-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.ah-photo{display:none !important}}
+@media (prefers-reduced-motion: reduce){.ah-in,.ah-in2,.ah-lb,.ah-lb img{animation:none}.ah-tile img{transition:none}}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Aucun" hint-size="100%,140px"></dc-import>
+
+  <main>
+    <!-- En-tête de l'hommage -->
+    <div style="padding: 32px 24px 0">
+      <div class="ah-hero" style="position: relative; max-width: 1240px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #E6EEF5 0%, #F5F8FC 70%, #FFFFFF 100%); display: flex; flex-wrap: wrap; align-items: flex-end; min-height: 560px">
+        <div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; height: 6px; background: #0D1B2E"></div>
+        <div class="ah-in" style="flex: 1 1 520px; min-width: 0; padding: 56px 48px; align-self: center; display: flex; flex-direction: column; gap: 18px">
+          <nav aria-label="Fil d’Ariane" class="caption" style="display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink-muted)">
+            <a href="{{homeHref}}">Accueil</a><span aria-hidden="true">›</span><a href="{{newsHref}}">Actualités</a><span aria-hidden="true">›</span><span aria-current="page">Hommage</span>
+          </nav>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <span style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: #0D1B2E; color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: .04em">Hommage</span>
+            <span class="caption" style="color: var(--ink-muted)">Octobre 2026 · {{photoCount}} photos</span>
+          </div>
+          <h1 class="ah-title" style="margin: 6px 0 0; font-family: Jost, sans-serif; font-weight: 700; font-size: 50px; line-height: 56px; color: #0D1B2E">Hommage à Monsieur Issoufou SIDIBÉ, Directeur Général de l'OIC</h1>
+          <p style="margin: 0; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; color: #065495">20/08/1964 — 14/10/2026</p>
+          <span aria-hidden="true" style="display: block; width: 96px; height: 2px; background: #0D1B2E; margin-top: 6px"></span>
+        </div>
+        <div class="ah-photo ah-in2" style="flex: 0 1 480px; min-width: 300px; display: flex; justify-content: flex-end; align-self: flex-end">
+          <img src="/_blob/eb0903a8dda620ed13765ac8f7ee697f" alt="Portrait de M. Issoufou SIDIBÉ, Directeur Général de l'OIC" style="display: block; width: 100%; max-width: 480px; height: auto">
+        </div>
+      </div>
+    </div>
+
+    <!-- Texte -->
+    <div style="padding: 56px 24px 24px">
+      <div style="max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+        <p class="lead" style="margin: 0; font-size: 21px; line-height: 33px; color: #0D1B2E">L’Office Ivoirien des Chargeurs (OIC) rend hommage à son Directeur Général, Monsieur Issoufou SIDIBÉ, à travers les images des différentes étapes de ses obsèques.</p>
+        <p class="body" style="margin: 0">De la cérémonie de levée de corps, tenue le 21 octobre 2026 à la mosquée de la Riviera 3, à Abidjan, à la prière mortuaire suivie de la haie d’honneur, le 23 octobre à Daloa, ces moments ont été marqués par le recueillement et de nombreux témoignages d’hommage.</p>
+        <p class="body" style="margin: 0">L’OIC s’incline devant la mémoire du défunt et renouvelle ses sincères condoléances à sa famille, à ses proches et à l’ensemble de ses collaborateurs.</p>
+      </div>
+    </div>
+
+    <!-- Galerie -->
+    <section aria-labelledby="ah-galerie" style="padding: 24px 24px 56px">
+      <div style="max-width: 1240px; margin: 0 auto">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 20px">
+          <h2 id="ah-galerie" class="h3" style="margin: 0; color: #0D1B2E; font-family: var(--font-display)">Les obsèques en images</h2>
+          <span class="small" style="color: var(--ink-muted)">Cliquez sur une photo pour l'agrandir</span>
+        </div>
+        <div class="ah-grid">
+          <sc-for list="{{photos}}" as="ph" hint-placeholder-count="12">
+            <button type="button" class="ah-tile {{ph.cls}}" onClick="{{ph.open}}" aria-label="{{ph.label}}"><img src="{{ph.src}}" alt="" loading="lazy"></button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clôture -->
+    <div style="padding: 0 24px 72px">
+      <div style="max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+        <div style="padding: 44px 32px; border-radius: 24px; background: #0D1B2E; color: #FFFFFF; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; color: #BDC8DC">DG SIDIBE ISSOUFOU</span>
+          <p style="margin: 0; font-family: Jost, sans-serif; font-weight: 500; font-size: 36px; line-height: 44px">« À jamais dans nos cœurs »</p>
+          <span aria-hidden="true" style="display: flex; gap: 6px; height: 3px; margin-top: 6px"><span style="width: 32px; background: #F27E2F; border-radius: 3px"></span><span style="width: 32px; background: #FFFFFF; border-radius: 3px"></span><span style="width: 32px; background: #46A24B; border-radius: 3px"></span></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 12px; border-top: 1px solid var(--border)">
+          <span class="small" style="color: var(--ink-muted); margin-right: 8px">Partager :</span>
+          <a href="#" class="oic-btn oic-btn--secondary oic-btn--sm button">Facebook</a>
+          <a href="#" class="oic-btn oic-btn--secondary oic-btn--sm button">LinkedIn</a>
+          <a href="#" class="oic-btn oic-btn--secondary oic-btn--sm button">WhatsApp</a>
+          <a href="#" class="oic-btn oic-btn--ghost oic-btn--sm button">Copier le lien</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Visionneuse -->
+  <sc-if value="{{lbOpen}}" hint-placeholder-val="{{false}}">
+    <div class="ah-lb" role="dialog" aria-modal="true" aria-label="Visionneuse de photos">
+      <img src="{{lbSrc}}" alt="{{lbLabel}}">
+      <div style="display: flex; gap: 10px; align-items: center">
+        <button type="button" class="ah-lbtn" onClick="{{lbPrev}}" aria-label="Photo précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+        <span style="min-width: 80px; text-align: center; color: #D5DEEA; font: 500 15px Montserrat, sans-serif">{{lbCounter}}</span>
+        <button type="button" class="ah-lbtn" onClick="{{lbNext}}" aria-label="Photo suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <button type="button" class="ah-lbtn" onClick="{{lbClose}}" style="margin-left: 12px">Fermer</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"prefix":{"editor":null,"default":""},"home":{"editor":null,"default":"Main.dc.html"},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lb: -1 };
+  }
+  renderVals() {
+    const p = this.props.prefix ?? '';
+    const ids = [
+      '083dd17f359571af4739a3d1d651dcef', 'eb9a65febc94f36ab66bac0d18a224a6', 'd10099f13a0e5de805102d3b9c42a6fe', 'fcaf581d0564a2a115e0057558655dc7',
+      'a26e8a3f347905452e3d5ed94b85d435', 'e4695215e3735c5c909c282aa436c269', 'e5fa9a562af20927cc8ef93699bbb674', 'ef20059aeff2708bb1c6be5d5321e357',
+      '4b23fa8b870dc6c6d212478159503c82', '7966e6d37d536b713ffe223e037d09d3', 'ce0dc7f6e05f4fce73b6c782e072a06e', '7346218a2af1809237e05a3a80be2b17',
+      'b7294da589c6073fa3eb2bab4501aca1', '0f3ca0eb2cec6afae40a5c7cc386d2b6', '09925dd9e648f3a2aeb60d0b239990a4', '5e4183ba59207dc19ff5bf1ce45b74c2',
+      'c2c721e5f153d01209a775956e09c6b7', '35fd5dbed98031d848d92f15ea2006bd', '57afd5f78f10700e3447218061c97967', '692eeb23bc2ce1cc55c3b70ebc70512c',
+      'ebe44137d4d34ec553c08ab20cce5961', '761f5267ea59c9cbd657c62ccd65dd48', 'ac7e238b2da1cb1255d86fbfd5e871b3', '0d245e1c284292da4e04a4ea65c7f0a7',
+      '65a12896c0fde3d315f9e16091a0c1af', '67e41568cd9d7bfc7118f6405c6ef340', 'd0b0ed65840ac46fdacaeace1492f0c7', '28c233d9a43a77aa9995a00c77e6e662'
+    ];
+    const tall = { 'a26e8a3f347905452e3d5ed94b85d435': 1, '57afd5f78f10700e3447218061c97967': 1 };
+    const wide = { '083dd17f359571af4739a3d1d651dcef': 1, '7346218a2af1809237e05a3a80be2b17': 1, 'ebe44137d4d34ec553c08ab20cce5961': 1 };
+    const n = ids.length;
+    const photos = ids.map((id, k) => ({
+      src: '/_blob/' + id,
+      cls: wide[id] ? 'ah-wide' : (tall[id] ? 'ah-tall' : ''),
+      label: 'Agrandir la photo ' + (k + 1) + ' sur ' + n + ' des obsèques de M. Issoufou SIDIBÉ',
+      open: () => this.setState({ lb: k })
+    }));
+    const lb = this.state.lb;
+    return {
+      homeHref: this.props.home ?? 'Main.dc.html',
+      newsHref: p + 'Actualites.dc.html',
+      photos,
+      photoCount: n,
+      lbOpen: lb >= 0,
+      lbSrc: lb >= 0 ? '/_blob/' + ids[lb] : '',
+      lbLabel: 'Obsèques de M. Issoufou SIDIBÉ, photo ' + (lb + 1) + ' sur ' + n,
+      lbCounter: (lb + 1) + ' / ' + n,
+      lbPrev: () => this.setState({ lb: (lb + n - 1) % n }),
+      lbNext: () => this.setState({ lb: (lb + 1) % n }),
+      lbClose: () => this.setState({ lb: -1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

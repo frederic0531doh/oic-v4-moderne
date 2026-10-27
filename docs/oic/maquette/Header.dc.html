@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — En-tête</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.v-moderne,.v-epure{display:none}
+.th-moderne .v-classic,.th-epure .v-classic{display:none}
+.th-moderne .v-moderne,.th-epure .v-epure{display:block}
+/* Moderne */
+.hdm-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#FFFFFF;text-decoration:none;font:500 15px Montserrat,sans-serif;position:relative}
+.hdm-link::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#F27E2F;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.hdm-item:hover .hdm-link::after,.hdm-item:focus-within .hdm-link::after,.hdm-link.on::after{transform:scaleX(1)}
+.hdm-link:hover{color:#FFFFFF}
+.hdm-item{position:relative}
+.hdm-panel{display:none;position:absolute;left:-24px;top:100%;z-index:20;width:560px;padding:20px;border-radius:22px;background:#FFFFFF;box-shadow:0 30px 60px rgba(6,26,51,.3);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hdm-item:hover .hdm-panel,.hdm-item:focus-within .hdm-panel{display:grid;animation:hdIn .25s ease-out}
+@keyframes hdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hdm-sub{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;text-decoration:none;color:#061A33;transition:background .2s}
+.hdm-sub:hover{background:#F2F6FB;color:#061A33}
+.hdm-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#F27E2F;color:#FFFFFF;text-decoration:none;font:600 14px Montserrat,sans-serif;transition:transform .25s,box-shadow .25s}
+.hdm-cta:hover{color:#FFFFFF;transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,126,47,.45)}
+/* Épurée */
+.hde-pill{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;color:#0D1B2E;text-decoration:none;font:500 14px Montserrat,sans-serif;background:#FFFFFF;border:1px solid #DCE4EE;transition:background .25s,color .25s,border-color .25s}
+.hde-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.hde-item:hover .hde-pill,.hde-item:focus-within .hde-pill,.hde-pill.on{background:#0D1B2E;color:#FFFFFF;border-color:#0D1B2E}
+.hde-item{position:relative}
+.hd-chev{transition:transform .3s}
+.hde-item:hover .hd-chev,.hde-item:focus-within .hd-chev,.hdm-item:hover .hd-chev,.hdm-item:focus-within .hd-chev{transform:rotate(180deg)}
+.hde-panel{display:none;position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:20;width:520px;padding:14px;border-radius:24px;background:#FFFFFF;box-shadow:0 24px 48px rgba(13,27,46,.14);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.hde-panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.hde-item:hover .hde-panel,.hde-item:focus-within .hde-panel{display:grid;animation:hdIn .25s ease-out}
+.hde-sub{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;text-decoration:none;color:#0D1B2E;transition:background .2s}
+.hde-sub:hover{background:#F2F5F8;color:#0D1B2E}
+.hde-contact{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#0D1B2E;color:#FFFFFF;text-decoration:none;font:500 14px Montserrat,sans-serif}
+.hde-contact:hover{background:#065495;color:#FFFFFF}
+.lg{min-width:44px;min-height:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;font:600 13px Montserrat,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lg-m{color:#BDC8DC}.lg-m.on{background:#FFFFFF;color:#061A33}.lg-m:hover{color:#FFFFFF}.lg-m.on:hover{color:#061A33}
+.lg-e{color:#4A4C4E}.lg-e.on{background:#0D1B2E;color:#FFFFFF}
+.lg:focus-visible{outline:3px solid #F27E2F;outline-offset:2px}
+@media (max-width: 1000px){.hdm-nav,.hde-hide{display:none !important}}
+</style>
+</helmet>
+<div>
+  <!-- ===== Version d'origine ===== -->
+  <div class="v-classic" style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+    <div style="background: var(--bleu-nuit); color: var(--on-inverse-muted);">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 20px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 24px;">
+          <span>Siège : Treichville, rue Le Havre, Zone portuaire — Abidjan</span>
+          <span>+225 27 21 25 99 33</span>
+          <span>info@oic.ci</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 20px;">
+          <a href="Presse.dc.html" style="color: var(--on-inverse); text-decoration: none;">Espace presse</a>
+          <a href="Recrutement.dc.html" style="color: var(--on-inverse); text-decoration: none;">Recrutement</a>
+          <a href="Transparence.dc.html" style="color: var(--on-inverse); text-decoration: none;">Transparence</a>
+          <a href="RendezVous.dc.html" style="color: var(--on-inverse); text-decoration: none;">Rendez-vous en ligne</a>
+        </div>
+      </div>
+    </div>
+    <x-import component-from-global-scope="OIC.NavBar" logo-src="/_blob/3641c96c1a61bb18304f9bd12398feea" home-href="Main.dc.html" lang="FR" items="{{nav}}"></x-import>
+  </div>
+
+  <!-- ===== Version moderne ===== -->
+  <div class="v-moderne" style="background: #061A33; color: #FFFFFF; font-family: Montserrat, sans-serif; border-bottom: 1px solid rgba(255,255,255,.1)">
+    <div style="border-bottom: 1px solid rgba(255,255,255,.08)">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; line-height: 20px; color: #BDC8DC">
+        <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #46A24B; box-shadow: 0 0 0 4px rgba(70,162,75,.25)"></span>Plateformes en ligne 24h/7 · +225 27 21 25 99 33 · info@oic.ci</span>
+        <span style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <a href="Moderne-Presse.dc.html" style="color: #FFFFFF; text-decoration: none">Espace presse</a>
+          <a href="Moderne-Recrutement.dc.html" style="color: #FFFFFF; text-decoration: none">Recrutement</a>
+          <a href="Moderne-Transparence.dc.html" style="color: #FFFFFF; text-decoration: none">Transparence</a>
+        </span>
+      </div>
+    </div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <a href="AccueilModerne.dc.html" style="display: flex"><img src="/_blob/acce9b363c93bcd44d97f0256f18c0a7" alt="Office Ivoirien des Chargeurs — accueil" style="height: 52px; width: auto; display: block"></a>
+      <nav class="hdm-nav" aria-label="Navigation principale" style="display: flex; gap: 28px; align-items: center">
+        <sc-for list="{{navM}}" as="it" hint-placeholder-count="6">
+          <div class="hdm-item">
+            <a class="hdm-link {{it.cls}}" href="{{it.href}}" aria-current="{{it.current}}">{{it.label}}<sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}"><svg class="hd-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if></a>
+            <sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}">
+              <div class="hdm-panel">
+                <sc-for list="{{it.children}}" as="c" hint-placeholder-count="4">
+                  <a class="hdm-sub" href="{{c.href}}"><span style="font-weight: 600; font-size: 15px">{{c.label}}</span><span style="font-size: 13px; color: #4A4C4E">{{c.description}}</span></a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <div role="group" aria-label="Langue du site" style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3)">
+          <button type="button" class="lg lg-m {{frCls}}" onClick="{{setFr}}" aria-pressed="{{frOn}}" lang="fr">FR</button>
+          <button type="button" class="lg lg-m {{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}" lang="en">EN</button>
+        </div>
+        <a class="hdm-cta" href="Moderne-Sysanev.dc.html">Découvrez SYSANEV<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Version épurée ===== -->
+  <div class="v-epure" style="background: #F2F5F8; color: #0D1B2E; font-family: Montserrat, sans-serif">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 18px 24px 10px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
+      <div class="hde-hide" style="display: flex; gap: 24px; font-size: 14px; color: #4A4C4E"><span>+225 27 21 25 99 33</span><span>info@oic.ci</span></div>
+      <a href="AccueilEpure.dc.html" style="display: flex; justify-content: center"><img src="/_blob/3641c96c1a61bb18304f9bd12398feea" alt="Office Ivoirien des Chargeurs — accueil" style="height: 52px; width: auto; display: block"></a>
+      <div style="display: flex; gap: 18px; align-items: center; justify-content: flex-end; font-size: 14px">
+        <div class="hde-hide" role="group" aria-label="Langue du site" style="display: inline-flex; padding: 3px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCE4EE">
+          <button type="button" class="lg lg-e {{frCls}}" onClick="{{setFr}}" aria-pressed="{{frOn}}" lang="fr">FR</button>
+          <button type="button" class="lg lg-e {{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}" lang="en">EN</button>
+        </div>
+        <a class="hde-hide" href="Epure-Faq.dc.html" style="color: #0D1B2E; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">FAQ</a>
+        <a class="hde-contact" href="Epure-Contact.dc.html">Contact</a>
+      </div>
+    </div>
+    <nav aria-label="Navigation principale" style="max-width: 1320px; margin: 0 auto; padding: 6px 24px 18px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+      <sc-for list="{{navE}}" as="it" hint-placeholder-count="6">
+        <div class="hde-item">
+          <a class="hde-pill {{it.cls}}" href="{{it.href}}" aria-current="{{it.current}}">{{it.label}}<sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}"><svg class="hd-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if></a>
+          <sc-if value="{{it.hasKids}}" hint-placeholder-val="{{false}}">
+            <div class="hde-panel">
+              <sc-for list="{{it.children}}" as="c" hint-placeholder-count="4">
+                <a class="hde-sub" href="{{c.href}}"><span style="font-weight: 500; font-size: 15px">{{c.label}}</span><span style="font-size: 13px; color: #4A4C4E">{{c.description}}</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["Accueil","À propos","Services","Données & Statistiques","Ressources","Contact & Support","Aucun"],"default":"Accueil"},"$preview":{"width":1440,"height":140}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'FR' };
+  }
+  renderVals() {
+    const active = this.props.active ?? 'Accueil';
+    const fr = this.state.lang === 'FR';
+    const langVals = {
+      frCls: fr ? 'on' : '', enCls: fr ? '' : 'on',
+      frOn: fr ? 'true' : 'false', enOn: fr ? 'false' : 'true',
+      setFr: () => this.setState({ lang: 'FR' }), setEn: () => this.setState({ lang: 'EN' })
+    };
+    const base = [
+      { label: 'Accueil', href: 'Main.dc.html' },
+      { label: 'À propos', title: 'L’Office', description: 'Missions, gouvernance et histoire de l’Office Ivoirien des Chargeurs.', children: [
+        { label: 'Missions & Vision', href: 'Missions.dc.html', description: 'Le rôle de l’OIC auprès des chargeurs' },
+        { label: 'Valeurs & Engagements', href: 'Valeurs.dc.html', description: '7 valeurs, politiques et certifications' },
+        { label: 'Mot du Directeur Général', href: 'MotDG.dc.html', description: 'L’engagement de la Direction générale' },
+        { label: 'Histoire & Chiffres clés', href: 'Histoire.dc.html', description: 'Depuis la création du CIC en 1969' },
+        { label: 'Gouvernance & Équipe dirigeante', href: 'Gouvernance.dc.html', description: 'Organes, directions et instances' },
+        { label: 'Partenaires & Institutions', href: 'Partenaires.dc.html', description: 'Partenaires stratégiques et opérationnels' }] },
+      { label: 'Services', title: 'Nos services', description: 'Les offres numériques et de terrain de l’OIC pour les chargeurs, importateurs et transporteurs.', children: [
+        { label: 'Portail Chargeurs', href: 'PortailChargeurs.dc.html', description: 'BSC, DUT, Bourse de Fret, parcs, entrepôt, escorte' },
+        { label: 'SYSANEV', href: 'Sysanev.dc.html', description: 'Analyse et évaluation des importations' },
+        { label: 'Séminaires & formations', href: 'Seminaires.dc.html', description: 'Calendrier et inscriptions' },
+        { label: 'Ticketing & Support', href: 'Ticketing.dc.html', description: 'Créer et suivre une demande' }],
+        featured: { eyebrow: 'Nouveau', title: 'SYSANEV', text: 'Anticipez et maîtrisez le coût de vos importations.', cta: 'Découvrir SYSANEV', href: 'Sysanev.dc.html' } },
+      { label: 'Données & Statistiques', title: 'Données & statistiques', description: 'Les chiffres du transport et de la logistique en Côte d’Ivoire.', children: [
+        { label: 'Indicateurs clés', href: 'Indicateurs.dc.html', description: 'Trafic maritime, portuaire et routier' },
+        { label: 'Observatoire logistique', href: 'Observatoire.dc.html', description: 'Observatoire des transports et de la logistique' }] },
+      { label: 'Ressources', title: 'Ressources', description: 'Documentation et aide pour vos démarches.', children: [
+        { label: 'Centre de documentation', href: 'Documentation.dc.html', description: 'Guides, réglementations, bulletins' },
+        { label: 'FAQ & Tutoriels', href: 'Faq.dc.html', description: 'Questions fréquentes, vidéos, fiches' }] },
+      { label: 'Contact & Support', title: 'Contact & support', description: 'Un siège, 2 délégations régionales et 23 antennes à votre service.', children: [
+        { label: 'Nous contacter', href: 'Contact.dc.html', description: 'Formulaire, WhatsApp, e-mail' },
+        { label: 'Rendez-vous en ligne', href: 'RendezVous.dc.html', description: 'Réserver un créneau' },
+        { label: 'Cartographie OIC', href: 'Cartographie.dc.html', description: 'Siège, délégations, antennes, parcs' }] }
+    ];
+    const nav = base.map((it) => ({ ...it, active: it.label === active }));
+    const themed = (prefix, home) => {
+      const map = (h) => (h === 'Main.dc.html' ? home : prefix + h);
+      return base.map((it) => {
+        const kids = (it.children || []).map((c) => ({ ...c, href: map(c.href) }));
+        const on = it.label === active;
+        return {
+          label: it.label === 'Données & Statistiques' ? 'Données' : (it.label === 'Contact & Support' ? 'Contact' : it.label),
+          href: kids.length ? kids[0].href : map(it.href),
+          children: kids,
+          hasKids: kids.length > 0,
+          cls: on ? 'on' : '',
+          current: on ? 'page' : 'false'
+        };
+      });
+    };
+    return { ...langVals, nav, navM: themed('Moderne-', 'AccueilModerne.dc.html'), navE: themed('Epure-', 'AccueilEpure.dc.html') };
+  }
+}
+</script>
+</body>
+</html>

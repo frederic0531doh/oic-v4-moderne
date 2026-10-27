@@ -1,0 +1,15 @@
+<!-- @dsCard group="Contenu" height=220 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>ServiceCard — aperçu</title></head>
+<body>
+<div id="root" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;background:var(--surface-alt)"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.ServiceCard,{sigle:'BSC',title:'Bordereau de Suivi de Cargaison',description:'Document permettant de suivre et d’autoriser l’importation de marchandises.',linkLabel:'Se connecter',external:true}),
+ h(O.ServiceCard,{sigle:'DUT',title:'Document Unique de Transport',description:'Document unifiant les informations requises pour le transport des marchandises.',linkLabel:'Se connecter',external:true}),
+ h(O.ServiceCard,{sigle:'FRET',title:'Bourse de Fret',description:'Mise en relation des chargeurs et des transporteurs routiers.',linkLabel:'Accéder à la plateforme',external:true})));
+</script>
+</body>
+</html>

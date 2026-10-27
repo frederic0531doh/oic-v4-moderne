@@ -1,0 +1,18 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Button — aperçu</title></head>
+<body>
+<div id="root" style="padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.Button,{variant:'primary'},'Se connecter'),
+ h(O.Button,{variant:'accent',iconRight:'arrow-right'},'Accéder à SYSANEV'),
+ h(O.Button,{variant:'secondary',icon:'download'},'Télécharger le guide'),
+ h(O.Button,{variant:'ghost',iconRight:'arrow-right'},'En savoir plus'),
+ h(O.Button,{variant:'primary',external:true,size:'sm'},'Bourse de Fret'),
+ h('span',{style:{background:'var(--bleu-nuit)',padding:'12px',borderRadius:'8px'}},h(O.Button,{variant:'inverse'},'Nous contacter'))));
+</script>
+</body>
+</html>

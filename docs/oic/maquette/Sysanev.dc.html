@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — SYSANEV</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Services" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Services" title="SYSANEV" lead="Le Système d’Analyse et d’Évaluation des Opérations d’Importation : un outil moderne d’aide à la décision pour maîtriser et anticiper le coût de vos importations." image="/_blob/b0cc7ce4150fec6027e0fb9f67b489dd" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 64px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <x-import component-from-global-scope="OIC.Badge" tone="info">Nouveau service</x-import>
+          <x-import component-from-global-scope="OIC.Badge" tone="neutre" icon="{{no}}">Lancé le 19 mai 2026 à Abidjan</x-import>
+        </div>
+        <h2 class="h2" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Un espace d’intelligence économique pour les importateurs</h2>
+        <p class="body" style="margin: 0;">SYSANEV aide les chargeurs, d’abord les importateurs, à piloter leur chaîne d’approvisionnement de façon efficace et rentable face à l’imprévisibilité des coûts d’importation. Il renforce la transparence de l’information et appuie les stratégies d’approvisionnement des entreprises.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#" target="_blank" rel="noopener" class="oic-btn oic-btn--accent oic-btn--lg button">Accéder à SYSANEV ↗</a>
+          <a href="Ticketing.dc.html" class="oic-btn oic-btn--secondary oic-btn--lg button">Demander une assistance</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+        <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-nuit); color: var(--on-inverse);"><p class="h4" style="margin: 0; font-family: var(--font-display);">Planification financière</p><p class="small" style="margin: 6px 0 0; color: var(--on-inverse-muted);">mieux anticipée</p></div>
+        <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-brume);"><p class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">Risque de variation des coûts</p><p class="small" style="margin: 6px 0 0; color: var(--ink-muted);">réduit</p></div>
+        <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-brume);"><p class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">Transparence</p><p class="small" style="margin: 6px 0 0; color: var(--ink-muted);">de l’information renforcée</p></div>
+        <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu); color: var(--on-inverse);"><p class="h4" style="margin: 0; font-family: var(--font-display);">Compétitivité</p><p class="small" style="margin: 6px 0 0; color: var(--on-inverse-muted);">des importateurs accrue</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px; background: var(--surface-alt);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+      <x-import component-from-global-scope="OIC.SectionTitle" number="4" strong="Quatre" light="fonctions"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); border-top: 4px solid var(--orange); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Prévoir</p><p class="small" style="margin: 0;">Prévision des importations pour planifier les approvisionnements.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); border-top: 4px solid var(--orange); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Évaluer</p><p class="small" style="margin: 0;">Évaluation des risques douaniers liés à une opération.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); border-top: 4px solid var(--orange); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Simuler</p><p class="small" style="margin: 0;">Simulation du coût total d’une importation, avant engagement.</p></div>
+        <div style="padding: 24px; background: var(--surface); border-radius: var(--radius-lg); border-top: 4px solid var(--orange); display: flex; flex-direction: column; gap: 8px;"><p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Optimiser</p><p class="small" style="margin: 0;">Optimisation des opérations commerciales et des stratégies d’achat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px;">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Pour" light="qui ?"></x-import>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Importateurs</span>
+          <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Commissionnaires en douane</span>
+          <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Institutions publiques</span>
+          <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Banques</span>
+          <span class="small" style="padding: 8px 14px; border-radius: var(--radius-pill); background: var(--bleu-brume); color: var(--bleu-nuit);">Organes de régulation</span>
+        </div>
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Comment" light="y accéder ?"></x-import>
+        <ol class="body" style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px;">
+          <li>Créez votre compte sur la plateforme SYSANEV.</li>
+          <li>Renseignez votre opération d’importation.</li>
+          <li>Consultez l’analyse, la simulation de coût et l’évaluation des risques.</li>
+        </ol>
+        <p class="caption" style="margin: 0; color: var(--ink-muted);">[Parcours d’accès à confirmer par la DSI]</p>
+      </div>
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Questions" light="fréquentes"></x-import>
+        <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+          <div style="border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);">
+            <button type="button" aria-expanded="{{q.expanded}}" onClick="{{q.toggle}}" class="body-strong" style="width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--bleu-nuit); font-family: var(--font-body);"><span>{{q.q}}</span><span aria-hidden="true">{{q.sign}}</span></button>
+            <sc-if value="{{q.open}}" hint-placeholder-val="{{false}}"><p class="small" style="margin: 0; padding: 0 20px 18px; color: var(--ink);">{{q.a}}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: 0 }; }
+  renderVals() {
+    const qs = [
+      { q: 'SYSANEV remplace-t-il le simulateur de coûts ?', a: 'Oui. SYSANEV reprend la simulation du coût total d’une importation et y ajoute la prévision, l’évaluation des risques douaniers et l’optimisation.' },
+      { q: 'Qui peut utiliser SYSANEV ?', a: 'Les importateurs, les commissionnaires en douane, les institutions publiques, les banques et les organes de régulation.' },
+      { q: 'Le service est-il payant ?', a: '[Conditions d’accès et tarifs à confirmer par l’OIC.]' },
+      { q: 'Mes données sont-elles protégées ?', a: 'Oui. SYSANEV relève de la politique de sécurité de l’information (ISO 27001) et de protection des données personnelles (ISO 27701) de l’OIC.' }
+    ];
+    return {
+      no: false,
+      faq: qs.map((x, i) => ({ ...x, open: this.state.open === i, expanded: this.state.open === i ? 'true' : 'false', sign: this.state.open === i ? '−' : '+', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

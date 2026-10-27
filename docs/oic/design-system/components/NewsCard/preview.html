@@ -1,0 +1,16 @@
+<!-- @dsCard group="Contenu" height=420 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>NewsCard — aperçu</title></head>
+<body>
+<div id="root" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.NewsCard,{placeholderSrc:'/_blob/d71505279ebedd2332bcfbfb7a66cbca',category:'Communiqué',date:'10 avril 2024',title:'Lancement d’un nouveau service numérique',excerpt:'Nous sommes heureux d’annoncer le lancement de notre nouvelle plateforme dédiée aux chargeurs.'}),
+ h('div',{style:{display:'grid',gap:12}},
+  h(O.NewsCard,{layout:'row',placeholderSrc:'/_blob/d71505279ebedd2332bcfbfb7a66cbca',category:'Événement',date:'22 mars 2024',title:'Conférence annuelle au Port d’Abidjan'}),
+  h(O.NewsCard,{layout:'row',placeholderSrc:'/_blob/d71505279ebedd2332bcfbfb7a66cbca',category:'Actualité',date:'12 mars 2024',title:'Expansion de la capacité de stockage'}))));
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Ticketing &amp; Support</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Services" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Services" title="Ticketing &amp; Support" lead="Une question, une difficulté ou une réclamation sur un service de l’OIC ? Créez un ticket et suivez son traitement en ligne." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 56px 24px 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+      <div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+        <div role="tablist" aria-label="Ticket" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--surface-alt); align-self: flex-start;">
+          <button type="button" role="tab" aria-selected="{{tCreate.selected}}" onClick="{{tCreate.pick}}" class="button" style="{{tCreate.style}}">Créer un ticket</button>
+          <button type="button" role="tab" aria-selected="{{tTrack.selected}}" onClick="{{tTrack.pick}}" class="button" style="{{tTrack.style}}">Suivre un ticket</button>
+        </div>
+
+        <sc-if value="{{showCreate}}" hint-placeholder-val="{{true}}">
+          <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+            <x-import component-from-global-scope="OIC.Notice" tone="succes" title="Votre ticket TCK-2026-[0000] a été créé">Un accusé de réception vous a été envoyé par e-mail. Conservez ce numéro pour suivre votre demande.</x-import>
+          </sc-if>
+          <form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);">
+            <x-import component-from-global-scope="OIC.FormField" label="Service concerné" as="select" options="{{services}}" required="{{yes}}"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Type de demande" as="select" options="{{kinds}}"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Nom et prénom" required="{{yes}}"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Adresse e-mail" type="email" required="{{yes}}"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Référence du dossier" hint="Numéro de BSC, de DUT ou d’opération SYSANEV, si vous en avez un."></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Téléphone" type="tel"></x-import>
+            <x-import component-from-global-scope="OIC.FormField" label="Description" as="textarea" required="{{yes}}" style="grid-column: 1 / -1;"></x-import>
+            <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+              <label class="small" style="display: flex; gap: 8px; align-items: center; color: var(--ink);"><input type="checkbox"> J’accepte le traitement de mes données pour le suivi de ma demande.</label>
+              <button type="button" onClick="{{send}}" class="oic-btn oic-btn--primary oic-btn--md button">Envoyer le ticket</button>
+            </div>
+          </form>
+        </sc-if>
+
+        <sc-if value="{{showTrack}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 24px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+              <x-import component-from-global-scope="OIC.FormField" label="Numéro de ticket" placeholder="TCK-2026-0000" style="flex: 1 1 280px;"></x-import>
+              <button type="button" onClick="{{lookup}}" class="oic-btn oic-btn--primary oic-btn--md button">Rechercher</button>
+            </div>
+            <sc-if value="{{found}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+                  <p class="body-strong" style="margin: 0; color: var(--bleu-nuit);">TCK-2026-[0000] · BSC · Demande d’assistance</p>
+                  <x-import component-from-global-scope="OIC.Badge" tone="attente">En cours de traitement</x-import>
+                </div>
+                <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+                  <li style="padding: 14px; border-radius: var(--radius-md); background: var(--bleu); color: var(--on-inverse);"><p class="caption" style="margin: 0;">Étape 1</p><p class="body-strong" style="margin: 0;">Reçu</p></li>
+                  <li style="padding: 14px; border-radius: var(--radius-md); background: var(--bleu); color: var(--on-inverse);"><p class="caption" style="margin: 0;">Étape 2</p><p class="body-strong" style="margin: 0;">En cours</p></li>
+                  <li style="padding: 14px; border-radius: var(--radius-md); background: var(--surface-alt); color: var(--ink-muted);"><p class="caption" style="margin: 0;">Étape 3</p><p class="body-strong" style="margin: 0;">Résolu</p></li>
+                  <li style="padding: 14px; border-radius: var(--radius-md); background: var(--surface-alt); color: var(--ink-muted);"><p class="caption" style="margin: 0;">Étape 4</p><p class="body-strong" style="margin: 0;">Clôturé</p></li>
+                </ol>
+                <p class="small" style="margin: 0; color: var(--ink-muted);">Un agent du centre de services traite votre demande. À la clôture, une courte enquête de satisfaction vous sera proposée.</p>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+        <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-nuit); color: var(--on-inverse); display: flex; flex-direction: column; gap: 10px;">
+          <p class="h4" style="margin: 0; font-family: var(--font-display);">Autres canaux</p>
+          <p class="small" style="margin: 0; color: var(--on-inverse-muted);">WhatsApp : [numéro à confirmer]</p>
+          <p class="small" style="margin: 0; color: var(--on-inverse-muted);">Téléphone : +225 27 21 25 99 33</p>
+          <p class="small" style="margin: 0; color: var(--on-inverse-muted);">E-mail : info@oic.ci</p>
+        </div>
+        <a href="Faq.dc.html" style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 6px;"><span class="body-strong" style="color: var(--bleu);">Consulter la FAQ →</span><span class="small" style="color: var(--ink-muted);">La réponse à votre question s’y trouve peut-être déjà.</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'create', sent: false, found: false }; }
+  renderVals() {
+    const on = 'border: 0; cursor: pointer; padding: 12px 24px; border-radius: 999px; background: var(--bleu); color: var(--on-inverse);';
+    const off = 'border: 0; cursor: pointer; padding: 12px 24px; border-radius: 999px; background: transparent; color: var(--bleu-nuit);';
+    const t = this.state.tab;
+    return {
+      yes: true,
+      showCreate: t === 'create', showTrack: t === 'track',
+      sent: this.state.sent, found: this.state.found,
+      tCreate: { selected: t === 'create' ? 'true' : 'false', style: t === 'create' ? on : off, pick: () => this.setState({ tab: 'create' }) },
+      tTrack: { selected: t === 'track' ? 'true' : 'false', style: t === 'track' ? on : off, pick: () => this.setState({ tab: 'track' }) },
+      send: () => this.setState({ sent: true }),
+      lookup: () => this.setState({ found: true }),
+      services: ['BSC — Bordereau de Suivi des Cargaisons', 'DUT — Document Unique de Transport', 'SYSANEV', 'Bourse de Fret', 'Géolocalisation / escorte', 'Parcs de stationnement', 'Entrepôt sous douane', 'Autre'],
+      kinds: ['Demande d’information', 'Demande d’assistance', 'Réclamation', 'Suggestion']
+    };
+  }
+}
+</script>
+</body>
+</html>

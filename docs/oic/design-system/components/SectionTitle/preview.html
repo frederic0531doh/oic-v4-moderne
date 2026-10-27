@@ -1,0 +1,14 @@
+<!-- @dsCard group="Typographie" height=200 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>SectionTitle — aperçu</title></head>
+<body>
+<div id="root" style="padding:40px 32px;display:grid;gap:48px"></div>
+<script>
+  var O = window.OIC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+ h(O.SectionTitle,{number:'1',strong:'Nos',light:'services'},'Des outils numériques pour simplifier les opérations des chargeurs, importateurs et exportateurs.'),
+ h('div',{style:{background:'var(--bleu-nuit)',padding:'40px 32px',margin:'0 -32px -40px'}},h(O.SectionTitle,{number:'2',strong:'Chiffres',light:'clés',inverse:true}))));
+</script>
+</body>
+</html>

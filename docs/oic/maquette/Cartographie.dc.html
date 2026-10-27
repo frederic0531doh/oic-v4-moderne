@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Cartographie</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Contact &amp; Support" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Contact &amp; Support" title="Cartographie OIC" lead="Le siège d’Abidjan, 2 délégations régionales, 23 antennes et les parcs de stationnement des camions : l’OIC est présent sur tout le territoire." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 48px 24px 72px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
+        <x-import component-from-global-scope="OIC.StatTile" value="1" unit="siège" label="Abidjan, Treichville"></x-import>
+        <x-import component-from-global-scope="OIC.StatTile" value="2" unit="délégations" label="San Pedro et Bouaké"></x-import>
+        <x-import component-from-global-scope="OIC.StatTile" value="23" unit="antennes" label="Sur l’ensemble du territoire"></x-import>
+        <x-import component-from-global-scope="OIC.StatTile" value="2" unit="zones de parcs" label="Abidjan et San Pedro"></x-import>
+      </div>
+
+      <div role="tablist" aria-label="Type de site" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+          <button type="button" role="tab" aria-selected="{{f.selected}}" onClick="{{f.pick}}" class="small" style="{{f.style}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;">
+        <div style="flex: 1 1 560px; min-width: 0; min-height: 560px; border-radius: var(--radius-lg); background: var(--surface-alt); border: 1px solid var(--border); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 32px;">
+          <img src="/_blob/5500b6e79bb868c4fdbc95e74f90ddf9" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.06;">
+          <div style="position: relative; display: flex; flex-direction: column; gap: 10px; align-items: center; max-width: 420px;">
+            <p class="h4" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">Carte interactive</p>
+            <p class="small" style="margin: 0; color: var(--ink-muted);">[Fond de carte OpenStreetMap à intégrer : marqueurs par type de site, géolocalisation de l’utilisateur, itinéraire vers le site choisi]</p>
+          </div>
+        </div>
+        <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow-y: auto; padding-right: 4px;">
+          <p class="small" style="margin: 0; color: var(--ink-muted);">{{count}}</p>
+          <sc-for list="{{sites}}" as="s" hint-placeholder-count="8">
+            <button type="button" onClick="{{s.pick}}" style="{{s.style}}">
+              <span class="caption" style="color: var(--ink-muted); text-transform: uppercase;">{{s.type}}</span>
+              <span class="body-strong" style="color: var(--bleu-nuit);">{{s.name}}</span>
+              <span class="caption" style="color: var(--ink-muted);">{{s.info}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <p class="caption" style="margin: 0; color: var(--ink-muted);">Le manuel de management nomme 20 antennes ; les 3 dernières restent à préciser, ainsi que les adresses et horaires de chaque site.</p>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'Tous', picked: 'Siège — Abidjan' }; }
+  renderVals() {
+    const ant = ['Abidjan (Vridi-Yopougon)', 'Noé', 'Korhogo', 'Soubré', 'Gagnoa', 'Daloa', 'Duékoué', 'Aboisso', 'Yamoussoukro', 'Abengourou', 'Bondoukou', 'Takikro', 'Pogo', 'Ouangolo', 'Boundiali', 'Bouna', 'Odienné', 'Man', 'Adzopé', 'Nigouni (Tengréla)', '[Antenne 21 à préciser]', '[Antenne 22 à préciser]', '[Antenne 23 à préciser]'];
+    const all = [
+      { type: 'Siège', name: 'Siège — Abidjan', info: 'Treichville, rue Le Havre, Zone portuaire · +225 27 21 25 99 33' },
+      { type: 'Délégations', name: 'Délégation régionale — San Pedro', info: '[Adresse à fournir]' },
+      { type: 'Délégations', name: 'Délégation régionale — Bouaké', info: '[Adresse à fournir]' },
+      { type: 'Parcs', name: 'Parc de stationnement — zone portuaire d’Abidjan', info: 'Formalités avant départ, repos des équipages' },
+      { type: 'Parcs', name: 'Parc de stationnement — zone portuaire de San Pedro', info: 'Formalités avant départ, repos des équipages' }
+    ].concat(ant.map((a) => ({ type: 'Antennes', name: 'Antenne — ' + a, info: '[Adresse et contact à fournir]' })));
+    const f = this.state.filter;
+    const list = f === 'Tous' ? all : all.filter((x) => x.type === f);
+    const on = 'cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--bleu); background: var(--bleu); color: var(--on-inverse);';
+    const off = 'cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--bleu-nuit);';
+    const card = 'cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 8px; font-family: var(--font-body); background: var(--surface);';
+    return {
+      filters: ['Tous', 'Siège', 'Délégations', 'Antennes', 'Parcs'].map((x) => ({ label: x, selected: f === x ? 'true' : 'false', style: f === x ? on : off, pick: () => this.setState({ filter: x }) })),
+      count: list.length + ' site' + (list.length > 1 ? 's' : ''),
+      sites: list.map((x) => ({ ...x, style: card + (this.state.picked === x.name ? ' border: 2px solid var(--bleu);' : ' border: 1px solid var(--border);'), pick: () => this.setState({ picked: x.name }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

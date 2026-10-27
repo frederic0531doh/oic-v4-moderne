@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>OIC — Nous contacter</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/oic/tokens.css">
+<link rel="stylesheet" href="ds/oic/components/bundle.css">
+<script src="ds/oic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&amp;family=Barlow+Condensed:wght@500;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#065495}a:hover{color:#043F70}
+</style>
+</helmet>
+<div style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
+  <dc-import name="Header" active="Contact &amp; Support" hint-size="100%,140px"></dc-import>
+  <dc-import name="PageHead" crumb="Contact &amp; Support" title="Nous contacter" lead="Un siège à Abidjan, 2 délégations régionales et 23 antennes : choisissez le canal qui vous convient, nos équipes vous répondent." image="" hint-size="100%,340px"></dc-import>
+
+  <section style="padding: 56px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+      <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-nuit); color: var(--on-inverse); display: flex; flex-direction: column; gap: 8px;">
+        <span class="eyebrow" style="color: var(--on-inverse-muted); text-transform: uppercase;">Siège</span>
+        <p class="h4" style="margin: 0; font-family: var(--font-display);">Abidjan</p>
+        <p class="small" style="margin: 0; color: var(--on-inverse-muted);">Treichville, rue Le Havre, Zone portuaire<br>01 BP 3709 Abidjan 01</p>
+        <p class="small" style="margin: 0;">+225 27 21 25 99 33 · info@oic.ci</p>
+      </div>
+      <div style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Délégation régionale</span>
+        <p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">San Pedro</p>
+        <p class="small" style="margin: 0; color: var(--ink-muted);">[Adresse et téléphone à fournir]</p>
+      </div>
+      <div style="padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Délégation régionale</span>
+        <p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">Bouaké</p>
+        <p class="small" style="margin: 0; color: var(--ink-muted);">[Adresse et téléphone à fournir]</p>
+      </div>
+      <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--surface-alt); display: flex; flex-direction: column; gap: 8px;">
+        <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">Messagerie</span>
+        <p class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">WhatsApp</p>
+        <p class="small" style="margin: 0; color: var(--ink-muted);">[Numéro à confirmer]</p>
+        <a href="#" class="button" style="color: var(--bleu-nuit);">Démarrer une conversation →</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 24px 24px 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px;">
+      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+        <x-import component-from-global-scope="OIC.SectionTitle" strong="Écrivez-nous"></x-import>
+        <p class="body" style="margin: 0;">Pour une question générale, une demande de partenariat ou une demande presse, utilisez ce formulaire. Pour un problème sur une plateforme (BSC, DUT, SYSANEV, Bourse de Fret), créez plutôt un ticket : il sera suivi par notre centre de services.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="Ticketing.dc.html" class="oic-btn oic-btn--secondary oic-btn--md button">Créer un ticket</a>
+          <a href="RendezVous.dc.html" class="oic-btn oic-btn--secondary oic-btn--md button">Prendre rendez-vous</a>
+          <a href="Cartographie.dc.html" class="oic-btn oic-btn--ghost oic-btn--md button">Trouver une antenne</a>
+        </div>
+      </div>
+      <form style="flex: 1 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); background: var(--surface);">
+        <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+          <div style="grid-column: 1 / -1;"><x-import component-from-global-scope="OIC.Notice" tone="succes" title="Message envoyé">Merci. Un accusé de réception vous a été adressé par e-mail.</x-import></div>
+        </sc-if>
+        <x-import component-from-global-scope="OIC.FormField" label="Nom et prénom" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Raison sociale"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Adresse e-mail" type="email" required="{{yes}}"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Téléphone" type="tel"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Objet" as="select" options="{{subjects}}" style="grid-column: 1 / -1;"></x-import>
+        <x-import component-from-global-scope="OIC.FormField" label="Message" as="textarea" required="{{yes}}" style="grid-column: 1 / -1;"></x-import>
+        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+          <label class="small" style="display: flex; gap: 8px; align-items: center;"><input type="checkbox"> J’accepte le traitement de mes données (voir la <a href="Legal.dc.html">politique de confidentialité</a>).</label>
+          <button type="button" onClick="{{send}}" class="oic-btn oic-btn--primary oic-btn--md button">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sent: false }; }
+  renderVals() {
+    return {
+      yes: true,
+      sent: this.state.sent,
+      send: () => this.setState({ sent: true }),
+      subjects: ['Question générale', 'Services aux chargeurs', 'Partenariat', 'Presse et médias', 'Recrutement', 'Autre']
+    };
+  }
+}
+</script>
+</body>
+</html>

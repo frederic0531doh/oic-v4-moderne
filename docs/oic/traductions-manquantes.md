@@ -15,15 +15,13 @@ anglais, à ajouter :
 
 Les textes avec `:nom` contiennent une valeur calculée : garder `:nom` dans la traduction.
 
-**88 textes distincts** à traduire (liste générée le 27/10/2026 ; à régénérer après chaque ajout).
+**86 textes distincts** à traduire (liste générée le 27/10/2026 ; à régénérer après chaque ajout).
 
 ## 1. Vues et composants (textes passés à `__()`)
 
 | Texte français | Fichier : ligne | Clé / mécanisme |
 | --- | --- | --- |
 | Saisissez votre numéro de ticket, par exemple TCK-2026-0000. | `app/Http/Controllers/Site/FormController.php:52` | `__()` → lang/en.json |
-| Une question sur vos opérations ? | `resources/views/components/oic/footer.blade.php:20` | `oic.footer.hook` (lang/fr/oic.php) |
-| Parlons-en. | `resources/views/components/oic/footer.blade.php:20` | `oic.footer.hook_accent` (lang/fr/oic.php) |
 | Plateformes en ligne 24h/7 | `resources/views/components/oic/header.blade.php:34` | `oic.header.online` (lang/fr/oic.php) |
 | Navigation principale | `resources/views/components/oic/header.blade.php:46` | `oic.header.nav_label` (lang/fr/oic.php) |
 | Découvrez SYSANEV | `resources/views/components/oic/header.blade.php:77` | `oic.header.cta` (lang/fr/oic.php) |

@@ -1,0 +1,113 @@
+/* OIC — version moderne : alignement des pages intérieures sur l'accueil (AccueilModerne.dc.html).
+   Complète theme-moderne.css sans le modifier. Reprend le vocabulaire de accueil.css :
+   surtitre numéroté orange (.mx-eyebrow), titres Jost 48 px bicolores, cartes à liseré dégradé (.mx-card),
+   encadrés nuit (#061A33), pastilles à puce, boutons pastille orange.
+   Portée : contenu des pages (main) ; l'accueil (.mx) n'utilise aucun de ces sélecteurs. */
+
+.th-moderne main { counter-reset: thmSec; }
+
+/* ===== Titres de section : « 01 — » orange + titre bicolore, comme « 01 — Services en ligne » ===== */
+.th-moderne .oic-stitle { padding-top: 0; max-width: 760px; counter-increment: thmSec; }
+.th-moderne .oic-stitle__num { display: none; }
+.th-moderne .oic-stitle::before {
+  content: counter(thmSec, decimal-leading-zero);
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .18em; color: #B4500E;
+  background: linear-gradient(90deg, #F27E2F, #F27E2F) no-repeat 34px 50% / 40px 2px;
+  padding-right: 52px; width: max-content;
+}
+.th-moderne .oic-stitle--center::before { margin-left: auto; margin-right: auto; }
+.th-moderne .oic-stitle--inverse::before { color: #F27E2F; }
+.th-moderne .oic-stitle__eyebrow { display: none; }
+.th-moderne .oic-stitle__title { font-family: Jost, sans-serif; letter-spacing: -0.02em; }
+.th-moderne .oic-stitle__title .h2,
+.th-moderne .oic-stitle__title .h2-light { font-family: Jost, sans-serif; font-size: 48px; line-height: 54px; font-weight: 700; color: #061A33; }
+.th-moderne .oic-stitle__title .h2-light { color: #065495; }
+.th-moderne .oic-stitle--inverse .oic-stitle__title .h2 { color: #FFFFFF; }
+.th-moderne .oic-stitle--inverse .oic-stitle__title .h2-light { color: #F27E2F; }
+.th-moderne .oic-stitle__rule { display: none; }
+.th-moderne .oic-stitle__lead { margin-top: 16px; font-size: 18px; line-height: 28px; color: #4A4C4E; }
+.th-moderne .oic-stitle--inverse .oic-stitle__lead { color: #D5DEEA; }
+@media (max-width: 900px) {
+  .th-moderne .oic-stitle__title .h2,
+  .th-moderne .oic-stitle__title .h2-light { font-size: 36px; line-height: 42px; }
+}
+
+/* ===== Sections : rythme et fond de l'accueil ===== */
+.th-moderne main section[style*="padding: 72px"],
+.th-moderne main section[style*="padding: 80px"] { padding-top: 104px !important; padding-bottom: 104px !important; }
+.th-moderne main section[style*="surface-alt"] { background-color: #F5F8FC !important; }
+
+/* ===== Cartes : liseré dégradé et ombre au survol (.mx-card) ===== */
+.th-moderne main article,
+.th-moderne main :is(div, a)[style*="border: 1px solid var(--border)"][style*="border-radius: var(--radius-lg)"] {
+  position: relative; border-color: #DCE5EF !important; border-radius: 22px !important;
+}
+.th-moderne main article::before,
+.th-moderne main :is(div, a)[style*="border: 1px solid var(--border)"][style*="border-radius: var(--radius-lg)"]::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(135deg, #065495, #46A24B 55%, #F27E2F);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .35s;
+}
+.th-moderne main article:hover::before,
+.th-moderne main :is(div, a)[style*="border: 1px solid var(--border)"][style*="border-radius: var(--radius-lg)"]:hover::before { opacity: 1; }
+.th-moderne main article:hover,
+.th-moderne main :is(div, a)[style*="border: 1px solid var(--border)"][style*="border-radius: var(--radius-lg)"]:hover { border-color: transparent !important; }
+
+/* Titres de cartes : nuit, Jost semi-gras (titres de .mx-card) */
+.th-moderne main :is(.h3, .h4)[style*="color: var(--bleu"] { color: #061A33 !important; font-family: Jost, sans-serif !important; font-weight: 600; letter-spacing: -0.01em; }
+.th-moderne main article .h3 { font-size: 22px; line-height: 28px; }
+
+/* Grands numéros de cartes (01, 02…) : chiffres dégradés */
+.th-moderne main .stat[style*="bleu-pale"] {
+  font-family: "Barlow Condensed", sans-serif !important; font-weight: 800; font-size: 56px; line-height: 56px;
+  background: linear-gradient(135deg, #065495, #46A24B 60%, #F27E2F); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+
+/* Sigles (BSC, DUT…) : tuile d'icône de .mx-card, bascule au survol */
+.th-moderne main [style*="background: var(--bleu-brume)"][style*="font-family: var(--font-condensed)"] { border-radius: 16px !important; transition: background .35s, color .35s, transform .35s; }
+.th-moderne main :is(article, [style*="border: 1px solid var(--border)"]):hover [style*="background: var(--bleu-brume)"][style*="font-family: var(--font-condensed)"] { background: #065495 !important; color: #FFFFFF !important; transform: rotate(-6deg); }
+
+/* Listes des cartes : puces rondes dégradées au lieu des puces/retraits v3 */
+.th-moderne main article ul,
+.th-moderne main [style*="border: 1px solid var(--border)"] ul { list-style: none; padding-left: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+.th-moderne main article ul > li,
+.th-moderne main [style*="border: 1px solid var(--border)"] ul > li { position: relative; padding-left: 22px; }
+.th-moderne main article ul > li::before,
+.th-moderne main [style*="border: 1px solid var(--border)"] ul > li::before {
+  content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, #065495, #46A24B); box-shadow: 0 0 0 3px #E6EEF5;
+}
+
+/* ===== Encadrés « en bref » : panneau nuit comme la carte SYSANEV de l'accueil ===== */
+.th-moderne main aside[style*="background: var(--surface-alt)"] {
+  --surface-alt: #061A33; --ink: #FFFFFF; --ink-muted: #BDC8DC; --ink-heading: #FFFFFF; --bleu: #FFFFFF; --bleu-nuit: #FFFFFF;
+  position: relative; overflow: hidden; isolation: isolate; color: #FFFFFF; border-radius: 22px !important;
+}
+.th-moderne main aside[style*="background: var(--surface-alt)"]::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px 240px at 100% 0%, rgba(6, 84, 149, .6), transparent 70%),
+              radial-gradient(320px 200px at 0% 100%, rgba(242, 126, 47, .18), transparent 70%);
+}
+.th-moderne main aside[style*="background: var(--surface-alt)"] .eyebrow { font-family: "Barlow Condensed", sans-serif; color: #F27E2F !important; letter-spacing: .18em; }
+.th-moderne main aside[style*="background: var(--surface-alt)"] > div + div { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .12); }
+
+/* Lignes de listes de documents (procédures, formulaires) : pastilles blanches surélevées */
+.th-moderne main [style*="border: 1px solid var(--border)"][style*="border-radius: var(--radius-md)"] { border-radius: 14px !important; background-color: #FFFFFF; }
+
+/* Encadrés d'information : carte claire à filet gauche orange au lieu du cadre épais v3 */
+.th-moderne main .oic-notice { border: 1px solid #DCE5EF !important; border-left: 4px solid #065495 !important; background: #FFFFFF; box-shadow: 0 12px 32px rgba(6, 84, 149, .08); }
+.th-moderne main .oic-notice--attente { border-left-color: #F27E2F !important; }
+.th-moderne main .oic-notice--succes { border-left-color: #46A24B !important; }
+.th-moderne main .oic-notice--danger { border-left-color: #B42318 !important; }
+
+/* ===== Boutons : pastilles de l'accueil, action principale en orange (texte blanc) ===== */
+.th-moderne main .oic-btn--primary { background: #F27E2F; color: #FFFFFF; }
+.th-moderne main .oic-btn--primary:hover { background: #F27E2F; color: #FFFFFF; box-shadow: 0 12px 28px rgba(242, 126, 47, .45); }
+.th-moderne main .oic-btn--secondary { border: 1.5px solid #065495; color: #065495; background: transparent; }
+.th-moderne main .oic-btn--secondary:hover { background: #E6EEF5; color: #043F70; }
+
+/* Onglets : piste en pastille, onglet actif nuit */
+.th-moderne main [role="tablist"] { background: #FFFFFF !important; border: 1px solid #DCE5EF; box-shadow: 0 12px 32px rgba(6, 84, 149, .08); }
+.th-moderne main [role="tab"][aria-selected="true"] { background: #061A33 !important; color: #FFFFFF !important; }

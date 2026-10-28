@@ -32,6 +32,9 @@ return array_replace_recursive(require __DIR__.'/../fr/oic.php', [
     ],
 
     'footer' => [
+        // Accroche de la maquette moderne, absente de la v3 : traduction proposée, à valider par l'OIC.
+        'hook' => 'Questions about your operations?',
+        'hook_accent' => 'Let’s talk.',
         'appointment' => 'Book an appointment',
         'contact' => 'Contact us',
         'logo_alt' => 'Office Ivoirien des Chargeurs',

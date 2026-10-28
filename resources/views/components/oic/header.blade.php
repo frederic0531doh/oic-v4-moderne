@@ -28,7 +28,7 @@
     $contact = config('oic.contact');
 @endphp
 
-<header {{ $attributes->merge(['class' => 'hdm']) }} style="position: relative; z-index: 40; background: #061A33; color: #FFFFFF; font-family: Montserrat, sans-serif; border-bottom: 1px solid rgba(255,255,255,.1)">
+<header {{ $attributes->merge(['class' => 'hdm']) }} data-oic-sticky style="position: relative; z-index: 40; background: #061A33; color: #FFFFFF; font-family: Montserrat, sans-serif; border-bottom: 1px solid rgba(255,255,255,.1)">
     <div style="border-bottom: 1px solid rgba(255,255,255,.08)">
         <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; line-height: 20px; color: #BDC8DC">
             <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #46A24B; box-shadow: 0 0 0 4px rgba(70,162,75,.25)"></span>{{ __('oic.header.online') }} · {{ $contact['phone'] }} · {{ $contact['email'] }}</span>

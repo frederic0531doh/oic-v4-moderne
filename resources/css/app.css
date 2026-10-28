@@ -4,6 +4,8 @@
 @import './oic/theme-moderne.css';
 @import './oic/pages/index.css';
 @import './oic/moderne-interieur.css';
+@import './oic/curseur.css';
+@import './oic/menu-fixe.css';
 
 @import 'tailwindcss';
 

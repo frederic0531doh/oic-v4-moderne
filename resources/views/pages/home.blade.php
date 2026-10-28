@@ -36,7 +36,7 @@
         </svg>
 
         {{-- Navigation flottante --}}
-        <nav class="mx-nav" aria-label="{{ __('oic.header.nav_label') }}" style="position: relative; z-index: 3; padding: 20px 24px 0">
+        <nav class="mx-nav" data-oic-sticky aria-label="{{ __('oic.header.nav_label') }}" style="position: relative; z-index: 3; padding: 20px 24px 0">
             <div class="mx-glass" style="max-width: 1240px; margin: 0 auto; min-height: 76px; padding: 10px 12px 10px 24px; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
                 <a href="{{ route('home') }}" style="display: flex; align-items: center"><img src="{{ asset('images/oic/logos/oic-logo-blanc.svg') }}" alt="{{ __('oic.header.logo_alt') }}" style="height: 48px; width: auto; display: block"></a>
                 <div class="mx-navlinks" style="display: flex; gap: 26px; align-items: center">

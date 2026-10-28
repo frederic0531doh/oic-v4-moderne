@@ -1,0 +1,33 @@
+/* OIC — curseur personnalisé (resources/js/oic-cursor.js) : point + anneau bleu OIC sur fond clair,
+   blanc sur fond sombre ou bleu (classe .oic-cursor-light posée par le script). Souris uniquement. */
+
+.has-oic-cursor,
+.has-oic-cursor * { cursor: none !important; }
+.has-oic-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+
+.oic-cursor {
+  --oic-cursor: #065495;
+  position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none;
+  border-radius: 50%; opacity: 0; will-change: transform;
+  transition: opacity .2s, width .25s, height .25s, margin .25s, background-color .25s, border-color .25s;
+}
+.oic-cursor--dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--oic-cursor); }
+.oic-cursor--ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid var(--oic-cursor); }
+
+.oic-cursor-visible .oic-cursor { opacity: 1; }
+.oic-cursor-light .oic-cursor { --oic-cursor: #FFFFFF; }
+
+/* Survol d'un lien ou d'un bouton : l'anneau s'agrandit et se teinte légèrement */
+.oic-cursor-hover .oic-cursor--ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; background-color: rgba(6, 84, 149, .1); }
+.oic-cursor-light.oic-cursor-hover .oic-cursor--ring { background-color: rgba(255, 255, 255, .15); }
+.oic-cursor-hover .oic-cursor--dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+
+/* Clic : l'anneau se resserre */
+.oic-cursor-down .oic-cursor--ring { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+
+/* Champs de saisie : curseur texte natif, le curseur OIC s'efface */
+.oic-cursor-hidden .oic-cursor { opacity: 0 !important; }
+
+@media (hover: none), (pointer: coarse) {
+  .oic-cursor { display: none; }
+}

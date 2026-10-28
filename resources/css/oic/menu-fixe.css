@@ -1,0 +1,24 @@
+/* OIC — menu fixe au défilement (resources/js/oic-sticky-nav.js) : masqué en descendant,
+   fixé en haut de l'écran en remontant. Classes posées par le script : is-stuck, is-hidden, is-anim. */
+
+[data-oic-sticky].is-stuck { position: fixed !important; top: 0; left: 0; right: 0; z-index: 60 !important; transform: translateY(0); }
+[data-oic-sticky].is-stuck.is-hidden { transform: translateY(-110%); }
+[data-oic-sticky].is-anim { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+
+/* En-tête commun : version compacte (sans la barre d'informations), ombre portée */
+.hdm.is-stuck { box-shadow: 0 12px 32px rgba(6, 26, 51, .28); }
+.hdm.is-stuck > div:first-child { display: none; }
+
+/* Menu flottant de l'accueil : sort de la bannière (contexte d'empilement isolé), pastille nuit opaque */
+.mx-hero:has(.mx-nav.is-stuck) { z-index: 60; }
+/* Fixé, il occupe toute la largeur de l'écran (bandeau nuit) ; le contenu reste aligné sur la grille de 1240 px. */
+.mx-nav.is-stuck { padding: 0 !important; }
+.mx-nav.is-stuck .mx-glass {
+  max-width: none !important; border-radius: 0 !important; border: 0 !important;
+  padding-left: max(24px, calc((100% - 1240px) / 2 + 24px)) !important; padding-right: max(12px, calc((100% - 1240px) / 2 + 12px)) !important;
+  background: rgba(6, 26, 51, .94) !important; box-shadow: 0 16px 40px rgba(6, 26, 51, .3); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-oic-sticky].is-anim { transition: none; }
+}

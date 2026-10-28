@@ -17,8 +17,17 @@ return [
     // AccueilModerne.dc.html
     'home' => [
 
-        // Bandeau plein écran : 4 diapositives (tableau « base »).
+        // Bandeau plein écran : 4 diapositives (tableau « base »), précédées de l'hommage au Directeur Général
+        // (textes et photo de la carte « À la une », tribute_news ci-dessous).
         'slides' => [
+            [
+                'image' => 'images/oic/hommage/obseques-03.jpg',
+                'eyebrow' => 'Hommage',
+                'title' => 'Hommage à Monsieur Issoufou SIDIBÉ, Directeur Général de l’OIC',
+                'subtitle' => 'L’OIC rend hommage à son Directeur Général à travers les images des différentes étapes de ses obsèques.',
+                'cta' => 'Lire l’article',
+                'route' => 'news.tribute',
+            ],
             [
                 'image' => 'images/oic/photos/port-abidjan.jpg',
                 'eyebrow' => 'Office Ivoirien des Chargeurs',

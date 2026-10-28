@@ -108,7 +108,7 @@
 
         <div class="mx-wrap" style="position: relative; z-index: 2; padding-top: 96px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
             <div style="flex: 1 1 560px; min-width: 0; max-width: 700px">
-                <div style="position: relative; min-height: 380px">
+                <div style="position: relative; display: grid; min-height: 380px">
                     @foreach ($slides as $k => $s)
                         <div @class(['mx-htxt', 'on' => $k === 0]) :class="{ on: slide === {{ $k }} }"
                              aria-hidden="{{ $k === 0 ? 'false' : 'true' }}" :aria-hidden="slide === {{ $k }} ? 'false' : 'true'"

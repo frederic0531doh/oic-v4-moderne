@@ -36,7 +36,7 @@
                 <p class="body" style="margin: 0;">{{ __('SYSANEV aide les chargeurs, d’abord les importateurs, à piloter leur chaîne d’approvisionnement de façon efficace et rentable face à l’imprévisibilité des coûts d’importation. Il renforce la transparence de l’information et appuie les stratégies d’approvisionnement des entreprises.') }}</p>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
                     {{-- Plateforme externe : config('oic.platforms.sysanev') (« # » tant que l'OIC ne l'a pas fournie). --}}
-                    <a href="{{ $platformUrl }}" @if ($isExternal) target="_blank" rel="noopener" @endif class="oic-btn oic-btn--accent oic-btn--lg button">{{ __('Accéder à SYSANEV') }} <span aria-hidden="true">↗</span>@if ($isExternal)<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
+                    <a href="https://sysanev.com/" target="_blank" class="oic-btn oic-btn--accent oic-btn--lg button">{{ __('Accéder à SYSANEV') }} <span aria-hidden="true">↗</span>@if ($isExternal)<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
                     <a href="{{ route('services.ticketing') }}" class="oic-btn oic-btn--secondary oic-btn--lg button">{{ __('Demander une assistance') }}</a>
                 </div>
             </div>

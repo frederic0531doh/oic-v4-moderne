@@ -66,7 +66,8 @@ class Site extends Model
      */
     public function displayName(): string
     {
-        return $this->type->displayName($this->name);
+        // Un nom encore entre crochets (« [Antenne 22 à préciser] ») est un emplacement : il se traduit en /en.
+        return $this->type->displayName(str_starts_with($this->name, '[') ? __($this->name) : $this->name);
     }
 
     /**

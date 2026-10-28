@@ -108,6 +108,6 @@
 .th-moderne main .oic-btn--secondary { border: 1.5px solid #065495; color: #065495; background: transparent; }
 .th-moderne main .oic-btn--secondary:hover { background: #E6EEF5; color: #043F70; }
 
-/* Onglets : piste en pastille, onglet actif nuit */
-.th-moderne main [role="tablist"] { background: #FFFFFF !important; border: 1px solid #DCE5EF; box-shadow: 0 12px 32px rgba(6, 84, 149, .08); }
+/* Onglets : piste sans cadre, onglet actif nuit */
+.th-moderne main [role="tablist"] { background: #FFFFFF !important; }
 .th-moderne main [role="tab"][aria-selected="true"] { background: #061A33 !important; color: #FFFFFF !important; }

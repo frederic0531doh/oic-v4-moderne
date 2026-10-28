@@ -20,7 +20,7 @@
         :lead="__('Mentions légales, politique de confidentialité, conditions générales d’utilisation et gestion des cookies du site oic.ci.')"
     />
 
-    <section style="padding: 48px 24px 80px;">
+    <section style="padding: 72px 24px 96px;">
         <div x-data="{ section: @js($section) }" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
             <nav aria-label="{{ __('Rubriques') }}" style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
                 @foreach ($documents as $slug => $document)
@@ -32,7 +32,7 @@
                 @endforeach
             </nav>
             @foreach ($documents as $slug => $document)
-                <article id="{{ $slug }}" x-show="section === @js($slug)" style="flex: 999 1 560px; min-width: 0; max-width: 76ch;{{ $slug !== $section ? ' display: none;' : '' }}">
+                <article id="{{ $slug }}" x-show="section === @js($slug)" style="flex: 999 1 560px; min-width: 0; max-width: 76ch; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--border); border-radius: var(--radius-lg); transform: none;{{ $slug !== $section ? ' display: none;' : '' }}">
                     <div style="display: flex; flex-direction: column; gap: 20px;">
                         <h2 class="h2" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">{{ $document['title'] }}</h2>
                         <p class="caption" style="margin: 0; color: var(--ink-muted);">{{ __('Dernière mise à jour : :date', ['date' => $updatedAt]) }}</p>

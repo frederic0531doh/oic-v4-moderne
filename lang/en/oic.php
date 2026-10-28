@@ -23,6 +23,12 @@ return array_replace_recursive(require __DIR__.'/../fr/oic.php', [
         'transparency' => 'Transparency',
         'logo_alt' => 'Office Ivoirien des Chargeurs — home',
         'menu' => 'Menu',
+        // Libellés de la maquette moderne, absents de la v3 : traductions proposées, à valider par l'OIC.
+        'online' => 'Online platforms 24/7',
+        'nav_label' => 'Main navigation',
+        'lang_label' => 'Site language',
+        'cta' => 'Discover SYSANEV',
+        'close_menu' => 'Close menu',
     ],
 
     'page_head' => [
@@ -88,6 +94,7 @@ return array_replace_recursive(require __DIR__.'/../fr/oic.php', [
 
     'placeholder' => [
         'title' => 'Page being integrated',
+        'text' => 'The content of this page will be taken from the mock-up when it is integrated.',
     ],
 
 ]);

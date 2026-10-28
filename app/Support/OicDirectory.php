@@ -68,7 +68,7 @@ class OicDirectory
      */
     public static function names(SiteType $type): string
     {
-        return self::ofType($type)->pluck('name')->join(', ', ' et ');
+        return self::ofType($type)->pluck('name')->join(', ', ' '.__('et').' ');
     }
 
     /**

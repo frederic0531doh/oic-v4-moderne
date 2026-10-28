@@ -44,7 +44,7 @@
             <div style="padding: 24px; border-radius: var(--radius-lg); background: var(--surface-alt); display: flex; flex-direction: column; gap: 8px;">
                 <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{ __('Messagerie') }}</span>
                 <h2 class="h4" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">{{ __('WhatsApp') }}</h2>
-                <p class="small" style="margin: 0; color: var(--ink-muted);">{{ $whatsapp['number'] }}</p>
+                <p class="small" style="margin: 0; color: var(--ink-muted);">{{ __($whatsapp['number']) }}</p>
                 {{-- Lien WhatsApp à fournir par l'OIC (OIC_URL_WHATSAPP) : « # » tant qu'il est inconnu. --}}
                 <a href="{{ $whatsapp['url'] }}" class="button" style="color: var(--bleu-nuit);" @if ($whatsapp['url'] !== '#') target="_blank" rel="noopener" @endif>{{ __('Démarrer une conversation') }} →</a>
             </div>

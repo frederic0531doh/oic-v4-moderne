@@ -33,7 +33,7 @@
 
     <section style="padding: 48px 24px 72px;">
         <div x-data="oicTabs('tous', @js($keys), 'map')" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px;">
                 @foreach ($stats as $stat)
                     <x-oic.stat-tile :value="$stat['value']" :unit="$stat['unit']" :label="$stat['label']" />
                 @endforeach

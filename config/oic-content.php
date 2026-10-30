@@ -453,7 +453,7 @@ return [
             'siege' => ['unit' => 'siège', 'label' => 'Abidjan, Treichville'],
             'delegations' => ['unit' => 'délégations', 'label' => null],
             'antennes' => ['unit' => 'antennes', 'label' => 'Sur l’ensemble du territoire'],
-            'parcs' => ['unit' => 'zones de parcs', 'label' => 'Abidjan et San Pedro'],
+            'parcs' => ['unit' => 'parcs', 'label' => 'Vridi, Gare de Fret, Noé et Ayebo'],
         ],
         // Textes affichés pour un site sans adresse, téléphone ni horaires en base (v3 : *_placeholder).
         'delegation_placeholder' => '[Adresse à fournir]',

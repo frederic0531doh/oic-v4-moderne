@@ -24,11 +24,19 @@ return [
     'delegations' => ['San Pedro', 'Bouaké'],
     'parks' => [
         [
-            'name' => 'Parc de stationnement — zone portuaire d’Abidjan',
+            'name' => 'Parc de stationnement Vridi',
             'info' => 'Formalités avant départ, repos des équipages',
         ],
         [
-            'name' => 'Parc de stationnement — zone portuaire de San Pedro',
+            'name' => 'Parc de stationnement de la Gare de Fret',
+            'info' => 'Formalités avant départ, repos des équipages',
+        ],
+        [
+            'name' => 'Parc de stationnement de Noé',
+            'info' => 'Formalités avant départ, repos des équipages',
+        ],
+        [
+            'name' => 'Parc de stationnement de Ayebo',
             'info' => 'Formalités avant départ, repos des équipages',
         ],
     ],

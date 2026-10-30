@@ -15,7 +15,7 @@
         :crumb="__('Services')"
         :title="__('Portail Chargeurs')"
         :lead="__('Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors.')"
-        :image="asset('images/oic/photos/autoroute-camions.jpg')"
+        :image="asset('images/oic/photos/parc-stationnement-camions.jpg')"
     />
 
     <section style="padding: 56px 24px 80px;">

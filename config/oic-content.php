@@ -72,7 +72,7 @@ return [
             ],
             [
                 // Même photo que l'en-tête de la page Séminaires & formations.
-                'image' => 'images/oic/photos/train-camions.jpg',
+                'image' => 'images/oic/photos/seminaire-formation.jpg',
                 'eyebrow' => 'Séminaires & formations',
                 'title' => 'Séminaires de formation',
                 'subtitle' => 'L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.',

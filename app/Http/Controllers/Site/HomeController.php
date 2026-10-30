@@ -77,7 +77,8 @@ class HomeController extends Controller
             'tracks' => $content['tracks'],
             'ticker' => array_map(fn (string $item): string => strtr($item, $figures), $content['ticker']),
             'services' => $services,
-            'antennas' => $content['antennas'],
+            // Un point par antenne publiée, dans la limite des 23 positions indicatives de la maquette.
+            'antennas' => array_slice($content['antennas'], 0, $network['antennas']),
             'network' => $network,
             'news' => $news,
         ]);

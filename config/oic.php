@@ -123,7 +123,8 @@ return [
             'label' => 'Contact & Support',
             'short' => 'Contact',
             'title' => 'Contact & support',
-            'description' => 'Un siège, 2 délégations régionales et 23 antennes à votre service.',
+            // :delegations et :antennas : chiffres des implantations publiées (OicDirectory::applyToConfig()).
+            'description' => 'Un siège, :delegations délégations régionales et :antennas antennes à votre service.',
             'children' => [
                 ['label' => 'Nous contacter', 'route' => 'contact.index', 'description' => 'Formulaire, WhatsApp, e-mail'],
                 ['label' => 'Rendez-vous en ligne', 'route' => 'contact.appointment', 'description' => 'Réserver un créneau'],

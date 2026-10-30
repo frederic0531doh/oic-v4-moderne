@@ -89,11 +89,57 @@ class OicDirectory
     }
 
     /**
-     * Reporte les coordonnées du siège dans config('oic.contact') (aucun changement sans siège publié).
+     * Textes de la configuration qui citent les chiffres du réseau (menu « Contact & Support »,
+     * « L’OIC en bref », chiffres clés de l’histoire, FAQ).
+     *
+     * @var list<string>
+     */
+    private const FIGURE_KEYS = ['oic.menu', 'oic-content.missions.facts', 'oic-content.history.stats', 'oic-content.faq.themes'];
+
+    /**
+     * Repères remplacés par les chiffres du réseau dans les textes de FIGURE_KEYS (après leur traduction) :
+     * :headquarters, :delegations, :antennas, :parks, :locations (siège + délégations + antennes)
+     * et :delegation_names (« San Pedro et Bouaké »).
+     *
+     * @return array<string, string>
+     */
+    public static function figures(): array
+    {
+        $counts = self::counts();
+
+        return [
+            ':headquarters' => (string) $counts['headquarters'],
+            ':delegations' => (string) $counts['delegations'],
+            ':delegation_names' => self::names(SiteType::Delegation),
+            ':antennas' => (string) $counts['antennas'],
+            ':parks' => (string) $counts['parks'],
+            ':locations' => (string) ($counts['headquarters'] + $counts['delegations'] + $counts['antennas']),
+        ];
+    }
+
+    /**
+     * Reporte les coordonnées du siège dans config('oic.contact') (aucun changement sans siège publié)
+     * et les chiffres du réseau dans les textes de FIGURE_KEYS.
      * Clés de la version moderne : address, postal, city, phone, phone_href, email.
      */
     public static function applyToConfig(): void
     {
+        $figures = self::figures();
+
+        foreach (self::FIGURE_KEYS as $key) {
+            $value = config($key);
+
+            if (is_array($value)) {
+                array_walk_recursive($value, function (mixed &$text) use ($figures): void {
+                    if (is_string($text) && str_contains($text, ':')) {
+                        $text = strtr($text, $figures);
+                    }
+                });
+
+                config([$key => $value]);
+            }
+        }
+
         $headquarters = self::headquarters();
 
         if ($headquarters === null) {

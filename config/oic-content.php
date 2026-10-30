@@ -17,25 +17,11 @@ return [
     // AccueilModerne.dc.html
     'home' => [
 
-        // Bandeau plein écran : 4 diapositives (tableau « base »), précédées de l'hommage au Directeur Général
-        // (textes et photo de la carte « À la une », tribute_news ci-dessous).
+        // Bandeau plein écran : 7 diapositives, une par offre de l'OIC (SYSANEV, DUT, BSC, Bourse de Fret,
+        // parcs de stationnement, services logistiques, séminaires de formation) ; textes repris du Portail Chargeurs
+        // (« portal » ci-dessous) et de la page Séminaires & formations.
+        // :delegations et :antennas restent disponibles dans « subtitle » (chiffres du réseau, HomeController).
         'slides' => [
-            [
-                'image' => 'images/oic/hommage/obseques-03.jpg',
-                'eyebrow' => 'Hommage',
-                'title' => 'Hommage à Monsieur Issoufou SIDIBÉ, Directeur Général de l’OIC',
-                'subtitle' => 'L’OIC rend hommage à son Directeur Général à travers les images des différentes étapes de ses obsèques.',
-                'cta' => 'Lire l’article',
-                'route' => 'news.tribute',
-            ],
-            [
-                'image' => 'images/oic/photos/port-abidjan.jpg',
-                'eyebrow' => 'Office Ivoirien des Chargeurs',
-                'title' => 'Le catalyseur d’une logistique nationale moderne et durable',
-                'subtitle' => 'Au service des chargeurs et de la compétitivité de la Côte d’Ivoire.',
-                'cta' => 'Découvrir nos services',
-                'route' => 'services.portal',
-            ],
             [
                 'image' => 'images/oic/photos/sysanev-donnees.jpg',
                 'eyebrow' => 'Nouveau · SYSANEV',
@@ -45,21 +31,53 @@ return [
                 'route' => 'services.sysanev',
             ],
             [
-                'image' => 'images/oic/photos/corridor-rail-route.jpg',
-                'eyebrow' => 'Route · Rail · Mer',
-                'title' => 'Aux côtés des chargeurs sur toute la chaîne des transports',
-                // :delegations et :antennas : chiffres du réseau calculés à partir des implantations (HomeController).
-                'subtitle' => 'Un siège, :delegations délégations régionales et :antennas antennes sur le territoire.',
-                'cta' => 'Trouver une antenne',
-                'route' => 'contact.map',
+                'image' => 'images/oic/photos/dut-camion-conteneur.jpg',
+                'eyebrow' => 'DUT',
+                'title' => 'Document Unique de Transport',
+                'subtitle' => 'Suivi du transport routier de marchandises, en vigueur depuis 2018.',
+                'cta' => 'Éditer un DUT',
+                'route' => 'services.portal',
             ],
             [
-                'image' => 'images/oic/photos/autoroute-camions.jpg',
+                'image' => 'images/oic/photos/port-grue.jpg',
+                'eyebrow' => 'BSC',
+                'title' => 'Bordereau de Suivi des Cargaisons',
+                'subtitle' => 'Traçabilité des marchandises à l’import et à l’export, arrimée au GUCE.',
+                'cta' => 'Accéder au BSC',
+                'route' => 'services.portal',
+            ],
+            [
+                'image' => 'images/oic/photos/convoi-savane.jpg',
                 'eyebrow' => 'Bourse de Fret',
                 'title' => 'Chargeurs et transporteurs routiers, mis en relation',
                 'subtitle' => 'Trouvez un transporteur ou du fret en quelques clics.',
                 'cta' => 'Portail Chargeurs',
                 'route' => 'services.portal',
+            ],
+            [
+                'image' => 'images/oic/photos/parc-stationnement-camions.jpg',
+                'eyebrow' => 'Parcs de stationnement',
+                'title' => 'Parcs de stationnement des camions',
+                'subtitle' => 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.',
+                'cta' => 'Voir sur la carte',
+                'route' => 'contact.map',
+            ],
+            [
+                'image' => 'images/oic/photos/abidjan-multimodal.jpg',
+                'eyebrow' => 'Services logistiques',
+                'title' => 'Aux côtés des chargeurs sur toute la chaîne des transports',
+                'subtitle' => 'Entrepôt réel sous douane, transit, escorte et géolocalisation des convois.',
+                'cta' => 'Découvrir nos services',
+                'route' => 'services.portal',
+            ],
+            [
+                // Même photo que l'en-tête de la page Séminaires & formations.
+                'image' => 'images/oic/photos/train-camions.jpg',
+                'eyebrow' => 'Séminaires & formations',
+                'title' => 'Séminaires de formation',
+                'subtitle' => 'L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.',
+                'cta' => 'Voir le calendrier',
+                'route' => 'services.seminars',
             ],
         ],
 
@@ -236,14 +254,14 @@ return [
 
     // Missions.dc.html (contenus identiques à la v3, clé « missions »).
     'missions' => [
-        // Encadré « L’OIC en bref ». La v3 indique « 21 antennes » ; la v4 garde 23 antennes
-        // (fait à respecter, CLAUDE.md), en attendant l'arbitrage de l'OIC.
+        // Encadré « L’OIC en bref ». :headquarters, :delegations, :antennas : chiffres des implantations publiées
+        // (OicDirectory::applyToConfig()).
         'facts' => [
             ['label' => 'Statut', 'value' => 'Société anonyme à participation financière publique majoritaire'],
             ['label' => 'Capital social', 'value' => '752 740 000 FCFA'],
             ['label' => 'Tutelles', 'value' => 'Ministère des Transports ; Ministère du Patrimoine, du Portefeuille de l’État et des Entreprises publiques'],
             ['label' => 'Réseau', 'value' => 'Membre de l’Union des Conseils des Chargeurs Africains (UCCA)'],
-            ['label' => 'Implantations', 'value' => '1 siège, 2 délégations régionales, 23 antennes'],
+            ['label' => 'Implantations', 'value' => ':headquarters siège, :delegations délégations régionales, :antennas antennes'],
         ],
         // « Nos cinq missions » : intitulé et actions de chaque mission (numérotées 01 à 05 dans la vue).
         'missions' => [
@@ -326,11 +344,11 @@ return [
             ['year' => '2025', 'title' => 'PSD 2025-2029', 'text' => 'Deuxième Plan Stratégique de Développement.'],
             ['year' => '2026', 'title' => 'Lancement de SYSANEV', 'text' => '19 mai 2026 : analyse et évaluation des opérations d’importation.', 'highlight' => true],
         ],
-        // Chiffres clés. La v3 indique « 24 implantations » et « 21 antennes » ; la v4 garde 23 antennes
-        // (fait à respecter, CLAUDE.md), soit 26 implantations, en attendant l'arbitrage de l'OIC.
+        // Chiffres clés. :locations (siège + délégations + antennes), :headquarters, :delegations, :antennas :
+        // chiffres des implantations publiées (OicDirectory::applyToConfig()).
         'stats' => [
             ['value' => '752,74', 'unit' => 'M FCFA', 'label' => 'Capital social depuis le 28 mars 2024'],
-            ['value' => '26', 'unit' => 'implantations', 'label' => '1 siège, 2 délégations régionales et 23 antennes'],
+            ['value' => ':locations', 'unit' => 'implantations', 'label' => ':headquarters siège, :delegations délégations régionales et :antennas antennes'],
             ['value' => '42', 'unit' => 'objectifs', 'label' => 'opérationnels déclinés du PSD 2025-2029'],
             ['value' => '2', 'unit' => 'certifications', 'label' => 'AFNOR : ISO 9001 et ISO 27001'],
         ],
@@ -448,13 +466,15 @@ return [
         // utilisées seulement si l'implantation n'a pas de coordonnées en base (« Siège » pour le siège, sinon le nom).
         // Non affichées tant qu'aucune bibliothèque de carte n'est installée.
         'coordinates' => [
-            'Siège' => [5.30627, -4.02179],
+            'Siège' => [5.30625, -4.02178],
             'San Pedro' => [4.7485, -6.6363],
             'Bouaké' => [7.6906, -5.0300],
-            'Parc de stationnement — zone portuaire d’Abidjan' => [5.27250, -4.00164],
-            'Parc de stationnement — zone portuaire de San Pedro' => [4.7380, -6.6130],
+            'Parc de stationnement Vridi' => [5.27222, -4.00185],
+            'Parc de stationnement de la Gare de Fret' => [5.27248, -4.00164],
+            'Parc de stationnement de Noé' => [5.29066, -2.79473],
+            'Parc de stationnement de Ayebo' => [5.44094, -3.26403],
             'Abidjan Yopougon' => [5.365231, -4.101875],
-            'Abidjan Vridi' => [5.27226, -4.00185],
+            'Abidjan Vridi' => [5.27248, -4.00164],
             'Noé' => [5.2875, -2.7950],
             'Korhogo' => [9.4580, -5.6296],
             'Soubré' => [5.7856, -6.6083],
@@ -576,8 +596,8 @@ return [
         'themes' => [
             ['slug' => 'general', 'label' => 'Général', 'items' => [
                 ['question' => 'Qu’est-ce qu’un conseil de chargeurs ?', 'answer' => 'Un organisme qui représente et défend les intérêts des importateurs et exportateurs, utilisateurs des services de transport, dans l’acheminement de leurs marchandises.'],
-                // La v3 indique « 21 antennes » ; la v4 garde 23 antennes (fait à respecter, CLAUDE.md), en attendant l'arbitrage de l'OIC.
-                ['question' => 'Où se trouvent les bureaux de l’OIC ?', 'answer' => 'Le siège est à Abidjan (Treichville, rue Le Havre, Zone portuaire). L’OIC compte aussi 2 délégations régionales (San Pedro, Bouaké) et 23 antennes : consultez la cartographie.'],
+                // :delegations, :delegation_names, :antennas : chiffres des implantations publiées (OicDirectory::applyToConfig()).
+                ['question' => 'Où se trouvent les bureaux de l’OIC ?', 'answer' => 'Le siège est à Abidjan (Treichville, rue Le Havre, Zone portuaire). L’OIC compte aussi :delegations délégations régionales (:delegation_names) et :antennas antennes : consultez la cartographie.'],
                 ['question' => 'Comment contacter l’OIC ?', 'answer' => 'Par le formulaire de contact, par téléphone au :phone, par e-mail à :email ou en prenant rendez-vous en ligne.'],
             ]],
             ['slug' => 'bsc', 'label' => 'BSC', 'items' => [

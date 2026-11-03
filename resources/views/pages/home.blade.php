@@ -142,7 +142,7 @@
                     <span class="mx-eyebrow" style="color: #BDC8DC">{{ __('Suivi express') }}</span>
                     <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #D5DEEA"><span class="mx-pulse"></span>{{ __('oic.header.online') }}</span>
                 </div>
-                <p style="margin: 14px 0 18px; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFFFFF">{{ __('Où en est votre cargaison ?') }}</p>
+                <p style="margin: 14px 0 18px; font-family: Jost, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #FFFFFF" x-text="tracks[track].title">{{ $tracks[0]['title'] }}</p>
                 <div role="tablist" aria-label="{{ __('Type de document') }}" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(6,26,51,.5); border: 1px solid rgba(255,255,255,.14)">
                     @foreach ($tracks as $k => $t)
                         <button type="button" role="tab" id="mx-tab-{{ $k }}" aria-controls="mx-track-panel"

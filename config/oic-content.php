@@ -83,9 +83,9 @@ return [
 
         // Carte « Suivi express » (tableau « trackDefs »).
         'tracks' => [
-            ['label' => 'BSC', 'field' => 'Numéro de BSC', 'placeholder' => 'Ex. BSC-2026-000000'],
-            ['label' => 'DUT', 'field' => 'Numéro de DUT', 'placeholder' => 'Ex. DUT-2026-000000'],
-            ['label' => 'Ticket', 'field' => 'Numéro de ticket', 'placeholder' => 'Ex. TCK-000000'],
+            ['label' => 'BSC', 'title' => 'Où en est votre cargaison ?', 'field' => 'Numéro de BSC', 'placeholder' => 'Ex. BSC-2026-000000'],
+            ['label' => 'DUT', 'title' => 'Où en est votre document ?', 'field' => 'Numéro de DUT', 'placeholder' => 'Ex. DUT-2026-000000'],
+            ['label' => 'Ticket', 'title' => 'Où en est votre demande ?', 'field' => 'Numéro de ticket', 'placeholder' => 'Ex. TCK-000000'],
         ],
 
         // Bandeau défilant (tableau « ticker »).

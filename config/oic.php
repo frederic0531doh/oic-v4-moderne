@@ -32,6 +32,15 @@ return [
     // Destinataire des alertes « nouvelle demande » (formulaires du site), repris de la v3. À défaut : contact.email.
     'forms_recipient' => env('OIC_FORMS_RECIPIENT'),
 
+    // Chatbot « Assistant virtuel » (x-oic.chatbot) : servi par l'application Assistant OIC (projet oic-gpt).
+    // Adresse de cette application, sans « / » final ; vide = pas de chatbot sur le site.
+    // Le site doit figurer dans OIC_CHAT_WIDGET_ORIGINES du .env de l'Assistant OIC.
+    'chatbot' => [
+        'url' => env('OIC_CHATBOT_URL'),
+        // À augmenter après une mise à jour du chatbot, pour que les navigateurs rechargent ses fichiers
+        'version' => env('OIC_CHATBOT_VERSION', '1'),
+    ],
+
     // Plateformes externes. Valeurs par défaut : URL de la v3 (oic-v3/config/oic.php, « platforms ») ;
     // chacune peut être remplacée par sa variable OIC_URL_* (« # » tant que l'OIC n'a pas fourni l'adresse).
     'platforms' => [

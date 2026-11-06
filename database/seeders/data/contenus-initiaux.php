@@ -101,14 +101,14 @@ return [
             'date' => '20 mai 2026',
             'title' => 'L’OIC lance officiellement SYSANEV, une plateforme au service des importateurs',
             'excerpt' => 'Un outil moderne d’aide à la décision pour mieux maîtriser et anticiper le coût des importations.',
-            'image' => 'images/oic/photos/abidjan-multimodal.jpg',
-            'image_alt' => 'Corridor multimodal à Abidjan',
+            'image' => 'images/oic/photos/sysanev-lancement.jpg',
+            'image_alt' => 'Tableaux de bord de données sur tablette, devant un port, un avion et un camion',
             'article' => [
                 'crumb' => 'Lancement de SYSANEV',
                 'title' => 'L’OIC lance officiellement SYSANEV, une plateforme au service des importateurs ivoiriens',
                 'reading_time' => 'Lecture 3 min',
                 'lead' => 'Le 19 mai 2026 à Abidjan, l’Office Ivoirien des Chargeurs a présenté son Système d’Analyse et d’Évaluation des Opérations d’Importation, un outil moderne d’aide à la décision.',
-                'image_alt' => 'Corridor multimodal rail, route et voie d’eau à Abidjan',
+                'image_alt' => 'Tableaux de bord de données sur tablette, devant un port, un avion et un camion',
                 'image_caption' => '[Légende et crédit photo à préciser]',
                 'body' => [
                     [

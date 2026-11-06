@@ -49,6 +49,7 @@
         <x-oic.footer />
         <x-oic.back-to-top />
     </div>
+    <x-oic.chatbot />
     @stack('scripts')
 </body>
 </html>

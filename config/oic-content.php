@@ -329,7 +329,7 @@ return [
             'src' => 'videos/oic/film-institutionnel-2026.mp4',
             'title' => 'Film institutionnel de l’OIC (2026)',
             'lead' => 'Découvrez en images les missions de l’Office Ivoirien des Chargeurs et son action au service des opérateurs économiques de la chaîne des transports.',
-            'duration' => '4 min 33 s',
+            'duration' => '5 min 20 s',
             'poster' => null,
             'captions' => null,
         ],

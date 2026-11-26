@@ -1181,5 +1181,7 @@
     ":headquarters siège, :delegations délégations régionales, :antennas antennes": ":headquarters head office, :delegations regional delegations, :antennas branches",
     ":headquarters siège, :delegations délégations régionales et :antennas antennes": ":headquarters head office, :delegations regional delegations and :antennas branches",
     "Le siège est à Abidjan (Treichville, rue Le Havre, Zone portuaire). L’OIC compte aussi :delegations délégations régionales (:delegation_names) et :antennas antennes : consultez la cartographie.": "The head office is in Abidjan (Treichville, rue Le Havre, Port area). The OIC also has :delegations regional delegations (:delegation_names) and :antennas branches: see the map.",
-    "Entrepôt réel sous douane, transit, escorte et géolocalisation des convois.": "Bonded warehouse, transit, escort and convoy geolocation."
+    "Entrepôt réel sous douane, transit, escorte et géolocalisation des convois.": "Bonded warehouse, transit, escort and convoy geolocation.",
+    "Espace agents": "Staff area",
+    "Intranet SME": "SME intranet"
 }

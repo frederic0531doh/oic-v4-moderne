@@ -183,6 +183,21 @@ return [
                 ['label' => 'CGU', 'route' => 'legal', 'params' => ['section' => 'cgu']],
             ],
         ],
+        [
+            'title' => 'Espace agents',
+            'links' => [
+                ['label' => 'Intranet SME', 'route' => 'intranet.index'],
+            ],
+        ],
+    ],
+
+    /*
+    | Intranet du système de management (App\Http\Controllers\Site\IntranetController).
+    | incident_email : adresse de signalement des incidents (lien cassé, document introuvable) ;
+    | à défaut, l'adresse de contact du siège.
+    */
+    'intranet' => [
+        'incident_email' => env('OIC_INTRANET_INCIDENT_EMAIL'),
     ],
 
 ];

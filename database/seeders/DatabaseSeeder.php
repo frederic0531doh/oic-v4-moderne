@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             SiteSeeder::class,
             ArticleSeeder::class,
             SeminarSeeder::class,
+            SmeEntrySeeder::class,
         ]);
     }
 }

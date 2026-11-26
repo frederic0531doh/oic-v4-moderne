@@ -6,13 +6,11 @@ use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\DataController;
 use App\Http\Controllers\Site\FormController;
 use App\Http\Controllers\Site\HomeController;
-use App\Http\Controllers\Site\IntranetController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ResourceController;
 use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\ServiceController;
-use App\Models\SmeEntry;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -94,13 +92,6 @@ $publicRoutes = function (): void {
 
 Route::group([], $publicRoutes);
 Route::prefix('en')->name('en.')->group($publicRoutes);
-
-// Intranet du système de management (agents OIC) : en français, hors plan du site (pages noindex).
-Route::prefix('intranet')->name('intranet.')->controller(IntranetController::class)->group(function () {
-    Route::get('/', 'index')->name('index');
-    Route::get('lien/{entry}/{kind}', 'link')->whereIn('kind', array_keys(SmeEntry::LINKS))->whereNumber('entry')->name('link');
-    Route::get('{page}', 'show')->name('show');
-});
 
 // Référencement : plan du site (toutes les langues) et consignes aux robots, hors préfixe de langue.
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

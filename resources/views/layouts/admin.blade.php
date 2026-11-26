@@ -115,22 +115,6 @@
                             @endforeach
                         </ul>
                     </li>
-
-                    <li class="nav-header">ESPACE AGENTS</li>
-                    <li @class(['nav-item', 'menu-open' => request()->routeIs('admin.sme.*')])>
-                        <a href="#" @class(['nav-link', 'active' => request()->routeIs('admin.sme.*')])>
-                            <i class="nav-icon bi bi-diagram-3"></i><p>Intranet SME<i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            @foreach (\App\Enums\SmePage::cases() as $smePage)
-                                <li class="nav-item">
-                                    <a href="{{ route('admin.sme.index', ['page' => $smePage]) }}" @class(['nav-link', 'active' => request()->routeIs('admin.sme.index') && request()->query('page', \App\Enums\SmePage::Components->value) === $smePage->value])>
-                                        <i class="nav-icon bi {{ $smePage->icon() }}"></i><p>{{ $smePage->label() }}</p>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </li>
                 </ul>
             </nav>
         </div>

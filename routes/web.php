@@ -9,6 +9,7 @@ use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ResourceController;
+use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\ServiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -91,6 +92,10 @@ $publicRoutes = function (): void {
 
 Route::group([], $publicRoutes);
 Route::prefix('en')->name('en.')->group($publicRoutes);
+
+// Référencement : plan du site (toutes les langues) et consignes aux robots, hors préfixe de langue.
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 // Ancien sélecteur de langue (formulaire POST) : redirige vers la même page dans la langue choisie.
 Route::post('langue', [LocaleController::class, 'update'])->middleware('throttle:30,1')->name('locale.switch');

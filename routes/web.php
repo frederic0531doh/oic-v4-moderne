@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Site\AboutController;
+use App\Http\Controllers\Site\ChatbotController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\DataController;
 use App\Http\Controllers\Site\FormController;
@@ -42,6 +43,12 @@ $publicRoutes = function (): void {
         Route::get('sysanev', 'sysanev')->name('sysanev');
         Route::get('seminaires', 'seminars')->name('seminars');
         Route::get('ticketing', 'ticketing')->name('ticketing');
+    });
+
+    // Fiche d'une formation, puis sa page d'inscription (envoi : seminars.register, plus bas).
+    Route::prefix('services/seminaires')->name('seminars.')->controller(ServiceController::class)->group(function () {
+        Route::get('{slug}', 'seminar')->where('slug', '[a-z0-9-]+')->name('show');
+        Route::get('{slug}/inscription', 'seminarRegistration')->where('slug', '[a-z0-9-]+')->name('registration');
     });
 
     Route::prefix('donnees')->name('data.')->controller(DataController::class)->group(function () {
@@ -96,6 +103,9 @@ Route::prefix('en')->name('en.')->group($publicRoutes);
 // Référencement : plan du site (toutes les langues) et consignes aux robots, hors préfixe de langue.
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+
+// Chatbot « Assistant virtuel » (x-oic.chatbot) : une seule adresse, la langue vient de la question.
+Route::post('assistant/messages', ChatbotController::class)->middleware('throttle:oic-chatbot')->name('chatbot.messages');
 
 // Ancien sélecteur de langue (formulaire POST) : redirige vers la même page dans la langue choisie.
 Route::post('langue', [LocaleController::class, 'update'])->middleware('throttle:30,1')->name('locale.switch');

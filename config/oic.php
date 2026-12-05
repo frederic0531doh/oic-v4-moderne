@@ -32,13 +32,43 @@ return [
     // Destinataire des alertes « nouvelle demande » (formulaires du site), repris de la v3. À défaut : contact.email.
     'forms_recipient' => env('OIC_FORMS_RECIPIENT'),
 
-    // Chatbot « Assistant virtuel » (x-oic.chatbot) : servi par l'application Assistant OIC (projet oic-gpt).
-    // Adresse de cette application, sans « / » final ; vide = pas de chatbot sur le site.
-    // Le site doit figurer dans OIC_CHAT_WIDGET_ORIGINES du .env de l'Assistant OIC.
+    // Chatbot « Assistant virtuel » (x-oic.chatbot, Site\ChatbotController), repris de l'Assistant OIC (oic-gpt).
+    // Il ne consulte que les documents publics de resources/chatbot/documents et ne garde aucune conversation.
+    // Les réponses sont rédigées par un modèle Ollama, appelé par Laravel seulement (la clé n'est jamais envoyée au navigateur) :
+    //   Ollama Cloud : OIC_CHATBOT_OLLAMA_URL=https://ollama.com, OIC_CHATBOT_API_KEY=… (https://ollama.com/settings/keys)
+    //   Ollama local : OIC_CHATBOT_OLLAMA_URL=http://localhost:11434, OIC_CHATBOT_API_KEY vide
     'chatbot' => [
-        'url' => env('OIC_CHATBOT_URL'),
-        // À augmenter après une mise à jour du chatbot, pour que les navigateurs rechargent ses fichiers
-        'version' => env('OIC_CHATBOT_VERSION', '1'),
+        // false = pas de chatbot sur le site
+        'enabled' => (bool) env('OIC_CHATBOT', true),
+
+        'ollama_url' => env('OIC_CHATBOT_OLLAMA_URL', 'https://ollama.com'),
+        'api_key' => env('OIC_CHATBOT_API_KEY'),
+        'model' => env('OIC_CHATBOT_MODEL', 'gemma4:31b'),
+
+        // Rôle et règles de l'assistant ; {phone} et {email} sont remplacés par les coordonnées du siège
+        'instructions' => resource_path('chatbot/consignes.txt'),
+
+        // Documents .txt (en-tête + titres « ## »), format décrit dans App\Support\OicDocumentSearch
+        'documents' => resource_path('chatbot/documents'),
+        // Index de recherche, recalculé automatiquement quand un document change
+        'index' => storage_path('app/private/chatbot-index.json'),
+        // Seuls les documents de ces niveaux de confidentialité sont consultés
+        'classifications' => ['Non classifié'],
+
+        // Passages des documents envoyés au modèle pour chaque question
+        'excerpts' => 5,
+        // Messages précédents (gardés par le navigateur du visiteur) renvoyés au modèle
+        'history' => 8,
+        'question_max' => 1000,
+        // Questions par minute et par visiteur (adresse IP)
+        'per_minute' => (int) env('OIC_CHATBOT_LIMIT', 8),
+
+        // Mémoire de travail du modèle, en tokens (consignes + extraits + historique)
+        'context' => (int) env('OIC_CHATBOT_CONTEXT', 16384),
+        // Attente maximale d'une réponse, en secondes
+        'timeout' => (int) env('OIC_CHATBOT_TIMEOUT', 120),
+        // Ollama local uniquement : durée pendant laquelle le modèle reste en mémoire (-1 = toujours)
+        'keep_alive' => env('OIC_CHATBOT_KEEP_ALIVE', '-1'),
     ],
 
     // Plateformes externes. Valeurs par défaut : URL de la v3 (oic-v3/config/oic.php, « platforms ») ;

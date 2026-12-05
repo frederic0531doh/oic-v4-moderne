@@ -1,0 +1,460 @@
+/* Chatbot de l'Office Ivoirien des Chargeurs — injecté dans le Shadow DOM par resources/js/oic-chatbot.js (import ?inline).
+   Couleurs de la charte du site (bleu #065495, bleu nuit #21468B, orange #F27E2F en accent seulement). */
+
+:host {
+    all: initial;
+}
+
+.widget {
+    --bleu: #065495;
+    --bleu-nuit: #21468B;
+    --bleu-fonce: #043F70;
+    --orange: #F27E2F;
+    --bleu-brume: #E6EEF5;
+    --surface-alt: #F3F6FA;
+    --bordure: #D5DCE8;
+    --encre: #1B1F24;
+    --encre-douce: #5C6166;
+    --rouge: #B42318;
+    --ombre: 0 16px 40px rgba(33, 70, 139, 0.22);
+
+    font-family: Montserrat, "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--encre);
+}
+
+.widget *,
+.widget *::before,
+.widget *::after {
+    box-sizing: border-box;
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+}
+
+/* ---------- Bouton d'ouverture ---------- */
+
+.lanceur {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 22px 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bleu);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: var(--ombre);
+    transition: background-color 0.2s ease, transform 0.25s ease;
+}
+
+.lanceur:hover {
+    background: var(--bleu-fonce);
+    transform: translateY(-2px);
+}
+
+.lanceur-icone {
+    display: inline-flex;
+}
+
+.lanceur-icone svg {
+    width: 26px;
+    height: 26px;
+}
+
+.lanceur.actif {
+    width: 56px;
+    padding: 0;
+    justify-content: center;
+}
+
+.lanceur.actif .lanceur-texte {
+    display: none;
+}
+
+/* ---------- Fenêtre ---------- */
+
+.panneau {
+    position: fixed;
+    right: 24px;
+    bottom: 96px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: 390px;
+    height: min(620px, calc(100vh - 128px));
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: var(--ombre);
+    overflow: hidden;
+    animation: apparition 0.2s ease-out;
+}
+
+.panneau[hidden] {
+    display: none;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px 14px 16px;
+    background: var(--bleu-nuit);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--orange);
+}
+
+.marque {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.titres {
+    flex: 1;
+    min-width: 0;
+}
+
+.titres h2 {
+    margin: 0;
+    font-family: Jost, "Futura PT", Futura, "Century Gothic", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.titres p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: #BDC8DC;
+}
+
+.icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #FFFFFF;
+}
+
+.icone:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.icone svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- Messages ---------- */
+
+.fil {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--surface-alt);
+    scroll-behavior: smooth;
+}
+
+.fil:focus {
+    outline: none;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.contenu {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.message.assistant .contenu {
+    background: #FFFFFF;
+    border: 1px solid var(--bordure);
+    border-bottom-left-radius: 4px;
+}
+
+.message.user .contenu {
+    background: var(--bleu);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+}
+
+.contenu p {
+    margin: 0 0 8px;
+}
+
+.contenu > :last-child {
+    margin-bottom: 0;
+}
+
+.contenu ul,
+.contenu ol {
+    margin: 0 0 8px;
+    padding-left: 20px;
+}
+
+.contenu li {
+    margin-bottom: 4px;
+}
+
+.contenu a {
+    color: var(--bleu);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.contenu a:hover {
+    color: var(--bleu-fonce);
+}
+
+.contenu .note {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--encre-douce);
+}
+
+.contenu .erreur {
+    padding: 8px 10px;
+    border-left: 3px solid var(--rouge);
+    background: #FDF1F0;
+    color: var(--rouge);
+    font-size: 14px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 12px;
+}
+
+.suggestions button {
+    padding: 8px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--bleu);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.suggestions button:hover {
+    border-color: var(--bleu);
+    background: var(--bleu-brume);
+}
+
+/* Trois points pendant que l'assistant prépare sa réponse */
+.points {
+    display: inline-flex;
+    gap: 5px;
+    padding: 6px 0;
+}
+
+.points i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bleu);
+    opacity: 0.35;
+    animation: point 1.2s infinite ease-in-out;
+}
+
+.points i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.points i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes point {
+    40% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+/* ---------- Saisie ---------- */
+
+.saisie {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 12px 8px;
+    border-top: 1px solid var(--bordure);
+    background: #FFFFFF;
+}
+
+.saisie textarea {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    padding: 11px 14px;
+    border: 1px solid var(--bordure);
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: var(--encre);
+    font: inherit;
+    resize: none;
+}
+
+.saisie textarea::placeholder {
+    color: #767A7E;
+}
+
+.saisie textarea:focus {
+    border-color: var(--bleu);
+}
+
+.envoyer {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bleu);
+    color: #FFFFFF;
+    transition: background-color 0.2s;
+}
+
+.envoyer:hover {
+    background: var(--bleu-fonce);
+}
+
+.envoyer.arret {
+    background: var(--bleu-nuit);
+}
+
+.envoyer.arret svg {
+    fill: currentColor;
+    stroke: none;
+}
+
+.mention {
+    margin: 0;
+    padding: 0 14px 10px;
+    background: #FFFFFF;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--encre-douce);
+}
+
+/* ---------- Téléphone : plein écran ---------- */
+
+@media (max-width: 560px) {
+    .lanceur {
+        right: 16px;
+        bottom: 16px;
+        width: 56px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .lanceur-texte {
+        display: none;
+    }
+
+    .panneau {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .lanceur.actif {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lanceur,
+    .panneau,
+    .points i {
+        animation: none;
+        transition: none;
+    }
+
+    .lanceur:hover {
+        transform: none;
+    }
+
+    .fil {
+        scroll-behavior: auto;
+    }
+}

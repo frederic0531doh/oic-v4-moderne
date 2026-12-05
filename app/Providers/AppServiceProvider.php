@@ -8,6 +8,7 @@ use App\Support\Localization;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Facades\Date;
@@ -41,6 +42,19 @@ class AppServiceProvider extends ServiceProvider
 
         $this->configureDefaults();
         $this->configureAdmin();
+        $this->configureChatbot();
+    }
+
+    /**
+     * Chatbot « Assistant virtuel » : nombre de questions par minute et par visiteur (adresse IP).
+     */
+    protected function configureChatbot(): void
+    {
+        RateLimiter::for('oic-chatbot', fn (Request $request): Limit => Limit::perMinute((int) config('oic.chatbot.per_minute'))
+            ->by($request->ip())
+            ->response(fn (): JsonResponse => response()->json([
+                'message' => __('oic.chatbot_too_many'),
+            ], 429)));
     }
 
     /**

@@ -1,0 +1,1248 @@
+---
+titre: Manuel de management intégré et de fonctionnement de l'OIC
+court: Manuel de management
+version: 12/01/2026
+classification: Non classifié
+remarque: Le manuel est signé par M. SIDIBE Issoufou, Directeur Général, décédé le 14 octobre 2026. Aucun nouveau Directeur général n'est encore nommé : M. Hugues N'CHO, Directeur financier et comptable, assure l'intérim de la Direction générale.
+---
+
+## Informations sur le document (version, historique, normes)
+<
+
+MANUEL DE MANAGEMENT
+D’ENTREPRISE
+
+« Pour une logistique nationale moderne et durable au service des chargeurs »
+
+Référence du document : OIC _ MANUEL DE MANAGEMENT INTÉGRÉ ET DE FONCTIONNEMENT
+
+Date de la version : 20260112
+Créé par : SEKONGO Seydou
+Vérifié par : Synertal
+Approuvée par : Comité de direction
+Niveau de confidentialité : Non classifié
+(1) Il s'agit d'une propriété de l'information qui vise à assurer l'accès uniquement aux personnes autorisées. En
+produisant une information confidentielle (une lettre, un document, un compte-rendu, etc.), les responsables
+décident qui aura le droit d'accéder à ces données.
+Non Classifié : S'applique aux informations pouvant circuler librement à l'extérieur de notre périmètre. Ne
+justifie aucune protection particulière.
+Usage Interne : Niveau par défaut, regroupe les informations pouvant circuler librement à l'intérieur de
+l’OIC.
+Restreinte : Pour les informations ne devant être communiquées qu'aux personnes directement concernées
+et identifiées (personnes internes ou externes à notre périmètre). Le manquement à cette confidentialité
+pourrait nuire au fonctionnement du domaine concerné.
+Confidentiel : Réservé aux rares informations dont la divulgation pourrait porter atteinte aux intérêts
+stratégiques, à la sécurité ou à l'existence de l'académie. Ce niveau de confidentialité est utilisable uniquement
+par le personnel dûment habilité
+HISTORIQUE DES MODIFICATIONS
+
+Date Version Modifié par Description de la modification
+
+20/11/2017 20171120 VKo Création
+
+03/02/2020 20200203 VKo - ajout des 7nouvelles valeurs.
+- Ajout de la fonction « contrôle interne » au chapitre IV
+23/02/2021 20210223 VKo - Ajout de la capsule de suivi des modifications
+- Changement du logo de la page de garde
+17/12/2021 20211217 SSek -Mise à jour du manuel avec la prise en compte de la
+sécurité de l’information
+-Mise à jour du manuel avec la politique environnementale
+20/10/2023 20231020 SSek Mise à jour des informations du dernier paragraphe de
+l’Engagement de direction
+15/04/2024 20240415 SSek Mise à jour des informations : politiques, statut juridique,
+capital social,
+31/05/2024 20240531 SSek Mise à des tutelles, des activités transversales
+
+30/01/2025 20250130 SSek Actualisation complète tenant compte des informations du
+nouveau PSD
+10/02/2025 20250210 SSek Précision sur le fonctionnement des processus, le rôle des
+pilotes processus
+
+12/01/2026 20260112 SSek Compléments sur la RSE, la gouvernance, la continuité,
+correspondants et comités... Corrections et ajustements de
+tous les chapitres.
+
+TABLE DES MATIERES
+
+10. Maîtrises des risques, opportunités, crises et continuité d’activités. 25
+
+Les termes [entre crochets] font référence aux documents de maîtrise accessibles dans
+le Cloud « documents de maîtrise ».
+
+Afin de maîtriser ses activités et garantir la tenue de ses objectifs, l’OIC a mis en place les
+dispositions décrites dans ce manuel.
+
+Ces dispositions sont applicables sans exclusions, à l'ensemble des activités, offres et
+implantations de l'OIC présentées dans ce manuel [1. B et 1. D].
+
+L’ensemble de ces dispositions constitue le système de management de l’Office Ivoirien
+des Chargeurs et intègre toutes les thématiques de management suivante (en
+s’appuyant sur les normes supports) :
+
+- Qualité (ISO 9001 : 2015),
+- Sécurité de l’information (ISO 27001 : 2022),
+- Continuité d’activité (ISO 22301 : 2019)
+- Management de projets (ISO 21502 : 2020),
+- Gestion de portefeuille (ISO 21504 : 2022),
+- Gestion de services (ISO 20000-1 : 2018),
+- Protection de la vie privée (ISO 27701 : 2025),
+- Responsabilité Sociétale de l’entreprise (ISO 26000 : 2010),
+- Santé et Sécurité au Travail (ISO 45001 : 2018),
+- Environnement (ISO 14001 : 2015),
+- Gouvernance et anti-corruption (ISO 37000 :2021 & ISO 37001 : 2025).
+
+Afin d’en faciliter l’appropriation, ce manuel de management de management intégré
+a d’abord été complété de synthèses (qualité, sécurité de l’information) remplacées par
+des vidéos de sensibilisation et appropriation des différents sujets cités ci-avant dans le
+contexte de OIC :
+
+- vidéo « qualité » et lien avec l’ISO 9001 ;
+- vidéo « sécurité de l’information » et lien avec l’ISO 27001 ;
+- vidéo « environnement » et lien avec iso 14001 ;
+- vidéo « santé-sécurité au travail » et lien avec ISO 45001 ;
+- Vidéo « Responsabilité sociétale » et lien avec ISO 26000 et Objectifs de
+Développement Durables de l’ONU ;
+- vidéo « Gouvernance » et lien avec ISO 37001 ;
+- vidéo « Continuité » et lien avec ISO 22301.
+
+Ce manuel est également complété d’un « Manuel d’engagement RSE » qui permet de
+donner du sens à la démarche de responsabilité sociétale de OIC.
+
+## 1 PRÉSENTATION GENERALE DE L’OIC
+1. PRÉSENTATION GENERALE DE L’OIC
+
+L’Office Ivoirien des chargeurs (OIC) est un Conseil de Chargeurs, c’est-à-dire, un
+organisme qui représente et défend les intérêts des importateurs et exportateurs,
+utilisateurs des services de transports dans le cadre de l’acheminement de leurs
+marchandises.
+
+C’est le Premier Conseil des Chargeurs créé en Afrique au sud du Sahara, en
+application des recommandations de la deuxième Conférence des Nations Unies sur le
+Commerce et le Développement (CNUCED) tenue à New Delhi en 1968 et qui exhortait
+tous les pays en développement à se doter d’un instrument de maîtrise de leurs
+dessertes maritimes.
+
+## 1.1 HISTORIQUE (enjeux stratégiques)
+1.1. HISTORIQUE (enjeux stratégiques)
+
+Ainsi, en Juin 1969, l’État de la Côte d’Ivoire crée le Conseil Ivoirien des Chargeurs
+(CIC) qui devient en 1975, l’Office Ivoirien des Chargeurs (OIC).
+
+En 1991, l’OIC passe d’un Établissement Public à Caractère Industriel et Commercial
+(EPIC) à une Société d’Économie Mixte (SEM) avec un capital social de 500 000 000 FCFA.
+
+Et depuis le 28 mars 2024 l’OIC est une Société Anonyme à Participation Financière
+Publique Majoritaire avec un capital social de 752 740 000 FCFA.
+
+L’OIC est placé sous les tutelles technique et financière du Ministère des Transports, du
+Ministère du patrimoine, du Portefeuille de l’État et des Entreprises publiques.
+
+L’OIC a franchi plusieurs étapes dans son évolution et plusieurs succès, dont
+notamment en octobre 2024 :
+
+• Super Prix de la performance et de la gouvernance des entreprise publiques
+assorti de 10 millions de francs CFA ;
+• 2éme Prix de la performance économique et financière des entreprises
+commerciales ;
+• 2ème Prix de l’efficacité du conseil d’administration.
+Fin 2024, l’OIC s’est doté d’un deuxième Plan Stratégique de Développement (PSD)
+couvrant la période 2025-2029. Ce plan, véritable boussole, affiche la vision et les
+nouvelles ambitions de l’OIC. Il permettra à l’Office Ivoirien des Chargeurs d’atteindre
+ses objectifs à travers des missions bien définies. Pour sa mise en œuvre de ce plan, une
+feuille de route synthétique a été adoptée.
+
+## 2 OFFRES DE SERVICES, INFRASTRUCTURES ASSOCIÉES ET PROJETS
+2. OFFRES DE SERVICES, INFRASTRUCTURES ASSOCIÉES ET PROJETS
+
+La variété et la polyvalence des activités de l’OIC doivent lui permettre de proposer
+une offre de services répondant aux attentes des chargeurs et d’assurer une pérennité
+et un développement de la structure.
+
+## 2.1.1 Le Bordereau de Suivi des Cargaisons (BSC en ligne)
+2.1.1. Le Bordereau de Suivi des Cargaisons (BSC en ligne)
+
+C’est un outil électronique de suivi permettant d’assurer la traçabilité des
+marchandises en provenance et à destination de la Côte d’Ivoire. Il sert également à la
+collecte de données pour la production de statistiques sur les exportations et les
+importations. C’est enfin un document de facilitation et d’anticipation de la procédure
+de dédouanement qui s’obtient au travers de notre site internet (www.oic.ci) arrimé
+depuis le 18 Septembre 2020 au Guichet Unique du commerce Extérieur (GUCE), le BSC
+offre via sa fenêtre » Navire-équipage », toutes les informations relatives à la sûreté et la
+sécurité tant des marchandises que du moyen de transport.
+
+## 2.1.2 L’entrepôt réel sous douane
+2.1.2. L’entrepôt réel sous douane
+
+C’est une infrastructure logistique d’appui au commerce qui offre aux opérateurs
+économiques à l’import les facilités suivantes :
+- Dédouanement fractionné des marchandises
+- Stockage des marchandises sur une longue durée
+- Tarifs préférentiels
+
+## 2.1.3 Le transit
+2.1.3. Le transit
+
+Il facilite et sécurise les opérations de transfert et de mise en entrepôt des
+marchandises à l’import conformément au nouveau régime douanier IM 7 (ex D11).
+
+## 2.2 Activités liées au Suivi du Transport Routier
+2.2. Activités liées au Suivi du Transport Routier
+
+## 2.2.1 Le Document Unique de Transport (DUT)
+2.2.1. Le Document Unique de Transport (DUT)
+
+Entré en vigueur depuis le 1er Juin 2018, dans le cadre de la modernisation des
+services de transport routier de marchandises, le Document Unique de Transport est un
+outil de suivi du trafic routier de marchandises permettant une gestion rationnelle et
+efficiente du fret et la saine concurrence entre les types de transport (transport pour
+compte propre et transport pour compte d’autrui). Il sert à la collecte de données pour
+la production de statistiques sur le trafic de marchandises et de camions. Enfin, c’est un
+document assujetti à la TVA et aux droits de timbre permettant la traçabilité la traçabilité
+du voyage et la matérialisation du contrat ainsi que la sécurisation des relations juridiques
+entre le transporteur et l’affréteur. Il remplace la lettre de Voiture nationale,
+internationale et la feuille de route.
+
+## 2.2.2 Les parcs de stationnement des camions de transport de marchandises
+2.2.2. Les parcs de stationnement des camions de transport de marchandises
+
+Réalisés dans les zones portuaires d’Abidjan et de San Pedro, les parcs de stationnement
+des camions de transport de marchandises sont des infrastructures logistiques d’appui
+au transport routier contribuant à la fluidité des axes routiers des dites zones et facilitant
+l’accomplissement de certaines formalités avant le départ des camions et offrant des
+espaces de repos aux équipages.
+
+## 2.2.3 La géolocalisation
+2.2.3. La géolocalisation
+
+Elle a pour but :
+
+• Visualisation de la position de l'ensemble des camions du convoi
+• Suivi en temps réel des camions
+• Affichage d'un historique de déplacements
+• Création de points d'intérêt marquants les "vues passées"
+• Création de zones géographiques (pour le geofencing) et de routes (corridoring)
+
+## 2.2.4 Escorte
+2.2.4. Escorte
+Il permet un suivi physique des véhicules de transport routier de marchandises d’un
+point de départ à un point d’arrivée sur le territoire ivoirien avec la participation des
+forces de défenses et de sécurité.
+
+## 2.3.1 La production et la publication de statistiques
+2.3.1. La production et la publication de statistiques
+
+Le Bulletin Statistique du Chargeur est une revue d’information, destinée à mettre à la
+disposition des opérateurs économiques de la chaîne des transports, des statistiques
+maritimes, portuaires et routier sur le trafic des navires et des marchandises en partance
+et à destination de nos ports ainsi que des camions de transport de marchandises
+circulant sur l’ensemble du territoire ivoirien.
+
+## 2.3.2 L’organisation de séminaires de formation, d’ateliers et de colloques
+2.3.2. L’organisation de séminaires de formation, d’ateliers et de colloques
+Encadrer les chargeurs et renforcer leurs capacités en formation continue et à travers
+des conférences pour une davantage se familiariser aux techniques du commerce
+international et du management.
+
+## 2.4 Projets de l’OIC
+2.4. Projets de l’OIC
+L’OIC a engagé plusieurs autres activités qui sont en projets notamment :
+
+• La bourse de fret électronique,
+• La réalisation de plateformes logistiques dans les principales régions de la
+Côte d’Ivoire,
+• La régulation des flux de trafics dans les ports,
+• La création d’un Observatoire des transports,
+• Le revenu-assurance.
+
+## 3.1 Partenaires stratégiques
+3.1. Partenaires stratégiques
+• PAA (Port Autonome d’Abidjan)
+• PASP (Port Autonome de San-Pedro)
+• Les Douanes ivoiriennes
+• DGTTC (Direction Générale des Transports Terrestres et de la Circulation)
+• OFT (Observatoire de la Fluidité des Transports)
+• DGAMP (Direction Générale des Affaires Maritimes et Portuaires)
+• OSER (Office de la Sécurité Routière)
+• ARSTM (Académie Régionale des Sciences et Techniques de la Mer)
+• CGECI (Confédération Générale des Entreprises de Côte d’Ivoire)
+• FNISCI (Fédération Nationale des Industries et Services de Côte d’Ivoire)
+• Les Conseils des chargeurs membres de l’UCCA
+• EMACI (Entrepôts Maliens en Côte d’Ivoire)
+• HCPETRCI (Haut Conseil du Patronat des Entreprises de Transport Routier de
+Côte d’Ivoire)
+
+L’Office Ivoirien des Chargeurs (OIC) est membre de l’Union des Conseils des Chargeurs
+Africains (UCCA).
+
+Les relations avec ces partenaires stratégiques sont sous la responsabilité de la direction
+Générale, appuyée par un conseiller technique en charge des relations publiques.
+Chaque Directeur est également mobilisé en fonction des projets et activités
+concernées. La communication avec l'ensemble des acteurs est coordonnée grâce à
+un [Plan de Communication].
+
+## 3.2 Partenaires opérationnels et technologiques
+3.2. Partenaires opérationnels et technologiques
+Afin d'être plus performant et de répartir les efforts techniques et financiers, l'OIC
+s'appuie sur des partenaires opérationnels et technologiques :
+
+•Gestion du BSC : partenariat avec la SGS pour un accompagnement
+technique, de maintenance de la plateforme.
+• Gestion du DUT : partenariat avec COCCYX pour un accompagnement pour
+la mise à disposition de la plateforme d’édition des DUT et la maintenance
+de ladite plateforme.
+Les parties intéressées significatives et leurs facteurs structurants prioritaires sont définis lors
+de la revue stratégique. Une [matrice des parties intéressées] est élaborée et tenue à
+jour au besoin.
+
+## 3.3 Partenaires réglementaires, normatifs, spécialisés
+3.3. Partenaires réglementaires, normatifs, spécialisés
+Les relations utiles aux activités de l’OIC (institutionnels, qualité, sécurité de l’information,
+réglementaire, données à caractère personnel, …) sont identifiées et suivis par le
+département Juridique qui en coordonne l’analyse et la veille [tableau de veille].
+
+## 4 IMPLANTATIONS
+4. IMPLANTATIONS
+SIEGE : COTE D’IVOIRE sis à Abidjan Treichville, Rue Le Havre, Zone Portuaire
+01 B.P 3709 ABIDJAN / Tel: +225 27 21 25 99 33 / Email: info@oic.ci
+
+DELEGATIONS REGIONALES (02) :
+• SAN PEDRO
+• BOUAKE
+ANTENNES (21) :
+• ABIDJAN (VRIDI) 
+• ABIDJAN (YOPOUGON) 
+• BONDOUKOU
+• NOE 
+• TAKIKRO
+• KORHOGO 
+• POGO
+• SOUBRE 
+• OUANGOLO
+• GAGNOA 
+• BOUNDIALI
+• DALOA 
+• BOUNA
+• DUEKOUE 
+• ODIENNE
+• ABOISSO 
+• MAN
+• YAMOUSSOUKRO 
+• ADZOPE
+• ABENGOUROU 
+• NIGOUNI (Tingrela)
+
+Les infrastructures présentées ci-avant en regard des activités et offres de services font
+l'objet d’un environnement de travail adapté (environnement informatique de même
+niveau de service et de sécurité que celui du siège), d'une protection physique
+(gardiennage et contrôle d'accès) 24 heures sur 24 et 7 jours sur 7 et de dispositions de
+continuité d’activité [Plan Continuité Infrastructure].
+
+L’ensemble des dispositions du présent manuel s’applique à tous les sites y compris ceux
+« hors périmètre de certification ». Les besoins-attentes-exigences exprimés par ces sites
+et résultats-livrables attendus sont encadrés pour en garantir la maîtrise grâce aux [Fiche
+processus] qui s’appliquent aussi à ces infrastructures.
+
+Les zones physiques sensibles (Direction générale, caisse, comptabilité, …) ainsi que les
+zones numériques sensible (salles serveurs, salles techniques, datacenter...) font l'objet
+d'une sécurisation renforcée (systèmes de vidéo-surveillance, contrôle d’accès et revue
+des accès, coffre-fort…).
+
+L’essentiel de l’activité se déroule dans les locaux de OIC. Les dispositions en place
+permettent selon les besoins, un travail à distance maîtrisé et encadré [Charte
+Management Responsable], pour le personnel approprié, lorsque les circonstances le
+nécessitent (continuité d’activité, conditions sanitaires, crises…) et sur déclenchement
+de la Direction Générale.
+
+## 5 STRATÉGIE DE L’ENTREPRISE ET ENGAGEMENT DE LA DIRECTION
+5. STRATÉGIE DE L’ENTREPRISE ET ENGAGEMENT DE LA DIRECTION
+
+## 5.1 STRATÉGIE DE L’ENTREPRISE
+5.1. STRATÉGIE DE L’ENTREPRISE
+La vision, les missions et les valeurs constituent l’essence de la stratégie d’une
+entreprise.
+
+## 5.1.1 Missions
+5.1.1. Missions
+L’OIC a principalement cinq (05) missions qui sont :
+
+1. Améliorer l’image globale du secteur de la logistique :
+- Porter une vision globale des chaînes logistiques
+- Promouvoir l’installation de gouvernances politiques fortes portant des ambitions
+logistiques
+- Mesurer la performance logistique
+2. Accompagner l’évolution d’une filière d’avenir créatrice d’emplois :
+- Identifier les besoins en compétences dans une perspective à moyen et long terme.
+- Développer un plan de formation en métiers logistiques
+3. Favoriser la compétitivité de chaque maillon de la logistique
+- Assurer une plus grande efficacité du passage aux frontières
+
+- Établir des conditions d’installation d’entrepôts compétitives, en termes de coûts et de
+délais.
+- Fiabiliser la chaîne logistique notamment pour les ports et les modes massifiés.
+- Garantir la compétitivité de l’ensemble des modes de transports
+4. Proposer des solutions pour une logistique durable et innovante
+- Améliorer la connaissance des flux et la production des données
+- Intégrer la logistique durable dans l’action de développement de la performance
+logistique
+- Soutenir l’élaboration d’une feuille de route pour la gestion de la logistique urbaine.
+5. Améliorer les performances logistiques
+- Promouvoir l’organisation de concertations public/ privé avec les régions pour une
+meilleure organisation d’espaces dédiés à la logistique.
+- Prioriser les investissements en infrastructures, en fonction des schémas logistiques
+retenus
+- Accélérer la transformation du secteur en s’appuyant sur les vecteurs de la durabilité,
+digitalisation et données.
+
+## 5.1.2 Vision
+5.1.2. Vision
+La vision de l’office Ivoirien des Chargeurs est d’« Être le catalyseur d’une logistique
+nationale moderne et durable au service des chargeurs ».
+
+## 5.1.3 Valeurs
+5.1.3. Valeurs
+▪ ÉQUITÉ : Implique un accès à nos services sans discrimination et un
+comportement humaniste à l’égard de nos collègues, nos collaborateurs et de
+toutes les personnes que nous rencontrons dans le cadre de l’exécution de nos
+missions.
+▪ PROFESSIONNALISME : Suppose la recherche de la performance, la conscience
+professionnelle, la rigueur au travail et la capacité d’adaptation aux évolutions
+des métiers de l’OIC.
+▪ RESPECT : Consiste à garantir en toute circonstance le respect des personnes, de
+son patrimoine, des procédures de travail, des lois en vigueur, la confidentialité
+des données à caractère personnel.
+▪ INTÉGRITÉ : Comporte l’obligation pour chacun d’être honnête, loyal, juste et
+responsable en toute circonstance pour mieux protéger ses intérêts.
+▪ SUCCÈS : Suppose de travailler de manière honnête, d’avoir toujours à l’esprit
+l’atteinte des objectifs qui nous sont assignés et la valorisation de la réputation de
+l’OIC.
+▪ PARTAGE : Demande le développement d’un esprit d’équité afin de travailler
+ensemble dans un esprit commun. Il s’applique au savoir-faire, aux informations
+professionnelles dont nous disposons, à la transparence, à l’humilité dont nous
+
+devons faire preuve et à notre volonté de contribuer à la création de valeur
+partagée.
+▪ BIEN-ÊTRE : Constitue l’énergie nécessaire qui permet à chaque collaborateur et
+à chaque dirigeant de l’OIC de travailler dans un cadre agréable, convivial et
+avec la reconnaissance de l’entreprise pour son personnel.
+
+La mise en place de son [code d’éthique et de conduite] associé à ces valeurs s’appuie
+sur le système de management d’entreprise avec l’engagement de la Direction
+Générale, en collaboration avec les agents.
+
+## 5.2 ENGAGEMENT DE LA DIRECTION GENERALE
+5.2. ENGAGEMENT DE LA DIRECTION GENERALE
+L’Office Ivoirien des Chargeurs à travers son Plan Stratégique de
+Développement quinquennal 2025-2029, s’est engagé dans une
+perspective nouvelle avec pour vision d’« Être le catalyseur d’une logistique
+nationale moderne et durable au service des chargeurs ».
+Les axes qui sous-tendent cette Vision sont les suivants : les ACTEURS de la
+LOGISTIQUE, les ACTIONNAIRES, le PERSONNEL et les PARTENAIRES.
+Les valeurs d’ÉQUITÉ, de PROFESSIONNALISME, de RESPECT, d’INTEGRITE, de
+SUCCÈS, de PARTAGE et de BIEN-ÊTRE cadrent l’action commune vers
+l’accomplissement de cette Vision.
+C’est fort de cela que la Direction Générale de l’OIC, en déclinaison de sa
+stratégie et en collaboration avec les agents et autres parties intéressées
+pertinentes, s’est engagée à :
+- Disposer d’une gouvernance apte au pilotage et la surveillance des
+activités.
+Porté par notre politique de Bonne gouvernance (éthique, anti-
+corruption, bonne pratique des affaires au sens ISO 26000 et ISO 37000/
+ISO 37001),
+- Garantir une qualité de service
+
+Mis en œuvre par notre politique Qualité (au sens ISO 9001), politique
+de Continuité des activités (au sens ISO 22301).
+Et complétée de politiques opérationnelles garantissant la Sécurité de
+l'information (au sens ISO 27001), la maîtrise Numérique (incluant la
+gestion de service au sens ISO 20000-1), le Management des projet (au
+sens ISO 21502) et la gestion de portefeuille (au sens ISO 21504), la Vie
+Privée (protection des Données à Caractère Personnel au sens ISO
+27701).
+- Assumer notre Responsabilité sociétale
+En s’appuyant sur notre politique de Responsabilité Sociétale des
+Entreprises (au sens ISO 26000), complétée par la politique Sociale et
+de santé et sécurité au travail (au sens ISO 45001) et la politique
+Environnementale (au sens ISO 14001).
+- Et plus globalement démontrer notre performance
+Illustré par le diagnostic de performance globale et durable réalisé
+annuellement depuis janvier 2018.
+L’établissement et la mise en œuvre de ces politiques, objectifs et
+dispositions de maîtrise associés sont assurés par un système de
+management d’entreprise, aligné à la stratégie, innovant, durable, en
+amélioration continue et disposant de compétences et de ressources
+appropriées. Son efficacité et sa performance sont scrutées par les
+différentes instances de pilotage aux différents niveaux (risques,
+opérationnels, processus, systémique, stratégique) afin de s’assurer qu’il
+atteigne les résultats escomptés.
+Ces dispositions sont applicables sans exclusion à l'ensemble des activités,
+processus, offres et implantations de l'OIC, avec l’engagement de chacun,
+selon ses responsabilités, avec une attention particulière pour le périmètre
+de certification limité aux activités, aux sites géographiques et aux normes
+spécifiés dans les certificats AFNOR (https://certificats-
+attestations.afnor.org).
+Les leviers pour notre réussite nous incombent et reposent essentiellement
+sur les chargeurs, transitaires, transporteurs, nos agents, nos partenaires
+
+techniques et financiers actuels et à venir, les autorités... Aussi, la
+collaboration et l’appui de chacun sont déterminants.
+À tous, je renouvelle mes vœux de réussite et de succès collectif !
+Fait à Abidjan, le 25 février 2026
+Directeur Général
+SIDIBE Issoufou
+
+## 5.3 POLITIQUES
+5.3. POLITIQUES
+La Direction Générale de l’OIC, en déclinaison de sa stratégie et en collaboration avec
+les agents et autres parties intéressées pertinentes, s’est engagée dans les politiques
+suivantes :
+
+Politique QUALITE (au sens ISO 9001)
+
+1. Répondre aux enjeux et exigences qui incombent à l’OIC (contractuelles, légales,
+réglementaires, normatives…)
+2. Renforcer les capacités des chargeurs
+3. Écouter, Collaborer et mobiliser les parties prenantes pour l'atteinte des missions de
+l’OIC
+4. Accroître la satisfaction des chargeurs en développant de la proximité (écoute
+des besoins, proximité des antennes, sentiment d'appartenance)
+5. Résorber toutes non-conformité critique et s’assurer de la non-atteinte à l’image
+6. Faire de la qualité (satisfaction chargeur) un prérequis fondamental
+Politique de SÉCURITÉ DE L'INFORMATION (au sens ISO 27001)
+
+1. Sécuriser et protéger les informations des chargeurs et autres parties intéressé
+2. Assurer la confidentialité des réflexions stratégiques, des offres, des études.
+3. Disposer de moyens de production et des offres respectueux de la sécurité de
+l’information (nouveaux moyens, remplacement progressif des anciens) selon
+l’importance de leur impact en sécurité de l’information et les moyens financiers
+nécessaires
+4. Sécuriser (confidentialité, disponibilité, intégrité) les systèmes d’information
+opérationnel (BSC, DUT, …) et back-office (comptabilité, finance…)
+5. Faire de la sécurité de l’information un reflex
+
+Politique de CONTINUITÉ D’ACTIVITÉ (au sens de ISO 22301)
+
+1. Renforcer la crédibilité institutionnelle de l'OIC y compris grâce à ses capacités de
+continuité d’activité
+2. Disposer d’un système d’information résilient et garantissant la continuité des
+services numériques pour contribuer à la pérennité, crédibilité et transformation de
+l’OIC
+3. Renforcer les partenariats, investissements… permettant d’assurer la continuité des
+activités de l’OIC en tous les secteurs/ régions/ axes routiers
+Politique de MANAGEMENT DE PROJET (au sens ISO 21502) et de GESTION DE PORTEFEUILLE
+(au sens ISO 21504)
+
+1. Gérer les projets avec des dispositions remarquables, rassurantes et crédibles
+(maximum de valeur ajoutée pour un minimum d’effort et compétence,
+méthodologie projet…)
+2. Porter une attention particulière au reporting utile à toutes parties intéressées
+(direction générale, Conseil d’administration, partenaires concernés, …)
+Politique en matière de VIE PRIVÉE (protection des Données à Caractère Personnel au
+sens ISO 27701)
+
+1. Identifier, protéger, sécuriser les données à caractère personnel (DCP) et les
+traitements associés (en mode intelligence collective et excellente)
+2. Donner priorité à l'évitement et au plus significatif en matière de collecte des
+données à caractère personnel (DCP)
+3. Maximiser la maîtrise de l’hébergement des données
+4. Donner priorité à l'évitement et au plus significatif
+5. Se conformer à la loi de 2013 sans tuer la performance (priorité à l'opérationnel,
+des règles du jeu avec du jeu dans les règles.
+Politique NUMÉRIQUE (incluant la gestion de service et le système d’information au sens
+ISO 20000-1)
+
+1. Adapter les applications au besoin et résorber les incidents (centre de services) ;
+
+2. Disposer d'un système d'information couvrant le territoire ;
+
+3. Maximiser l’interopérabilité des offres ;
+
+4. Disposer d'un système d'information apte à supporter l'activité ;
+
+5. Établir et respecter un catalogue de services (avec engagements de service) ;
+
+6. Assurer la disponibilité des applications de l’OIC ;
+
+7. Avoir une disponibilité des services en ligne 24h/7.
+
+Politique de RESPONSABILITÉ SOCIÉTALE (au sens de ISO 26000)
+
+1. Démontrer l'écoute des enjeux-exigences des parties intéressées (matrice de
+double matérialité).
+2. Déployer la RSE dans les études et projets (bonne gouvernance, social/santé-
+sécurité au travail, environnement, sociétal…)
+3. Déployer les solutions RSE sur le terrain de façon directe (offres numériques et
+terrain) et indirecte (sensibilisation des chauffeurs, chargeurs, partenaires...).
+4. Inclure la RSE dans toute communication/ événement du secteur logistique.
+5. Faire la démonstration que le système de management d'entreprise intègre la
+dynamique RSE.
+6. Accroître l’appétence des agents et managers aux composantes de la RSE
+7. Être en mesure de fournir un rapport de responsabilité sociétale et performance
+globale (GRI).
+De façon plus précise, les politiques suivantes sous-tendent cette politique RSE :
+
+Politique SOCIALE ET DE SANTÉ ET SÉCURITÉ AU TRAVAIL (au sens de ISO 45001)
+
+1. Être à l'écoute des besoins et attentes SST des agents.
+2. Inclure le social/santé-sécurité au travail dans les formations.
+3. Accroître la performance, les capacités et la polyvalence du personnel
+(motivation, autonomie, responsabilisation, conditions de travail…).
+4. Renforcer le système de management d'entreprise existant avec les
+fondamentaux de la santé-sécurité au travail (sans pour autant chercher une
+conformité à la norme ISO 45001).
+Politique ENVIRONNEMENTALE (au sens ISO 14001)
+
+1. Inclure le respect de l’environnement dans les formations.
+2. Collecter les attentes des partenaires en matière d’environnement.
+3. Accroître la dématérialisation des offres.
+4. Disposer de moyens de production et des offres respectueux de l'environnement
+(nouveaux moyens, remplacement progressif des anciens) selon l’importance de
+leur impact environnemental et les moyens financiers nécessaires.
+5. Faire grandir la culture environnement.
+6. Renforcer le système de management d'entreprise existant avec les
+fondamentaux de l'environnement (sans pour autant chercher une conformité à
+la normes ISO 14001).
+Politique de BONNE GOUVERNANCE (éthique, anti-corruption, bonne pratique des
+affaires) (au sens ISO 37000 et ISO 37001)
+
+1. Proposer des projets et apporter des services pertinents et compréhensibles aux
+parties intéressées (chargeurs, transitaires, transporteurs, chauffeurs) de façon
+transparente, professionnelle et équitable.
+2. Respecter les intérêts de chaque partie intéressée interne (collaborateur…)
+comme externe (partenaire, fournisseur...) de façon équitable, intègre, sans
+influence, ni manipulation… (attribution de marché, évolution de carrière…)
+3. Avoir une gestion des flux financiers (entrée/ sortie/ transfert d’argent)
+transparente et conforme aux lois-règlements (code du commerce/ du travail,
+conventions/ décrets…), aux engagements contractuels et procédures/
+politiques/ codes... internes.
+4. Communiquer aux parties intéressées pertinentes des rapports de responsabilité
+sociétale factuels et conformes à la réalité.
+
+## 6 AXES DE DÉPLOIEMENT DE LA STRATÉGIE
+6. AXES DE DÉPLOIEMENT DE LA STRATÉGIE
+• Axe acteurs de la logistique : Transformer l’OIC en outil privilégié et performant au
+service du développement des activités et de la compétitivité de la logistique
+ivoirienne.
+• Axe Actionnaires : Renforcer l’équilibre financier, assurer la rentabilité de l’OIC et
+l’ériger en opérateur majeur dans les infrastructures et services de soutien à la
+chaîne de transport et logistique.
+• Axe Personnel : Accroître les capacités, la satisfaction, la motivation et la
+productivité du capital Humain.
+• Axe Partenaires : Renforcer l’ancrage institutionnel de l’OIC, sauvegarder et
+développer ses acquis en matière de services concédés et mobiliser les ressources
+publiques et privées nécessaires pour impulser les projets d’investissements
+structurants pour l’appui aux chargeurs.
+La stratégie et ces axes de déploiement sont déclinés aux différents processus de
+l’entreprise grâce à un [Arbre d’Alignement Stratégique]. Leur planification et mise en
+œuvre sont assurées par les processus [Fiche Processus].
+
+## 7.1 GOUVERNANCE, RESPONSABILITÉ ET AUTORITÉS
+7.1. GOUVERNANCE, RESPONSABILITÉ ET AUTORITÉS
+La gouvernance de l’OIC repose sur trois (03) organes qui collaborent en vue de faciliter
+la manifestation de la transparence dans la gestion, gage d’efficacité pour la cohésion
+et la consolidation des activités de l’entreprise et la satisfaction des chargeurs. Il s’agit :
+
+▪ de l’Assemblée Générale
+▪ du Conseil d’Administration,
+▪ de la Direction Générale.
+Au delà de ces organes de gouvernance, des instances dédiées au management
+responsable sont mises en place.
+
+## 7.1.1 L’Assemblée Générale
+7.1.1. L’Assemblée Générale
+C’est l’organe souverain de la société OIC. Ses membres sont issus des structures
+étatiques, des ports, des auxiliaires de transports, des organisations professionnelles de
+chargeurs et des opérateurs économiques. L’Assemblée Générale est compétente pour
+approuver les orientations de la politique générale de l’entreprise dans le respect des
+textes régissant la société OIC.
+
+## 7.1.2 Le Conseil d’Administration
+7.1.2. Le Conseil d’Administration
+C’est l’organe d’orientation stratégique de la société OIC. À ce titre, il approuve la
+stratégie et les lignes de mise en œuvre (organigramme, budget, ...) proposées par le
+Directeur Général. Le conseil d’administration propose à l’Assemblée Générale la
+politique générale de la société.
+
+## 7.1.3 La Direction Générale
+7.1.3. La Direction Générale
+C’est l’organe décisionnaire opérationnel (gestion quotidienne) des activités de la
+société OIC. À ce titre, elle est investie des pouvoirs les plus étendus dans les limites de
+l’objet social et sous réserve de ceux expressément délégués par le Conseil
+d’Administration et met en œuvre les décisions du Conseil d’Administration.
+
+Le Directeur Général conduit au quotidien les activités de l’entreprise en s’appuyant sur
+des conseillers (chargés de missions) et des comités de direction hebdomadaires. Ces
+derniers permettent de définir les orientations, mesurer les résultats et d’arbitrer en
+conséquence.
+
+L’OIC est organisé en Directions, Départements et Services [Organigramme] selon les
+besoins de l'activité et les impératifs du Plan Stratégique de Développement et
+managériaux :
+
+➢ Direction Financière et Comptable (DFC)
+Elle est animée par un Directeur Financier et Comptable. Cette direction est divisée en
+deux départements :
+• Le département Finances Comptabilité ;
+• Le département Facturation et Recouvrement.
+
+➢ Direction Observatoire, Prospective et Performance Logistique (DOPPL)
+Elle comprend deux départements :
+• Département de l’Observatoire des Transport et de la Logistique
+• Département de la Veille, de la Prospective et de la Documentation
+
+➢ Direction Planification et Exploitation des Services des Transports et Logistiques
+(DPESTL)
+Elle est composée de :
+• Département Exploitation des Services des Transports et Logistiques
+• Départements des Planification des Projets et Maitrise d’Ouvrage Logistiques
+
+➢ Direction de l’Assistance aux Chargeurs et de la Coordination du Secteur
+Logistique (DACCSL)
+Elle est assistée par deux départements :
+• Département Conseil et Coordination du Secteur Logistique
+• Département Suivi du Trafic Maritime
+
+➢ Direction des Systèmes d’informations (DSI)
+Elle est composée de deux départements :
+• Département Infrastructures et Réseaux
+• Département Transformation Digitale
+
+➢ La Direction des Ressources Humaines (DRH)
+Elle est assistée par trois départements :
+• Département Administration et Social
+• Département Développement Ressources Humaines
+• Département des Moyens Généraux
+
+➢ Départements et Services rattachés à la Direction Générale
+Il s’agit des départements suivants :
+• Département audit interne
+• Département contrôle de gestion
+• Département du pilotage stratégique et de la performance
+• Département juridique et contentieux
+• Département Communication, Commercial et Marketing
+
+## 7.1.4 Instances dédiées au management responsable
+7.1.4. Instances dédiées au management responsable
+Ces instances transverses aux directions, départements et services sont composées de
+fonctions ou comités impliquées dans le système de management de l’OIC :
+• Les pilotes de processus (un pilote et un copilote par processus). Ils sont chargés
+de mobiliser les parties prenantes du processus pour suivre les objectifs déclinés
+au processus, s’assurer de la prise en compte pertinente des thématiques de
+management au sein du processus et d’identifier des améliorations.
+• Les Correspondants Système de management (un correspondant par Direction).
+Ils sont chargés de faciliter l’appropriation du système de management
+d’entreprise au sein de leur Direction en appui au Directeur.
+• Les Correspondants Continuité d’Activité (un par activité critique en termes de
+continuité). Leur rôle est de contribuer à la détection de la survenance d’une
+perturbation sur l’activité qui les concerne, de faciliter l’appropriation des
+dispositions de continuité et surtout d’intervenir en cas de crise pour garantir la
+continuité d’activité.
+• Le Comité d’Éthique (Responsable étique, ... Membres ...). Il assure le respect des
+valeurs en sensibilisant, formant, informant les parties intéressées et en traitant en
+toute indépendance les signalement et remontées d’alerte.
+
+• Le Comité de Recrutement (Conseiller Technique, DRH, Délégués, DFC,
+Juridique, …). Il garantit la pertinence des besoins en ressources et le traitement
+des candidatures en conformité avec les [Procédure Recrutement].
+• Le Comité de Sélection du meilleur agent (Conseiller Technique, DRH, Délégué) :
+Il garantit la transparence et la pertinence d’évaluation et du choix du meilleur
+agent du trimestre. Il se réunit à la fin de chaque trimestre
+
+## 8 PROCESSUS
+8. PROCESSUS
+Pour mettre en œuvre, tenir à jour et améliorer son système de management, l’OIC a
+structuré ses activités en processus [Cartographie des processus].
+
+Figure 1: Cartographie des processus
+
+Les processus sont décrits par une [Fiche processus], incluant des éléments d’entrée, les
+activités, leur séquencement (planification), les interactions, les moyens de maîtrise
+nécessaires pour assurer leur fonctionnement et leur maîtrise, les ressources, les
+responsabilités, les risques.
+
+Les [Fiches processus] permettent de décrire l'implication de chaque agent,
+responsable, directeur, conseillé... pour chacune des activités de l'OIC sous forme de
+RACI (est Responsable, a Autorité, Contribue, est Informé).
+
+Chaque processus est identifié par un nom de processus :
+
+## 8.1 Processus STRATEGIE
+8.1. Processus STRATEGIE
+Finalité : Définir et piloter la stratégie
+Objet du Processus : Permettre la mutation organisationnelle et humaine
+Sous processus :
+- Définir les orientations stratégiques et assurer la coordination
+- Gérer la communication institutionnelle & relations publiques et la
+communication interne ;
+- Gérer les affaires juridiques et contentieuses ;
+Résultat : Atteinte des objectifs stratégiques grâce à une maîtrise des activités,
+des offres et des services ; amélioration du positionnement de l'OIC
+
+## 8.2 Processus GESTION DES RELATIONS CLIENTS
+8.2. Processus GESTION DES RELATIONS CLIENTS
+Finalité : Gérer les relations avec les acteurs de la logistique
+Objet du Processus : Identifier et s’assurer de la réponse aux besoins et attentes
+des acteurs de la logistique (stockage, transport, entreposage, stationnement,
+fluidité, …)
+Sous-processus :
+- Communication, Promotion, lobbying, écoute, veille METIER (faire connaître
+l'OIC auprès des acteurs du secteur logistique) (séminaire, conférence, salon
+etc.),
+- Identification, qualification des acteurs de la logistique pertinent (logique de
+partenariat),
+- Suivre et informer les acteurs de la logistique sur les activités de l'OIC actuelles
+et futures (comité de la logistique, comité des chargeurs…)
+- Suivre individuellement les relations clients
+
+Résultats : Notoriété OIC renforcée ; fidélisation des clients et autres acteurs de la
+logistique ; augmentation du portefeuille client ; nouvelles offres de services
+
+## 8.3 Processus OFFRES OPÉRATIONNELLES TERRAIN
+8.3. Processus OFFRES OPÉRATIONNELLES TERRAIN
+Finalité : Offrir des services opérationnels terrain pertinents et adaptés
+Objet du Processus : Répondre aux demandes, attentes et services opérationnels
+de proximité des chargeurs
+Sous-processus :
+Services de soutien aux acteurs logistique
+
+- Former les acteurs de la logistique,
+- Mettre à disposition les informations du secteur logistique (portail de logistique,
+annuaire, biblio doc métier),
+- Proposer des services d'adhésions aux chargeurs : carte des chargeurs…
+Offres opérationnelles de proximité aux chargeurs
+- Apporter des offres opérationnelles de proximité aux chargeurs
+(stationnement, entrepôt, escorte, transit...)
+
+Résultats : Taux de satisfaction, Base d'informations physiques et numériques, Cartes des
+chargeurs, Aires de stationnement, entrepôt, escorte, transit...
+
+## 8.4 Processus OFFRES OPERATIONNELLES NUMERIQUES
+8.4. Processus OFFRES OPERATIONNELLES NUMERIQUES
+Finalité : Offrir des services numériques pertinents et adaptés
+Objet du Processus : Répondre aux demandes, attentes et services numériques
+fonctionnels et disponibles (BSC, DUT, Géolocalisation, Bourse de fret, flux
+d'informations...)
+Sous-Processus :
+- Mettre à disposition des offres numériques fonctionnelles et disponibles
+- Collecter et répondre aux demandes et aux réclamations des acteurs de la
+logistique
+- Éditer et publier les statistiques
+Résultats : Services BSC et DUT ; Bulletins statistiques ; Observatoire des transports
+et de la logistique
+
+## 8.5 Processus ÉTUDES & PROJETS
+8.5. Processus ÉTUDES & PROJETS
+Finalité : Conduire avec professionnalisme les études de développement,
+prospectives et projets internes ou destinés aux clients
+Objet du Processus : Proposer et maîtriser des projets rentables à implémenter
+pour assurer la pérennité de l'OIC dans son rôle d'investisseur majeur dans les
+infrastructures et services d'appui à la chaine de transport et logistique
+Sous-Processus :
+- Réaliser la veille et la prospective (collecte d'informations pertinentes) et les
+études de faisabilité (commerciales, économiques, financières...),
+- Réaliser les projets
+- Gérer le portefeuille de projets
+Résultat : Portefeuille projets ; description de l'offre de service ; rapport d'étude ;
+rapport de veille
+
+## 8.6 Processus PERFORMANCE
+8.6. Processus PERFORMANCE
+Finalités : Piloter un système de management d'entreprise pour maîtriser la
+réponse aux enjeux et objectifs de l'OIC
+Objet du Processus : Maîtriser les activités de l'OIC pour atteindre les objectifs
+
+Sous-Processus :
+- Faire du système de management un levier stratégique,
+- Gérer le système de management
+Résultat : Fonctionnement optimisé ; performance améliorée
+
+## 8.7 Processus RESSOURCES HUMAINES
+8.7. Processus RESSOURCES HUMAINES
+Finalités : Gérer les Ressources Humaines (compétences et talents) et
+l'administration
+Objet du Processus : Disposer d'agents compétents et engagés
+Sous-Processus :
+- Recruter les agents,
+- Assurer la rémunération des agents,
+- Assurer l’administration du personnel (présences, congés),
+- Assurer la gestion des carrières et les capacités des travailleurs,
+- Sensibiliser et former les agents et managers aux thématiques de
+management et notamment à la [Charte de management responsable]
+- Créer / maintenir un climat social apaisé
+Résultat : Rémunération versée en temps et en heure et équitable (pesée des
+postes et classement catégoriel) ; Dossier du personnel à jour ; capacité
+accrue du personnel ; personnel satisfait et motivé, bonne productivité du
+personnel (chiffre d’affaires en hausse) ; un climat social apaisé
+
+## 8.8 Processus FINANCE & COMPTABILITE
+8.8. Processus FINANCE & COMPTABILITE
+Finalité : Gérer les finances
+Objet du Processus : Renforcer l’équilibre financier, assurer la rentabilité de l’OIC
+Sous-Processus :
+- Gérer les achats de prestations, de fournitures, d'entretien/ réparation…,
+- Gérer la comptabilité la trésorerie (Caisses antennes, caisse centrale,
+banques),
+- Gérer les opérations ordinaires
+Résultats : Comptabilité analytique, comptabilité générale.
+
+## 8.9 Processus SYSTEME D'INFORMATIONS
+8.9. Processus SYSTEME D'INFORMATIONS
+Finalité : Gérer et optimiser le système d’information
+Objet du Processus : Identifier et répondre aux Besoins et attentes métiers relatifs
+aux processus de l'OIC et des acteurs de la logistique
+Sous-Processus :
+- Build (Concevoir et implémenter le système d'information),
+- RUN (Exploiter et administrer le système d'information),
+- Gérer le système d'information
+
+Résultats : Couverture fonctionnelle accrue et intégration et performance du
+système d'information
+
+## 8.10 Processus PILOTAGE & CONFORMITÉ
+8.10.Processus PILOTAGE & CONFORMITÉ
+Finalité : Piloter l'activité (reporting, budget...) et garantir la conformité (audit
+interne)
+Objet du Processus : Optimiser les charges et accroissements des performances
+de l'entreprise (Maîtrise des charges et accroissement des ressources)
+Sous-Processus :
+- Établir et suivre le budget et hors budget
+- Réaliser les reporting (contrôle de gestion)
+- Programmer, réaliser les audits et suivre les recommandations
+Résultat : Conformité opérationnelle et financière, systémique et stratégique
+
+## 9 L’ALIGNEMENT STRATÉGIQUE
+9. L’ALIGNEMENT STRATÉGIQUE
+Les objectifs stratégiques ont été déclinés sur l’ensemble des processus de l’entreprise.
+L’alignement stratégique, comme illustré dans le tableau suivant, a permis de mettre à
+contribution tous les processus dans l’atteinte des orientations stratégiques définies dans
+le plan stratégique de développement.
+
+L’alignement stratégique a permis de décliner les (05) orientations stratégiques pour
+aboutir à quarante-deux (42) objectifs opérationnels comme suit :
+
+O. Offres Opérationnelles Numériques
+(10) PROCESSUS
+
+O. Gestion des Relations avec clients
+O. Offres Opérationnelles Terrain
+
+S. Système d'Informations
+S. Finance & Comptabilité
+P. Pilotage & Conformité
+S. Ressources Humaines
+O. Études & Projets
+
+P. Performance
+Total général
+P. Stratégie
+(05) ORIENTATIONS STRATEGIQUES
+Mettre à disposition des informations sur tout ou partie de la Supply Chain
+au sein d’une plateforme unique (pour l’ensemble des acteurs) favorisant 3 1 1 1 6
+les prises de décision
+Renforcer l’ancrage et le positionnement de OIC comme un fédérateur des
+acteurs de la logistique (mise en place d’une gouvernance intégrée du 2 4 1 7
+secteur)
+Agir pour l’amélioration de la Performance de la chaine logistique 2 2 1 5
+
+Dynamiser le financement durable du secteur logistique 1 2 1 2 6
+Miser sur le digital et la durabilité pour accélérer la transformation de l’OIC 2 1 1 1 2 2 1 3 5 18
+afin de mieux servir les chargeurs et le secteur de la logistique
+Total général 8 6 4 2 3 3 3 2 6 5 42
+Tableau 1: Déclinaison des orientations en objectifs opérationnels
+
+▪ Les axes de déploiement de la stratégie du PSD ont été déclinés en orientations
+stratégiques.
+▪ Les orientations ont fait l’objet de moyens de mesure.
+▪ Les couples orientations-mesure ont été déclinés sur les processus concernés.
+▪ À chaque déclinaison, une politique a été élaborée (verbe d’action)
+▪ Les politiques sont complétées par un objectif et moyen de mesure associé.
+
+L’exemple ci-dessous illustre cette déclinaison.
+
+Orientations Processus Objectifs Moyens de Projet Politique qualité
+opérationnels mesure
+
+O1- Mettre à disposition des Stratégie Mettre en place le Obtention du Sous projet Répondre aux enjeux
+informations sur tout ou partie cadre juridique de la décret validant la Observatoire : et exigences qui
+de la Supply Chain au sein gouvernance des gouvernance de Mise en place incombent à l’OIC
+d’une plateforme unique (pour données données de OIC d'une tour de (contractuelles,
+l’ensemble des acteurs) contrôle légales,
+favorisant les prises de réglementaires,
+décision normatives…)
+
+Gestion Formaliser des Constitution
+Relation partenariats pour d’une base
+Client organiser la collecte couvrante tous
+des informations/ les secteurs et
+données les régions
+Tableau 2 : Illustration de l’arbre d’alignement stratégique
+
+De cette déclinaison résulte les différentes politiques dont les principales sont énoncées
+dans l’engagement de la Direction (voir II).
+
+## 10 MAITRISES DES RISQUES, OPPORTUNITES, CRISES ET CONTINUITE
+10.MAITRISES DES RISQUES, OPPORTUNITES, CRISES ET CONTINUITE
+D’ACTIVITES.
+En tenant compte des enjeux, exigences et objectifs stratégiques à atteindre, des
+activités sensibles et du contrôle interne (cartographie des flux financiers), les risques et
+opportunités relatifs à toutes les thématiques de management prises en compte (qualité,
+sécurité de l’information, santé-sécurité au travail, environnement, numérique, projet,
+continuité, gouvernance...) sont identifiés, évalués et hiérarchisés [analyse de risques].
+
+L’OIC a choisi d’utiliser une méthode optimale permettant de traiter dans un même
+registre les risques et les opportunités. Chaque risque et opportunité est traité comme suit
+:
+
+▪ Processus concerné
+▪ Cause
+▪ Libellé du risque / opportunité
+▪ Nature d’impact (contrôle interne, sécurité de l’information, santé sécurité au
+travail, financier, stratégique, gouvernance, continuité d’activité)
+▪ Cotation de l’impact de façon unique que l’impact soit positif (opportunité) ou
+négatif (risque) et commentaires
+▪ Cotation de l’occurrence et commentaires
+▪ Identification et cotation des dispositions de maîtrise existantes
+▪ Calcul du niveau de risque brut
+▪ Si le risque brut est supérieur au niveau d’acceptabilité, détermination des
+dispositions de maîtrise à renforcer
+▪ Calcul du risque résiduel (acceptable)
+
+Des analyses de risques opérationnelles sont réalisées : [Analyse des actifs informationnel
+et risques associés] dans le cadre de la sécurité de l’information, risques de perturbation
+[Bilan d’Impact sur l’Activité] dans le cadre de la continuité d’activité, aspects
+environnementaux significatifs (environnement), risques au poste de travail (santé-
+sécurité), .... Les principaux risques résultants de ces analyses opérationnelles sont
+intégrés à l’analyse de risques et opportunités ci-avant [analyse de risques], ce qui
+présente l’avantage de pouvoir cartographier l’ensemble des risques et opportunités
+associés à toutes les thématiques de management, sur une même base et
+cartographie... Le traitement de tous ces risques et opportunités ainsi consolidé a ainsi
+permis d’identifier ou de mettre en place les moyens de secours et de protection et
+autres dispositions de maîtrise appropriées [Document de maîtrise], évitant ainsi la
+survenance des évènements redoutés.
+
+Pour rendre l'OIC plus viable et pérenne, ces [Dispositions de maîtrise] intègrent les
+dispositifs de continuité des activités :
+
+▪ Élaboration d’un Plan Stratégique de Développement (voir I)
+▪ Prise en compte des risques de non-continuité d’activités dans son analyse de
+risques.
+▪ Mise en place d’un portefeuille de projets permettant une diversification des
+activités pour moins dépendre des produits historiques.
+▪ Mise en place d’un projet "veille et influence" pour anticiper sur les évolutions et
+crises éventuelles.
+▪ Mise en place des plans de continuité d’activité appropriés : [Plan de continuité
+numérique] et [Plan de continuité Infrastructure].
+▪ Prise en compte de critères relatifs à la continuité d’activité dans les dispositifs
+d’évaluation et de sélection des fournisseurs [Procédure d’achat].
+
+Malgré toutes ces dispositions d’évitement, en cas de survenance d’une crise, le [Kit de
+gestion de crise] apporte, étape par étape, les dispositions de traitement de la crise :
+détection, déclenchement, mis en place de la cellule de crise, suivi, fin de crise, retour
+d’expérience... Ces dispositions sont uniques et applicable à toute crise relative à une
+des thématiques de management.
+
+## 11.1 DISPOSITIONS DE MAÎTRISE ET [FICHE PROCESSUS]
+11.1. DISPOSITIONS DE MAÎTRISE ET [FICHE PROCESSUS]
+L’OIC maîtrise ses activités en utilisant des dispositifs adaptés, fondamentaux pour
+limiter les risques, maximiser les opportunités d’atteinte des objectifs et nécessaires pour
+booster sa performance. Les dispositions de maîtrise sont de trois natures :
+▪ Main-d’œuvre (compétences, expériences…) : [Charte de management
+responsable], Fiche de postes, entretiens d'évaluation, GPEC (compétences,
+métiers, emploi, postes), leviers de motivation, enquête de satisfaction.
+▪ Méthodes (procédures, modèles, guides, formulaires…) : fiches processus,
+méthodologie de management de projet (plan et fiche projet), maîtrise des
+processus (fiches processus, revue), kit d'intégration, procédures (E/S des
+entrepôts, gestion gare de fret, édition de documents, achats…), modèles
+(rapport d'audit, contrat de travail…), formulaires (dossier achat, inscription
+formation chargeur, ...), plans de continuité, kit de gestion de crise...
+▪ Moyens Matériels (logiciels, équipements, infrastructures, véhicules…) : système
+d'information de gestion (SAGE, SAARI paye, GESTRANSIT, PC soft, suivi
+budgétaire…), informatique interne (office, cloud, badge...), applications
+opérationnelles (DUT, BSC, gestion entrepôt, gestion des pénalités, escorte...), parc
+automobile (voiture de fonction, véhicule de service) ...
+
+Pour la maîtrise des activités sensibles, d’autres dispositions utiles sont mises en place.
+Pour cela, l’OIC a commencé par cartographier les activités par processus [fiche
+processus], à les structurer par macro-activités, puis à caractériser les activités
+significatives sous forme d’une description, d’une date, d’éléments d’entrée et de sortie
+significatifs. Pour chaque activité, les dispositions de maîtrise sont rappelées [documents
+de maîtrise].
+
+Notre système de management s’appuie fortement sur le système d’information pour
+son déploiement. Ainsi, tout agent de l’OIC dispose dans le [Cloud Maîtrise], de tous les
+documents de maîtrise relatifs aux différents processus (voir ci-après une capture de
+l’arborescence des dispositions de maîtrise dans ledit cloud et un exemple de contenu
+d’un processus). Seule la version numérique fait foi.
+
+La gestion des dispositions de maîtrise est sous l’autorité du responsable du département
+Pilotage Stratégique et Management de la Performance (qui s’assure par tous moyens
+qu’il juge utiles de leurs revues et validation). Les modalités d’accès/diffusion sont
+administrées par une gestion des droits d'accès en modification, lecture, écriture
+(validée en revue de management). Les documents sont identifiés par un nom et une
+date de version. Seule la dernière version est accessible dans le [Cloud Maîtrise]. Les
+versions antérieures sont archivées par le responsable du département Pilotage
+Stratégique et Management de la Performance.
+
+Figure 2: Présentation du Cloud « DOCUMENTS de MAITRISE »
+
+Ce qui est couramment appelé "manuel de procédures" est donc représenté à l’OIC
+par [fiche processus] pour déterminer les activités souhaitées, identifier les [documents
+de maîtrise] utiles et y accéder en mode synchrone sur le [Cloud Maîtrise] accessible
+de tout bureau de l’OIC. Le manuel de procédures de l’OIC est documenté, validé par
+le conseil d’administration et mis à disposition de l’ensemble du personnel OIC dans le
+[Cloud Maîtrise].
+
+## 11.2 GESTION DES ENREGISTREMENTS ET CONNAISSANCES
+11.2. GESTION DES ENREGISTREMENTS ET CONNAISSANCES
+Les activités générant des preuves et traces (comptes rendus de réunions, rapports
+d’études, fiche de présence, formulaire, support de formation…) sont appelées
+enregistrements. Ils sont importants car ils démontrent le fonctionnement pertinent des
+activités. Ils sont sous la conduite des Correspondants Système de Management au sein
+des différentes directions et départements en cohérence avec les obligations légales,
+réglementaires et normatives.
+
+Les documents d’origine extérieure sont gérés par l’entité appropriée (projet, direction,
+offre…) comme tout autre document par le responsable concerné.
+
+Documents « papier » : Stockés dans les bureaux de chaque responsable puis acheminés
+aux archives au bout d’un (01) an, sauf besoin particulier et archivage légal.
+
+Documents dématérialisés : Stockés dans le cloud dans un répertoire dédié à chaque
+processus sous la responsabilité du pilote de processus, chaque direction sous la
+responsabilité du directeur (destruction, archivage…), et tous cela chapeauté par le
+responsable du département Pilotage Stratégique et Management de la Performance.
+
+Figure 3: Exemple de répertoire d'enregistrement « Processus PERFORMANCE »
+
+Concernant le partage des connaissances en lien avec le fonctionnement de l’activité,
+il est sous la responsabilité de chaque expert de l’OIC. Les connaissances regroupent les
+informations pertinentes :
+
+• À conserver (support de formation, rapport technique, articles, livrables de projets,
+revues de presse...). Ceux-ci sont dématérialisés et conservés sur le Cloud « Partage
+des connaissances ».
+• À partager via des réseaux de correspondant (sécurité de l’information,
+communauté des chargeurs, managers de projets, correspondants budgétaires,
+correspondant continuité…). Ils sont animés par les responsables ad’hoc.
+
+## 11.3 MAÎTRISE DU SYSTÈME D’INFORMATION
+11.3. MAÎTRISE DU SYSTÈME D’INFORMATION
+Le Système d’Information joue un rôle important dans la production des services de l’OIC
+(applications BSC, DUT, SYGESTRAN…). Il est encadré par un [schéma directeur]
+contenant les orientations stratégiques du système d’information, la description du
+système existant, les évolutions souhaitées, les solutions possibles, la description du
+système cible retenu et le plan d’action de mise en œuvre. Son suivi est assuré par le
+[plan projet] et la fiche [suivi de projet].
+
+La mise en œuvre du système d’information et sa sécurité sont définies par le [Dossier
+d’architecture].
+
+Les dispositions en matière de Sécurité de l’information sont présentées dans la
+[Déclaration d’Applicabilité] (DdA).
+
+Les dispositions en matière de continuité d’activité sont définies dans le [Plan de
+Continuité Numérique] qui s’appuie les points clés suivants :
+
+▪ Au niveau des infrastructures : serveurs dédiés, hébergés en divers Datacentres
+internes et externes, selon la nature du service.
+▪ Au niveau des accès : gestion des droits d'accès logiques nominatifs, mots de
+passe, badges nominatifs, garantie de confidentialité...
+▪ Au niveau de la veille : assurée par les experts de l'OIC chacun dans son domaine,
+et les partenaires technologiques.
+▪ Au niveau des réseaux : Accessibilité via le réseau internet ou local aux
+applications métiers, disponibilité des accès aux applications, …
+▪ Au niveau des applications métiers : Développement d’applications spécifiques
+en propre ou en partenariat, intégrité des Bases de Données.
+▪ Au niveau du service utilisateurs : mise à disposition des utilisateurs internes et
+externes de numéros de téléphones et d’adresses courriels dédiés, cloud Office
+365.
+▪ Au niveau du pilotage : Schéma directeur, tableau de bord de pilotage-contrôle-
+surveillance, plan projet, fiche Suivi projet.
+
+## 11.4 GESTION DU PORTEFEUILLE DE PROJETS
+11.4. GESTION DU PORTEFEUILLE DE PROJETS
+Certaines lignes d’actions du PSD donnent lieu à des projets (celles non portées par des
+activités). Chaque projet, identifié par son nom, a été confié à une équipe projet qui
+établit un [plan de projet] et en effectue le suivi [fiche de suivi projet].
+
+L’OIC a mis en place un bureau de projets [COPIL Projet], permettant d’harmoniser, de
+coordonner et de suivre l’ensemble de ces projets, sous la responsabilité d’un Conseiller
+Technique et du responsable du département Pilotage de la Stratégie et Management
+de la Performance. Aussi le processus « Études et Projets » est également chargé de
+mener des études qui aboutiront potentiellement à des projets, qui seront alors intégrés
+dans le portefeuille projet.
+
+Un état mensuel d’avancement des projets est produit et présenté en Comité de
+Direction par le Conseiller technique en charge des projets.
+
+## 12 SURVEILLANCE, MESURE, CONFORMITE ET AMELIORATION
+12.SURVEILLANCE, MESURE, CONFORMITE ET AMELIORATION
+Chaque pilote de processus a en charge la surveillance de son processus (audit
+processus, liste de contrôle système de management, revue de processus, indicateur…)
+dont la synthèse est effectuée trimestriellement en revue de processus, celle du
+quatrième trimestre consolidée servant de préalable à la revue de management. Le
+Comité de Direction est garant des moyens à mettre en œuvre et des résultats sur
+l'ensemble des processus du SMI en s'appuyant notamment sur la contribution de
+l'ensemble des pilotes et copilotes de processus.
+
+Des tests, revues techniques et surveillances spécifiques complètent ces revues : test de
+continuité d’activité, test de restauration, test de pénétration numérique, exercice
+d’évacuation, revues de droits, revue de code...
+Des audits internes (audit de contrôle interne, audit système, audit technique, audit de
+performance…) sont réalisés conformément à un programme d’audit par des auditeurs
+internes formés et font l’objet de rapports selon un modèle [rapport d’audit] répondant
+au double besoin d’audit de contrôle interne et d’audit interne de système de
+management.
+
+Le département Audit Interne et Contrôle de Gestion a en charge la gestion budgétaire,
+le dispositif d’audit interne et le contrôle de gestion (Tableau de Bord, reporting,
+comptabilité analytique…).
+
+Le département Pilotage de la stratégie et management de la performance est chargé
+de :
+• Gérer le système de management (définition, suivi, cohérence, surveillance…), de
+la mise en place des dispositions de contrôle interne tenant compte des risques et
+
+d’établir un tableau de bord de performance, présenté mensuellement en Comité
+de direction pour actions-décisions et du dispositif de contrôle interne (analyse de
+risques, point de contrôle interne, dispositions de maîtrises…).
+• Centraliser les dysfonctionnements-incidents – non-conformités - retours
+d'expérience – suggestions – réclamations - préoccupations relatives aux clients et
+partenaires..., de la coordination des analyses et du suivi des actions-décisions
+associées.
+• Établir l’état de conformité pour chacune des normes associées aux thématiques
+de management.
+• S’assurer du respect des usages conformément à la [Charte de management
+responsable intégrée].
+
+Le département Pilotage de la stratégie et management de la performance est
+responsable, une fois par an, d’une revue de management permettant d’arbitrer sur :
+
+▪ Les opportunités d’amélioration du système, des processus, des offres…
+▪ Des besoins de changements à apporter au système de management (offres,
+partenaires, alignement stratégique et politiques, gouvernance, risques et
+opportunités, dispositions de maîtrise, moyens de surveillance…)
+▪ Les besoins en ressources en rapport avec les points ci-avant
+▪ Le bilan du système de management et son état de conformité légal,
+réglementaire et normatif.
+
+La revue statue et planifie les perspectives et propositions d’amélioration. Lorsque
+nécessaire, ces revues de management sont complétées lorsque nécessaire par une
+revue stratégique (analyse, décision, action conformément au Plan Stratégique de
+Développement).
+
+A l’issue de ces revue, audits, contrôles et surveillance un [Reporting de responsabilité
+sociétale] est établi se basant sur les bonnes pratiques du Global Reporting Initiative
+(GRI), composé de deux parties :
+
+• Un rappel des fondamentaux en matière d’engagement sociétal : chaîne de
+valeur, parties intéressées pertinentes, enjeux et attentes significatifs,
+responsabilités et pouvoirs, risques et contrôle interne, respects des aspects
+sociaux-santé-sécurité-bien être, politiques-engagements-ressources sociétales....
+
+• Un état de avancées de l’année écoulée en matière de responsabilité sociétale :
+montée en compétences-connaissances, actions de communication,
+investissement-achats, mécénat et actions sociétales, réduction des impacts
+opérationnels, actions sur les partenaires et fournisseurs, non-conformités, résultats
+sociaux-environnementaux et performance extra-financière,
+
+• Un état de conformité légale-réglementaire-environnementale-sociale-sociétale.

@@ -13,6 +13,8 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.ts',
                 'resources/js/oic.js',
+                // Chatbot « Assistant virtuel » (x-oic.chatbot), chargé seulement s'il est activé.
+                'resources/js/oic-chatbot.js',
                 // Administration (AdminLTE v4, reprise de la v3).
                 'resources/css/admin.css',
                 'resources/js/admin.js',

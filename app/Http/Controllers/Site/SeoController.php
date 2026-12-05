@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Seminar;
 use App\Support\Localization;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Response;
@@ -62,6 +63,12 @@ class SeoController extends Controller
         Article::query()->published()->ordered()->get(['slug', 'published_at', 'updated_at'])
             ->each(function (Article $article) use (&$entries): void {
                 $entries[] = $this->entry('news.show', ['slug' => $article->slug], '0.7', 'monthly', $article->updated_at ?? $article->published_at);
+            });
+
+        // Fiches des formations à venir (les pages d'inscription ne sont pas référencées).
+        Seminar::query()->published()->upcoming()->ordered()->get(['slug', 'updated_at'])
+            ->each(function (Seminar $seminar) use (&$entries): void {
+                $entries[] = $this->entry('seminars.show', ['slug' => $seminar->slug], '0.6', 'monthly', $seminar->updated_at);
             });
 
         return response()

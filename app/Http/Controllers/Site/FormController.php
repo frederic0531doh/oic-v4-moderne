@@ -87,8 +87,8 @@ class FormController extends Controller
         $seminar = Seminar::query()->where('slug', $request->validated('session_id'))->sole();
         $submission = $this->recorder->record(FormType::Seminar, $request->validated(), [], $seminar->title);
 
-        // Même clé que la v3 (la maquette Seminaires.dc.html ne prévoit pas de message propre).
-        return back()->with('oic_form_sent', $submission->reference);
+        // Retour à la page d'inscription de la formation ; même clé de session que la v3.
+        return to_route('seminars.registration', ['slug' => $seminar->slug])->with('oic_form_sent', $submission->reference);
     }
 
     public function ethics(EthicsReportRequest $request): RedirectResponse

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\Seminar;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 /** Rubrique « Services ». Contenus : config/oic-content.php (clés « portal », « sysanev », « ticketing », « seminars »). */
 class ServiceController extends Controller
@@ -51,21 +52,53 @@ class ServiceController extends Controller
     }
 
     /**
-     * Séminaires & formations (Seminaires.dc.html). Sessions publiées et à venir de la base
-     * (administration › Séminaires), comme dans la v3 ; profils et supports dans la config.
+     * Séminaires & formations (Seminaires.dc.html) : catalogue des formations publiées et à venir de la base
+     * (administration › Séminaires) ; chacune mène à sa fiche et à sa page d'inscription. Supports dans la config.
      */
     public function seminars(): View
     {
-        $content = config('oic-content.seminars');
-
         return view('pages.services.seminars', [
             'active' => self::ACTIVE,
             'sessions' => Seminar::query()->published()->upcoming()->ordered()->get()
                 ->map(fn (Seminar $seminar): array => $seminar->toPresentation())
                 ->all(),
-            'profiles' => $content['profiles'],
-            'materials' => $content['materials'],
+            'materials' => config('oic-content.seminars.materials'),
         ]);
+    }
+
+    /**
+     * Fiche d'une formation publiée : présentation, objectifs, programme et informations pratiques.
+     * Une formation passée reste consultable, avec la mention « inscriptions closes ».
+     */
+    public function seminar(string $slug): View
+    {
+        return view('pages.services.seminar', [
+            'active' => self::ACTIVE,
+            'seminar' => $this->publishedSeminar($slug)->toDetail(),
+        ]);
+    }
+
+    /**
+     * Inscription à une formation à venir (envoi vers seminars.register). Formation passée : retour à sa fiche.
+     */
+    public function seminarRegistration(string $slug): View|RedirectResponse
+    {
+        $seminar = $this->publishedSeminar($slug);
+
+        if ($seminar->isPast()) {
+            return to_route('seminars.show', ['slug' => $slug]);
+        }
+
+        return view('pages.services.seminar-registration', [
+            'active' => self::ACTIVE,
+            'seminar' => $seminar->toDetail(),
+            'profiles' => config('oic-content.seminars.profiles'),
+        ]);
+    }
+
+    private function publishedSeminar(string $slug): Seminar
+    {
+        return Seminar::query()->published()->where('slug', $slug)->firstOrFail();
     }
 
     /** Ticketing & Support (Ticketing.dc.html). */

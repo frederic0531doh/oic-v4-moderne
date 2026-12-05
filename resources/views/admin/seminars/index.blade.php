@@ -46,6 +46,9 @@
                                     @else<span class="badge text-bg-success">Publiée</span>@endif
                                 </td>
                                 <td class="text-end text-nowrap">
+                                    @if ($seminar->is_published)
+                                        <a href="{{ route('seminars.show', ['slug' => $seminar->slug]) }}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i><span class="visually-hidden">Voir la fiche de {{ $seminar->title }} sur le site</span></a>
+                                    @endif
                                     <a href="{{ route('admin.seminars.edit', $seminar) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i><span class="visually-hidden">Modifier {{ $seminar->title }}</span></a>
                                     <form method="POST" action="{{ route('admin.seminars.destroy', $seminar) }}" class="d-inline" data-confirm="Supprimer la session « {{ $seminar->title }} » ? Les inscriptions déjà reçues restent dans les demandes.">
                                         @csrf

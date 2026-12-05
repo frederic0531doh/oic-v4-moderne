@@ -1,0 +1,274 @@
+---
+titre: Nouveau site internet de l'Office Ivoirien des Chargeurs (version en préparation, https://oic.laravel.cloud)
+court: Site internet de l'OIC
+version: pages consultées le 05/11/2026
+classification: Non classifié
+remarque: Nouvelle version du site, en préparation (adresse provisoire oic.laravel.cloud, le site officiel reste www.oic.ci). Les textes provisoires du site (« à fournir », « à confirmer », données d'exemple) ne sont pas repris. M. SIDIBE Issoufou, Directeur général, est décédé le 14 octobre 2026 ; aucun nouveau Directeur général n'est encore nommé et M. Hugues N'CHO, Directeur financier et comptable, assure l'intérim de la Direction générale. En cas de contradiction, le manuel de management de 2026 fait foi, sauf pour le nom du Directeur général : c'est l'intérim indiqué ici qui est à jour.
+---
+
+## Accueil : services en ligne et chiffres clés de l'OIC
+Source : https://oic.laravel.cloud/
+Des plateformes numériques disponibles 24h/7 pour les chargeurs, importateurs, exportateurs, transitaires et transporteurs : Bordereau de Suivi des Cargaisons (BSC), Document Unique de Transport (DUT), SYSANEV (nouveau, depuis le 19 mai 2026), Bourse de Fret, séminaires et formations, ticketing et support.
+- BSC : traçabilité des marchandises à l'import et à l'export, arrimée au GUCE.
+- DUT : suivi du transport routier de marchandises, en vigueur depuis 2018.
+- SYSANEV : Système d'Analyse et d'Évaluation des Opérations d'Importation (prévision, évaluation des risques douaniers, simulation du coût total d'une importation).
+- Bourse de Fret : mise en relation des chargeurs et des transporteurs routiers.
+- Séminaires et formations : séminaires, ateliers et colloques.
+- Ticketing et support : créer une demande et suivre son traitement.
+Réseau : route, rail et mer ; l'OIC accompagne les chargeurs du port jusqu'aux frontières, avec 1 siège à Abidjan, 2 délégations régionales et 23 antennes.
+Chiffres clés : depuis 1969 (création du Conseil Ivoirien des Chargeurs, premier conseil au sud du Sahara) ; capital social de 752,74 millions de FCFA depuis le 28 mars 2024 ; certifications AFNOR ISO 9001 (qualité) et ISO 27001 (sécurité de l'information).
+Contact : +225 27 21 25 99 33 · info@oic.ci.
+
+## Actualité : hommage à M. Issoufou SIDIBÉ, Directeur Général de l'OIC (20/08/1964 – 14/10/2026)
+Source : https://oic.laravel.cloud/actualites/hommage-issoufou-sidibe (octobre 2026)
+L'Office Ivoirien des Chargeurs rend hommage à son Directeur Général, Monsieur Issoufou SIDIBÉ, né le 20 août 1964 et décédé le 14 octobre 2026, à travers les images des différentes étapes de ses obsèques (28 photos).
+La cérémonie de levée de corps s'est tenue le 21 octobre 2026 à la mosquée de la Riviera 3, à Abidjan. La prière mortuaire, suivie de la haie d'honneur, a eu lieu le 23 octobre 2026 à Daloa. Ces moments ont été marqués par le recueillement et de nombreux témoignages d'hommage.
+L'OIC s'incline devant la mémoire du défunt et renouvelle ses sincères condoléances à sa famille, à ses proches et à l'ensemble de ses collaborateurs. « À jamais dans nos cœurs ».
+Aucun nouveau Directeur général n'est encore nommé : M. Hugues N'CHO, Directeur financier et comptable, assure l'intérim de la Direction générale.
+
+## Direction générale : qui dirige l'OIC ? Directeur général par intérim
+Source : https://oic.laravel.cloud/a-propos/gouvernance (décembre 2026)
+Le Directeur général de l'OIC, M. Issoufou SIDIBÉ, est décédé le 14 octobre 2026. Aucun nouveau Directeur général n'est encore nommé.
+En attendant cette nomination, l'intérim de la Direction générale est assuré par M. Hugues N'CHO, Directeur financier et comptable (DFC) de l'OIC. M. N'CHO est donc le Directeur général par intérim (DG par intérim) : c'est lui qui dirige actuellement l'OIC.
+In English: the Director General (managing director, CEO, head) of the OIC, Mr Issoufou SIDIBÉ, died on 14 October 2026; no new Director General has been appointed yet. Mr Hugues N'CHO, Chief Financial Officer, is the acting (interim) Director General and currently heads the OIC.
+
+## Présentation : qui sommes-nous ? statut, capital, tutelles et réseau
+Source : https://oic.laravel.cloud/a-propos/missions-vision
+L'Office Ivoirien des Chargeurs est un conseil de chargeurs : un organisme qui représente et défend les intérêts des importateurs et exportateurs, utilisateurs des services de transport, dans l'acheminement de leurs marchandises. C'est le premier conseil des chargeurs créé en Afrique au sud du Sahara.
+Créé en juin 1969 sous le nom de Conseil Ivoirien des Chargeurs (CIC), en application des recommandations de la deuxième CNUCED tenue à New Delhi en 1968, il devient l'Office Ivoirien des Chargeurs en 1975. Depuis le 28 mars 2024, l'OIC est une société anonyme à participation financière publique majoritaire.
+Fin 2024, l'OIC s'est doté de son deuxième Plan Stratégique de Développement (PSD), qui couvre la période 2025-2029 et fixe sa vision et ses nouvelles ambitions.
+L'OIC en bref :
+- Statut : société anonyme à participation financière publique majoritaire ;
+- Capital social : 752 740 000 FCFA ;
+- Tutelles : Ministère des Transports ; Ministère du Patrimoine, du Portefeuille de l'État et des Entreprises publiques ;
+- Réseau : membre de l'Union des Conseils des Chargeurs Africains (UCCA) ;
+- Implantations : 1 siège, 2 délégations régionales, 23 antennes.
+Vision (PSD 2025-2029) : « Être le catalyseur d'une logistique nationale moderne et durable au service des chargeurs ».
+
+## Présentation : les cinq missions de l'OIC
+Source : https://oic.laravel.cloud/a-propos/missions-vision
+1. Améliorer l'image globale du secteur de la logistique : porter une vision globale des chaînes logistiques ; promouvoir des gouvernances politiques fortes portant des ambitions logistiques ; mesurer la performance logistique.
+2. Accompagner une filière d'avenir créatrice d'emplois : identifier les besoins en compétences à moyen et long terme ; développer un plan de formation aux métiers de la logistique.
+3. Favoriser la compétitivité de chaque maillon : fluidifier le passage aux frontières ; établir des conditions d'installation d'entrepôts compétitives en coûts et en délais ; fiabiliser la chaîne logistique, notamment pour les ports et les modes massifiés ; garantir la compétitivité de tous les modes de transport.
+4. Proposer des solutions pour une logistique durable et innovante : améliorer la connaissance des flux et la production des données ; intégrer la logistique durable dans le développement de la performance ; soutenir une feuille de route pour la logistique urbaine.
+5. Améliorer les performances logistiques : organiser des concertations public-privé avec les régions ; prioriser les investissements selon les schémas logistiques retenus ; accélérer la transformation par la durabilité, la digitalisation et les données.
+
+## Présentation : les axes du Plan Stratégique de Développement 2025-2029
+Source : https://oic.laravel.cloud/a-propos/missions-vision
+Quatre axes sous-tendent la vision et se déclinent en 5 orientations stratégiques et 42 objectifs opérationnels :
+- Acteurs de la logistique : faire de l'OIC un outil privilégié et performant au service de la compétitivité de la logistique ivoirienne ;
+- Actionnaires : renforcer l'équilibre financier, assurer la rentabilité et ériger l'OIC en opérateur majeur des infrastructures logistiques ;
+- Personnel : accroître les capacités, la satisfaction, la motivation et la productivité du capital humain ;
+- Partenaires : renforcer l'ancrage institutionnel et mobiliser les ressources publiques et privées pour les projets structurants.
+
+## Présentation : les sept valeurs de l'OIC
+Source : https://oic.laravel.cloud/a-propos/valeurs-engagements
+- Équité : un accès aux services sans discrimination et un comportement humaniste envers chacun.
+- Professionnalisme : la recherche de la performance, la rigueur au travail et l'adaptation aux évolutions des métiers.
+- Respect : le respect des personnes, du patrimoine, des procédures, des lois et des données personnelles.
+- Intégrité : être honnête, loyal, juste et responsable en toute circonstance.
+- Succès : atteindre les objectifs assignés et valoriser la réputation de l'OIC.
+- Partage : travailler ensemble, partager le savoir-faire et l'information, contribuer à une valeur partagée.
+- Bien-être : un cadre de travail agréable, convivial et reconnaissant envers le personnel.
+
+## Présentation : politiques de l'OIC (qualité, sécurité, continuité, numérique, vie privée, RSE…)
+Source : https://oic.laravel.cloud/a-propos/valeurs-engagements
+La Direction générale s'engage, avec les agents et les parties intéressées, dans des politiques alignées sur les normes internationales :
+- Qualité (ISO 9001) : renforcer les capacités des chargeurs ; accroître leur satisfaction par la proximité des antennes ; faire de la satisfaction chargeur un prérequis.
+- Sécurité de l'information (ISO 27001) : protéger les informations des chargeurs ; sécuriser BSC, DUT et les systèmes back-office ; faire de la sécurité un réflexe.
+- Continuité d'activité (ISO 22301) : un système d'information résilient ; la continuité des services numériques ; la continuité dans toutes les régions et sur tous les axes.
+- Numérique (ISO 20000-1) : un catalogue de services avec engagements ; un système d'information couvrant le territoire ; des services en ligne disponibles 24h/7.
+- Vie privée (ISO 27701) : protéger les données à caractère personnel ; collecter le strict nécessaire ; se conformer à la loi de 2013.
+- Responsabilité sociétale (ISO 26000) : écouter les parties intéressées (double matérialité) ; déployer la RSE sur le terrain et en ligne ; publier un rapport de performance globale (GRI).
+- Santé et sécurité au travail (ISO 45001) : écouter les besoins des agents ; inclure la santé-sécurité dans les formations.
+- Environnement (ISO 14001) : accroître la dématérialisation des offres ; des moyens respectueux de l'environnement.
+- Bonne gouvernance (ISO 37001) : des services transparents et équitables ; une gestion des flux financiers conforme ; des rapports RSE fidèles à la réalité.
+- Projets et portefeuille (ISO 21502 et ISO 21504) : des projets à forte valeur ajoutée ; un reporting utile à toutes les parties.
+
+## Présentation : certifications AFNOR et système de management intégré
+Source : https://oic.laravel.cloud/a-propos/valeurs-engagements et https://oic.laravel.cloud/transparence
+L'OIC est certifié par AFNOR Certification selon deux normes internationales : ISO 9001:2015 (qualité de service et satisfaction des chargeurs) et ISO 27001:2022 (protection des informations des chargeurs et sécurisation des systèmes BSC, DUT et back-office). Le périmètre de certification (activités, sites, normes) figure dans les certificats AFNOR. Les certificats peuvent être vérifiés sur https://certificats-attestations.afnor.org
+Au-delà de ces deux certifications, le système de management intégré de l'OIC s'appuie sur onze référentiels internationaux, utilisés comme cadres de bonnes pratiques : ISO 22301:2019 (continuité d'activité), ISO 21502:2020 (management de projets), ISO 21504:2022 (gestion de portefeuille), ISO 20000-1:2018 (gestion de services), ISO 27701:2025 (protection de la vie privée), ISO 26000:2010 (responsabilité sociétale), ISO 45001:2018 (santé et sécurité au travail), ISO 14001:2015 (environnement), ISO 37000 et 37001 (gouvernance et anti-corruption).
+Il s'applique sans exclusion à l'ensemble des activités, offres et implantations, et fait l'objet d'un diagnostic de performance globale et durable chaque année depuis janvier 2018.
+
+## Présentation : histoire de l'OIC, les grandes étapes de 1968 à 2026
+Source : https://oic.laravel.cloud/a-propos/histoire-chiffres-cles
+Plus de 55 ans au service des opérateurs économiques de la chaîne des transports :
+- 1968 : CNUCED de New Delhi ; les pays en développement sont invités à se doter d'un instrument de maîtrise de leurs dessertes maritimes.
+- 1969 : juin 1969, l'État crée le Conseil Ivoirien des Chargeurs (CIC), premier conseil au sud du Sahara.
+- 1975 : le CIC devient l'Office Ivoirien des Chargeurs.
+- 1991 : l'EPIC devient une société d'économie mixte (SEM) au capital de 500 000 000 FCFA.
+- 2018 : 1er juin 2018, le Document Unique de Transport (DUT) entre en vigueur.
+- 2020 : 18 septembre 2020, le BSC en ligne est arrimé au Guichet Unique du Commerce Extérieur (GUCE).
+- 2024 : 28 mars 2024, société anonyme, capital porté à 752 740 000 FCFA ; trois prix de performance en octobre 2024.
+- 2025 : deuxième Plan Stratégique de Développement (PSD 2025-2029).
+- 2026 : 19 mai 2026, lancement de SYSANEV (analyse et évaluation des opérations d'importation).
+Un film institutionnel de l'OIC (2026, 4 min 33 s) présente les missions de l'OIC.
+
+## Présentation : chiffres clés et distinctions d'octobre 2024
+Source : https://oic.laravel.cloud/a-propos/histoire-chiffres-cles
+Chiffres clés : capital social de 752,74 millions de FCFA depuis le 28 mars 2024 ; 26 implantations (1 siège, 2 délégations régionales et 23 antennes) ; 42 objectifs opérationnels déclinés du PSD 2025-2029 ; 2 certifications AFNOR (ISO 9001 et ISO 27001).
+Distinctions d'octobre 2024 :
+- Super Prix de la performance et de la gouvernance des entreprises publiques, assorti de 10 millions de francs CFA ;
+- 2e Prix de la performance économique et financière des entreprises commerciales ;
+- 2e Prix de l'efficacité du conseil d'administration.
+
+## Gouvernance : les organes de gouvernance de l'OIC
+Source : https://oic.laravel.cloud/a-propos/gouvernance
+Trois organes collaborent pour garantir la transparence de la gestion, l'efficacité des activités et la satisfaction des chargeurs :
+- Assemblée générale (organe souverain) : composée de structures étatiques, des ports, d'auxiliaires de transport, d'organisations professionnelles de chargeurs et d'opérateurs économiques. Elle approuve les orientations de la politique générale.
+- Conseil d'administration (orientation stratégique) : approuve la stratégie et ses lignes de mise en œuvre (organigramme, budget) proposées par le Directeur général, et propose la politique générale à l'Assemblée générale.
+- Direction générale (gestion opérationnelle) : conduit les activités au quotidien avec des conseillers chargés de missions et un comité de direction hebdomadaire. Directeur général par intérim : M. Hugues N'CHO, Directeur financier et comptable.
+
+## Gouvernance : organigramme, directions et équipe dirigeante
+Source : https://oic.laravel.cloud/a-propos/gouvernance
+Six directions et cinq départements rattachés à la Direction générale.
+Direction générale : M. Hugues N'CHO, Directeur général par intérim depuis le décès de M. SIDIBE Issoufou (14 octobre 2026), en attendant la nomination d'un nouveau Directeur général.
+Départements rattachés à la Direction générale : Audit interne ; Contrôle de gestion ; Pilotage stratégique et performance ; Juridique et contentieux ; Communication, commercial et marketing.
+- DFC, Direction financière et comptable : Hugues N'CHO (qui assure aussi l'intérim de la Direction générale) ; finances et comptabilité, facturation et recouvrement.
+- DOPPL, Direction Observatoire, prospective et performance logistique : COULIBALY Drissa ; Observatoire des transports et de la logistique, veille, prospective et documentation.
+- DPESTL, Direction planification et exploitation des services des transports et logistiques : Amara TRAORE ; exploitation des services des transports et logistiques, planification des projets et maîtrise d'ouvrage logistiques.
+- DACCSL, Direction de l'assistance aux chargeurs et de la coordination du secteur logistique : Nelly C. ROLAND ; conseil et coordination du secteur logistique, suivi du trafic maritime.
+- DSI, Direction des systèmes d'information : SANOGO Amoudou ; infrastructures et réseaux, transformation digitale.
+- DRH, Direction des ressources humaines : Letto Iny PALE épouse YAO ; administration et social, développement des ressources humaines, moyens généraux.
+
+## Gouvernance : les instances du management responsable
+Source : https://oic.laravel.cloud/a-propos/gouvernance
+- Pilotes de processus : un pilote et un copilote par processus suivent les objectifs et identifient les améliorations.
+- Correspondants système de management : un par direction, pour faciliter l'appropriation du système de management.
+- Correspondants continuité d'activité : un par activité critique, mobilisé en cas de crise.
+- Comité d'éthique : veille au respect des valeurs et traite en toute indépendance les signalements.
+- Comité de recrutement : garantit la pertinence des besoins et le traitement conforme des candidatures.
+- Comité de sélection du meilleur agent : évalue et choisit chaque trimestre le meilleur agent en toute transparence.
+
+## Présentation : mot du Directeur Général (engagement du 25 février 2026)
+Source : https://oic.laravel.cloud/a-propos/mot-du-directeur-general
+Texte signé de M. SIDIBE Issoufou, Directeur Général, décédé le 14 octobre 2026. L'intérim de la Direction générale est aujourd'hui assuré par M. Hugues N'CHO, Directeur financier et comptable.
+L'Office Ivoirien des Chargeurs, à travers son Plan Stratégique de Développement quinquennal 2025-2029, s'est engagé dans une perspective nouvelle avec pour vision d'« être le catalyseur d'une logistique nationale moderne et durable au service des chargeurs ». Les axes qui sous-tendent cette vision sont les acteurs de la logistique, les actionnaires, le personnel et les partenaires. Les valeurs d'équité, de professionnalisme, de respect, d'intégrité, de succès, de partage et de bien-être cadrent l'action commune.
+La Direction générale, en collaboration avec les agents et les autres parties intéressées, s'est engagée à : disposer d'une gouvernance apte au pilotage et à la surveillance des activités ; garantir une qualité de service, complétée par la sécurité de l'information, la maîtrise du numérique, le management des projets et la protection des données personnelles ; assumer sa responsabilité sociétale, sociale, de santé et sécurité au travail et environnementale ; démontrer sa performance, illustrée par le diagnostic de performance globale et durable réalisé chaque année depuis janvier 2018.
+Les leviers de la réussite reposent sur les chargeurs, les transitaires, les transporteurs, les agents, les partenaires techniques et financiers et les autorités. « À tous, je renouvelle mes vœux de réussite et de succès collectif ! » Fait à Abidjan, le 25 février 2026.
+
+## Partenaires : institutions, partenaires opérationnels et réseau africain
+Source : https://oic.laravel.cloud/a-propos/partenaires
+L'OIC agit avec les ports, les administrations, le patronat et les organisations de transporteurs pour fluidifier la chaîne logistique ivoirienne. Les relations sont pilotées par la Direction générale et coordonnées par un plan de communication.
+Partenaires et institutions (18) : État de Côte d'Ivoire (ministères de tutelle) ; Port Autonome d'Abidjan ; Port Autonome de San-Pedro ; Douanes ivoiriennes ; SITARAIL (transport ferroviaire) ; AGEROUTE (Agence de Gestion des Routes) ; ANSTAT (Agence Nationale de la Statistique) ; Chambre de Commerce et d'Industrie de Côte d'Ivoire ; DGTTC (Direction Générale des Transports Terrestres et de la Circulation) ; OFT (Observatoire de la Fluidité des Transports) ; DGAMP (Direction Générale des Affaires Maritimes et Portuaires) ; OSER (Office de la Sécurité Routière) ; ARSTM (Académie Régionale des Sciences et Techniques de la Mer) ; CGECI (Confédération Générale des Entreprises de Côte d'Ivoire) ; FNISCI (Fédération Nationale des Industries et Services de Côte d'Ivoire) ; conseils des chargeurs membres de l'UCCA ; EMACI (Entrepôts Maliens en Côte d'Ivoire) ; HCPETRCI (Haut Conseil du Patronat des Entreprises de Transport Routier de Côte d'Ivoire).
+Partenaires opérationnels : SGS pour la gestion du BSC (accompagnement technique et maintenance de la plateforme BSC) ; COCCYX pour la gestion du DUT (mise à disposition et maintenance de la plateforme d'édition des DUT).
+Réseau africain : l'OIC est membre de l'Union des Conseils des Chargeurs Africains (UCCA). Les partenaires réglementaires et normatifs (institutionnels, qualité, sécurité de l'information, réglementaire et données personnelles) sont suivis par le Département juridique.
+
+## Services : Portail Chargeurs, BSC et DUT
+Source : https://oic.laravel.cloud/services/portail-chargeurs
+Bordereau de Suivi des Cargaisons (BSC), arrimé au GUCE depuis le 18 septembre 2020 : outil électronique de traçabilité des marchandises en provenance et à destination de la Côte d'Ivoire, qui facilite et anticipe la procédure de dédouanement. Il sert à la collecte de données pour les statistiques d'import et d'export, comporte une fenêtre « Navire-équipage » (sûreté et sécurité des marchandises et du navire) et s'obtient en ligne, 24h/7. Plateforme BSC en ligne (SGS) : https://bsci.sgs.com
+Document Unique de Transport (DUT), en vigueur depuis le 1er juin 2018 : outil de suivi du trafic routier de marchandises. Il remplace la lettre de voiture nationale, la lettre de voiture internationale et la feuille de route. Il assure la traçabilité du voyage et la matérialisation du contrat, sécurise les relations entre transporteur et affréteur, et fournit des statistiques sur le trafic de marchandises et de camions. Le DUT est assujetti à la TVA et aux droits de timbre. Édition du DUT en ligne : https://dut-oic.ci
+
+## Services : Bourse de Fret électronique et géolocalisation des convois
+Source : https://oic.laravel.cloud/services/portail-chargeurs
+Bourse de Fret électronique (projet de l'OIC) : plateforme de mise en relation des chargeurs et des transporteurs routiers pour une gestion rationnelle du fret (offres de fret et capacités de transport, mise en relation chargeurs et transporteurs). Adresse : https://www.boursedefret.ci/
+Géolocalisation des convois (suivi du transport routier) : suivi en temps réel des camions de transport de marchandises sur le territoire ivoirien ; position de l'ensemble des camions du convoi ; historique des déplacements et points d'intérêt ; zones de geofencing et corridors.
+
+## Services : parcs de stationnement, entrepôt réel sous douane, transit, escorte et carte du chargeur
+Source : https://oic.laravel.cloud/services/portail-chargeurs
+- Parcs de stationnement des camions : dans les zones portuaires d'Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages ; formalités avant le départ des camions, espaces de repos pour les chauffeurs, gardiennage 24h/24. Quatre parcs : Vridi, Gare de Fret, Noé et Ayebo.
+- Entrepôt réel sous douane : infrastructure d'appui au commerce pour les opérateurs économiques à l'import ; dédouanement fractionné des marchandises, stockage de longue durée, tarifs préférentiels. Réservation sur demande.
+- Transit : facilite et sécurise le transfert et la mise en entrepôt des marchandises à l'import, conformément au régime douanier IM 7 (ex D11).
+- Escorte : suivi physique des véhicules de transport de marchandises, du départ à l'arrivée, avec la participation des forces de défense et de sécurité, sur tout le territoire ivoirien, couplée à la géolocalisation. Demande par le formulaire de demande d'escorte ou en contactant l'OIC.
+- Carte du chargeur : service d'adhésion qui identifie le chargeur auprès de l'OIC et facilite l'accès à ses offres (prise de rendez-vous et formulaire d'adhésion).
+Procédures et formulaires proposés au téléchargement : procédure d'obtention du BSC en ligne ; guide d'édition du Document Unique de Transport ; formulaire de demande d'escorte ; demande de stockage en entrepôt sous douane ; formulaire d'adhésion à la carte du chargeur.
+
+## Services : SYSANEV, Système d'Analyse et d'Évaluation des Opérations d'Importation
+Source : https://oic.laravel.cloud/services/sysanev
+Nouveau service, lancé le 19 mai 2026 à Abidjan : un outil moderne d'aide à la décision pour maîtriser et anticiper le coût des importations. SYSANEV aide les chargeurs, d'abord les importateurs, à piloter leur chaîne d'approvisionnement de façon efficace et rentable face à l'imprévisibilité des coûts d'importation. Il renforce la transparence de l'information et appuie les stratégies d'approvisionnement des entreprises. Adresse de la plateforme : https://sysanev.com
+Quatre fonctions : prévoir (prévision des importations pour planifier les approvisionnements) ; évaluer (évaluation des risques douaniers liés à une opération) ; simuler (simulation du coût total d'une importation, avant engagement) ; optimiser (optimisation des opérations commerciales et des stratégies d'achat).
+Pour qui ? Importateurs, commissionnaires en douane, institutions publiques, banques, organes de régulation.
+Comment y accéder ? Créer son compte sur la plateforme SYSANEV, renseigner son opération d'importation, puis consulter l'analyse, la simulation de coût et l'évaluation des risques. Une vidéo (3 min 36 s) montre comment simuler le coût d'une importation.
+Questions fréquentes : SYSANEV remplace-t-il le simulateur de coûts ? Oui, il reprend la simulation du coût total d'une importation et y ajoute la prévision, l'évaluation des risques douaniers et l'optimisation. Mes données sont-elles protégées ? Oui, SYSANEV relève de la politique de sécurité de l'information (ISO 27001) et de protection des données personnelles (ISO 27701) de l'OIC. Les conditions d'accès et les tarifs ne sont pas encore publiés.
+
+## Actualité : lancement officiel de SYSANEV – communiqué du 20 mai 2026
+Source : https://oic.laravel.cloud/actualites/lancement-de-sysanev
+Le 19 mai 2026 à Abidjan, l'Office Ivoirien des Chargeurs a présenté son Système d'Analyse et d'Évaluation des Opérations d'Importation (SYSANEV), un outil moderne d'aide à la décision. Face à l'imprévisibilité des coûts d'importation, SYSANEV met à la disposition des chargeurs, et en premier lieu des importateurs, un espace d'intelligence économique pour piloter leur chaîne d'approvisionnement de façon efficace et rentable.
+La plateforme permet de prévoir les importations, d'évaluer les risques douaniers, de simuler le coût total d'une opération et d'optimiser les opérations commerciales. Elle vise une meilleure planification financière, une réduction du risque lié aux variations de coûts et une compétitivité accrue des importateurs.
+SYSANEV s'adresse aux importateurs, aux commissionnaires en douane, aux institutions publiques, aux banques et aux organes de régulation. Il remplace le simulateur de coûts et s'inscrit dans l'orientation du PSD 2025-2029 qui mise sur le digital pour mieux servir les chargeurs.
+
+## Actualités : liste des actualités et communiqués publiés
+Source : https://oic.laravel.cloud/actualites et https://oic.laravel.cloud/espace-presse
+Actualités annoncées sur le nouveau site (le contenu détaillé de la plupart des articles n'est pas encore publié) :
+- Octobre 2026 : hommage à M. Issoufou SIDIBÉ, Directeur Général de l'OIC ;
+- 23 mai 2026 : « Renforcer la transparence et l'efficacité des importations grâce aux outils technologiques » (les autorités misent sur le numérique pour fluidifier les opérations d'importation) ;
+- 20 mai 2026 : lancement officiel de SYSANEV ;
+- Mai 2026 : « SYSANEV et Bourse de Fret : des outils de digitalisation de l'importation et du transport » ;
+- 25 février 2026 : la Direction générale renouvelle son engagement pour une logistique moderne et durable (gouvernance, qualité de service, responsabilité sociétale et performance) ;
+- Fin 2024 : l'OIC adopte son Plan Stratégique de Développement 2025-2029 ;
+- Octobre 2024 : trois distinctions pour la performance et la gouvernance de l'OIC.
+Espace presse : communiqués de presse en PDF, dossier de presse (présentation de l'OIC, chiffres clés, services et PSD 2025-2029), logos officiels (à utiliser sans modification, largeur minimale de 60 px à l'écran) et galerie photos. Contact presse : Département Communication, Commercial et Marketing, +225 27 21 25 99 33.
+
+## Services : séminaires et formations des chargeurs
+Source : https://oic.laravel.cloud/services/seminaires
+L'OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.
+Thèmes de sessions annoncés (dates non encore publiées) : techniques du commerce international pour les chargeurs (séminaire à Abidjan, pour importateurs, exportateurs et transitaires) ; maîtriser le BSC en ligne et le DUT (atelier à San Pedro, pour chargeurs et commissionnaires en douane) ; anticiper ses coûts d'importation avec SYSANEV (atelier à Abidjan, pour importateurs et banques) ; logistique durable et responsabilité sociétale (colloque à Bouaké, pour les acteurs de la chaîne logistique). Le calendrier est fourni par la DACCSL.
+
+## Services : ticketing et support
+Source : https://oic.laravel.cloud/services/ticketing
+Pour une question, une difficulté ou une réclamation sur un service de l'OIC, ou un problème sur une plateforme (BSC, DUT, SYSANEV, Bourse de Fret), on crée un ticket en ligne et on suit son traitement : le centre de services répond et suit la demande jusqu'à sa résolution. Autres canaux : téléphone +225 27 21 25 99 33, e-mail info@oic.ci. La FAQ du site répond aux questions les plus fréquentes.
+
+## Données : Observatoire des transports et de la logistique
+Source : https://oic.laravel.cloud/donnees/observatoire
+L'Observatoire logistique est une plateforme unique d'information sur la chaîne logistique ivoirienne, une « tour de contrôle de la supply chain ». Il répond à la première orientation stratégique du PSD 2025-2029 : mettre à disposition des informations sur tout ou partie de la chaîne d'approvisionnement au sein d'une plateforme unique, pour l'ensemble des acteurs, afin de favoriser les prises de décision. Il est porté par la DOPPL (Direction Observatoire, Prospective et Performance Logistique), au sein de son Département de l'Observatoire des transports et de la logistique.
+On y trouve : les flux de marchandises (import et export, par port et par corridor) ; la performance logistique (coûts, délais, fluidité) ; la veille et la prospective (études, rapports, documentation) ; des données sur la logistique durable et la logistique urbaine.
+Sources de données : BSC, DUT, géolocalisation, Port Autonome d'Abidjan, Port Autonome de San-Pedro, Douanes ivoiriennes, Observatoire de la Fluidité des Transports, DGTTC, dans le cadre juridique de gouvernance des données en cours de mise en place.
+
+## Données : indicateurs clés et Bulletin Statistique du Chargeur
+Source : https://oic.laravel.cloud/donnees/indicateurs-cles
+La page présente les statistiques maritimes, portuaires et routières sur le trafic des navires, des marchandises et des camions en Côte d'Ivoire, issues du BSC, du DUT et de l'Observatoire. À la date de consultation, les valeurs ne sont pas encore affichées : elles seront alimentées automatiquement par l'Observatoire des transports et de la logistique (DOPPL). Indicateurs prévus : escales de navires, marchandises à l'import et à l'export, BSC émis, conteneurs manutentionnés (EVP), séjour moyen des marchandises, passages aux parcs de stationnement, stockage en entrepôt sous douane, DUT émis, camions suivis, fret routier, escortes réalisées ; par port (Abidjan, San-Pedro) et par corridor (national, Abidjan-Ouagadougou, Abidjan-Bamako, San Pedro-Bamako).
+Le Bulletin Statistique du Chargeur, revue d'information de l'OIC, met à disposition des opérateurs économiques les statistiques maritimes, portuaires et routières sur le trafic des navires et des marchandises en partance et à destination des ports ivoiriens, ainsi que des camions circulant sur le territoire.
+
+## Ressources : centre de documentation et glossaire du chargeur
+Source : https://oic.laravel.cloud/ressources/documentation
+Documents proposés : guide d'obtention du BSC en ligne ; guide d'édition du Document Unique de Transport ; prise en main de SYSANEV ; régime douanier IM 7 (ex D11), transit et mise en entrepôt ; textes relatifs au Document Unique de Transport ; demande d'escorte ; demande de stockage en entrepôt sous douane ; Bulletin Statistique du Chargeur ; rapport annuel ; rapport de responsabilité sociétale (GRI).
+Glossaire du chargeur :
+- Chargeur : importateur ou exportateur qui confie l'acheminement de ses marchandises à un transporteur.
+- BSC : Bordereau de Suivi des Cargaisons, outil électronique de traçabilité des marchandises à l'import et à l'export.
+- DUT : Document Unique de Transport, outil de suivi du transport routier de marchandises, en vigueur depuis le 1er juin 2018.
+- GUCE : Guichet Unique du Commerce Extérieur, auquel le BSC est arrimé depuis le 18 septembre 2020.
+- IM 7 (ex D11) : régime douanier de mise en entrepôt des marchandises à l'import.
+- SYSANEV : Système d'Analyse et d'Évaluation des Opérations d'Importation, lancé par l'OIC en mai 2026.
+- UCCA : Union des Conseils des Chargeurs Africains, dont l'OIC est membre.
+- PSD : Plan Stratégique de Développement de l'OIC, en cours pour la période 2025-2029.
+
+## Ressources : FAQ, questions fréquentes des chargeurs
+Source : https://oic.laravel.cloud/ressources/faq
+- Qu'est-ce qu'un conseil de chargeurs ? Un organisme qui représente et défend les intérêts des importateurs et exportateurs, utilisateurs des services de transport, dans l'acheminement de leurs marchandises.
+- Où se trouvent les bureaux de l'OIC ? Le siège est à Abidjan (Treichville, rue Le Havre, Zone portuaire). L'OIC compte aussi 2 délégations régionales (San Pedro et Bouaké) et 23 antennes (voir la cartographie).
+- Comment contacter l'OIC ? Par le formulaire de contact, par téléphone au +225 27 21 25 99 33, par e-mail à info@oic.ci ou en prenant rendez-vous en ligne.
+- À quoi sert le BSC ? Il assure la traçabilité des marchandises en provenance et à destination de la Côte d'Ivoire et facilite l'anticipation du dédouanement.
+- Où obtenir mon BSC ? En ligne, via le site de l'OIC. Le BSC est arrimé au Guichet Unique du Commerce Extérieur (GUCE) depuis le 18 septembre 2020.
+- Quels documents le DUT remplace-t-il ? La lettre de voiture nationale, la lettre de voiture internationale et la feuille de route.
+- Depuis quand le DUT est-il obligatoire ? Il est en vigueur depuis le 1er juin 2018. Il est assujetti à la TVA et aux droits de timbre.
+- Que permet SYSANEV ? Prévoir ses importations, évaluer les risques douaniers, simuler le coût total d'une importation et optimiser ses opérations.
+- SYSANEV remplace-t-il le simulateur de coûts ? Oui, il reprend et enrichit la simulation des coûts d'importation.
+- Où sont les parcs de stationnement des camions ? Dans les zones portuaires d'Abidjan et de San Pedro.
+- Quels avantages offre l'entrepôt réel sous douane ? Le dédouanement fractionné des marchandises, le stockage de longue durée et des tarifs préférentiels.
+- Comment demander une escorte ? En contactant l'OIC ou via le formulaire de demande d'escorte du centre de documentation. L'escorte se fait avec les forces de défense et de sécurité.
+Tutoriels vidéo : film institutionnel de l'OIC (2026) ; le code d'éthique et de conduite de l'OIC en vidéo (11 min 36 s) ; obtenir son BSC en ligne (3 min 8 s) ; éditer un Document Unique de Transport (3 min 8 s) ; simuler le coût d'une importation avec SYSANEV (3 min 36 s).
+
+## Contact : coordonnées de l'OIC, siège et délégations régionales
+Source : https://oic.laravel.cloud/contact
+Siège : Abidjan, Treichville, rue Le Havre, Zone portuaire, 01 BP 3709 Abidjan 01. Téléphone : +225 27 21 25 99 33. E-mail : info@oic.ci.
+Délégations régionales : San Pedro et Bouaké (adresses et téléphones non encore publiés sur le site).
+Canaux : formulaire « Écrivez-nous » pour une question générale, une demande de partenariat ou une demande presse ; ticket en ligne pour un problème sur une plateforme (BSC, DUT, SYSANEV, Bourse de Fret) ; prise de rendez-vous en ligne avec un conseiller, au siège, dans une délégation régionale ou dans l'une des 23 antennes.
+
+## Contact : cartographie des implantations, antennes et parcs de l'OIC
+Source : https://oic.laravel.cloud/contact/cartographie
+L'OIC est présent sur tout le territoire : 1 siège (Abidjan, Treichville), 2 délégations régionales (San Pedro et Bouaké), 23 antennes et 4 parcs de stationnement des camions (Vridi, Gare de Fret, Noé et Ayebo).
+Antennes nommées sur la carte (21) : Abidjan Yopougon, Abidjan Vridi, Noé, Korhogo, Soubré, Gagnoa, Daloa, Duékoué, Aboisso, Yamoussoukro, Abengourou, Bondoukou, Takikro, Pogo, Ouangolo, Boundiali, Bouna, Odienné, Man, Adzopé, Nigouni (Tengréla). Les deux dernières antennes, ainsi que les adresses et horaires de chaque site, ne sont pas encore précisés.
+Les parcs de stationnement assurent les formalités avant le départ des camions et le repos des équipages.
+
+## Recrutement et transparence de l'OIC
+Source : https://oic.laravel.cloud/recrutement et https://oic.laravel.cloud/transparence
+Rejoindre l'OIC : des métiers d'avenir (logistique, transport, données, numérique, finance, juridique) ; gestion des carrières et des capacités, formations aux thématiques du management responsable ; chaque trimestre, un comité désigne en toute transparence le meilleur agent ; un comité de recrutement garantit la pertinence des besoins et le traitement conforme des candidatures. Les offres d'emploi et de stage sont publiées par la DRH (aucune offre réelle publiée à la date de consultation).
+Transparence : l'OIC rend compte de sa gestion et de sa performance par des rapports annuels, un rapport de responsabilité sociétale établi selon la Global Reporting Initiative (GRI), ses certifications ISO 9001 et ISO 27001 (AFNOR) et un diagnostic de performance globale et durable réalisé chaque année depuis janvier 2018.
+Éthique et signalement : le code d'éthique et de conduite décline les sept valeurs de l'OIC ; le Comité d'éthique veille à leur respect et traite en toute indépendance les signalements et remontées d'alerte. La politique de bonne gouvernance (ISO 37001) engage l'OIC à des services transparents et équitables, au respect des intérêts de chaque partie et à une gestion conforme des flux financiers.
+
+## Informations légales : éditeur du site, données personnelles et conditions d'utilisation
+Source : https://oic.laravel.cloud/informations-legales/mentions-legales
+Éditeur : Office Ivoirien des Chargeurs (OIC), société anonyme à participation financière publique majoritaire au capital de 752 740 000 FCFA. Siège : Abidjan, Treichville, rue Le Havre, Zone portuaire, 01 BP 3709 Abidjan 01. Tél. : +225 27 21 25 99 33, info@oic.ci. Directeur de la publication : le Directeur général de l'OIC.
+Données personnelles : conformément à sa politique de protection de la vie privée (ISO 27701) et à la loi ivoirienne de 2013 relative à la protection des données à caractère personnel, l'OIC ne collecte que les données strictement nécessaires (identité et coordonnées saisies dans les formulaires de contact, ticket, rendez-vous, inscription, candidature, signalement, et données techniques de navigation) et les protège. Elles servent à répondre aux demandes, suivre les tickets et rendez-vous, gérer les inscriptions et candidatures, et sont conservées pendant une durée limitée. Chacun dispose d'un droit d'accès, de rectification, d'opposition et de suppression, et peut saisir l'ARTCI, autorité de protection des données en Côte d'Ivoire.
+Conditions d'utilisation : le site est accessible gratuitement, 24h/24 et 7j/7, sauf maintenance ou force majeure ; les plateformes BSC, DUT, SYSANEV et Bourse de Fret ont leurs propres conditions ; les informations publiées ont une valeur indicative, seuls les textes officiels font foi. Cookies : seuls les cookies nécessaires (langue, sécurité des formulaires) sont déposés sans accord ; la mesure d'audience n'est utilisée qu'avec l'accord du visiteur.

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasTranslations;
+use Carbon\CarbonInterface;
 use Database\Factories\SeminarFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,8 +18,12 @@ use Illuminate\Support\Str;
  * et dans les demandes enregistrées : il est fixé à la création et ne change plus.
  * Sans date, la page affiche les emplacements « [Mois] » et « [JJ] ».
  * Version anglaise facultative dans « translations » (HasTranslations), avec repli sur le français.
+ * Fiche publique (route seminars.show) : résumé, présentation, objectifs et programme (une ligne par élément),
+ * dates, durée et tarif ; l'inscription se fait sur une page à part (route seminars.registration).
+ * Images : « image » (catalogue, en-tête de la fiche) et « gallery » (photos de la fiche), chemins relatifs à public/
+ * (photos du site images/oic/… ou envois de l'administration storage/seminars/…). Sans image : photo générique.
  */
-#[Fillable(['kind', 'title', 'place', 'audience', 'starts_on', 'is_published', 'sort_order', 'translations'])]
+#[Fillable(['kind', 'title', 'place', 'audience', 'summary', 'description', 'objectives', 'program', 'starts_on', 'ends_on', 'duration', 'fee', 'image', 'image_alt', 'gallery', 'is_published', 'sort_order', 'translations'])]
 class Seminar extends Model
 {
     /** @use HasFactory<SeminarFactory> */
@@ -33,12 +38,18 @@ class Seminar extends Model
      */
     public const KINDS = ['Séminaire', 'Atelier', 'Colloque', 'Formation'];
 
+    /** Photo affichée pour une formation sans image. */
+    public const DEFAULT_IMAGE = 'images/oic/photos/seminaire-formation.jpg';
+
+    /** Nombre maximal de photos dans la galerie d'une formation. */
+    public const GALLERY_MAX = 12;
+
     /**
      * @return list<string>
      */
     public static function translatableAttributes(): array
     {
-        return ['title', 'audience'];
+        return ['title', 'audience', 'summary', 'description', 'objectives', 'program', 'duration', 'fee', 'image_alt'];
     }
 
     /**
@@ -48,6 +59,8 @@ class Seminar extends Model
     {
         return [
             'starts_on' => 'date',
+            'ends_on' => 'date',
+            'gallery' => 'array',
             'is_published' => 'boolean',
             'sort_order' => 'integer',
         ];
@@ -104,7 +117,7 @@ class Seminar extends Model
      * Représentation attendue par la page publique (même forme que l'ancienne config « seminars.sessions »),
      * dans la langue de la page (le type « kind » est traduit par lang/en.json).
      *
-     * @return array{id: string, month: string, day: string, kind: string, place: string, title: string, audience: string, dated: bool}
+     * @return array{id: string, month: string, day: string, kind: string, place: string, title: string, audience: string, summary: string, image: string, image_alt: string, dated: bool, closed: bool, url: string, register_url: string}
      */
     public function toPresentation(): array
     {
@@ -116,7 +129,67 @@ class Seminar extends Model
             'place' => $this->place,
             'title' => $this->translated('title'),
             'audience' => (string) $this->translated('audience'),
+            'summary' => (string) $this->translated('summary'),
+            'image' => asset($this->image ?: self::DEFAULT_IMAGE),
+            'image_alt' => (string) $this->translated('image_alt'),
             'dated' => $this->starts_on !== null,
+            'closed' => $this->isPast(),
+            'url' => route('seminars.show', ['slug' => $this->slug]),
+            'register_url' => route('seminars.registration', ['slug' => $this->slug]),
         ];
+    }
+
+    /**
+     * Fiche complète de la formation (pages seminars.show et seminars.registration), dans la langue de la page.
+     * Les champs vides restent vides : la vue affiche alors l'emplacement entre crochets « à fournir par la DACCSL ».
+     *
+     * @return array{id: string, month: string, day: string, kind: string, place: string, title: string, audience: string, summary: string, image: string, image_alt: string, dated: bool, closed: bool, url: string, register_url: string, dates: ?string, duration: string, fee: string, description: list<string>, objectives: list<string>, program: list<string>, gallery: list<string>}
+     */
+    public function toDetail(): array
+    {
+        return [
+            ...$this->toPresentation(),
+            'dates' => $this->datesLabel(),
+            'duration' => (string) $this->translated('duration'),
+            'fee' => (string) $this->translated('fee'),
+            'description' => self::lines((string) $this->translated('description'), paragraphs: true),
+            'objectives' => self::lines((string) $this->translated('objectives')),
+            'program' => self::lines((string) $this->translated('program')),
+            'gallery' => array_map(fn (string $path): string => asset($path), $this->gallery ?? []),
+        ];
+    }
+
+    /**
+     * « 12 mars 2027 », ou « Du 12 mars 2027 au 14 mars 2027 » quand la formation dure plusieurs jours.
+     */
+    private function datesLabel(): ?string
+    {
+        if ($this->starts_on === null) {
+            return null;
+        }
+
+        $format = fn (CarbonInterface $date): string => $date->locale(app()->getLocale())->translatedFormat('j F Y');
+
+        if ($this->ends_on === null || $this->ends_on->lte($this->starts_on)) {
+            return $format($this->starts_on);
+        }
+
+        return __('Du :start au :end', ['start' => $format($this->starts_on), 'end' => $format($this->ends_on)]);
+    }
+
+    /**
+     * Texte saisi dans l'administration, découpé en éléments : une ligne par élément (objectifs, programme),
+     * ou un paragraphe par bloc séparé d'une ligne vide (présentation).
+     *
+     * @return list<string>
+     */
+    private static function lines(string $text, bool $paragraphs = false): array
+    {
+        $parts = preg_split($paragraphs ? '/\R\s*\R/' : '/\R/', trim($text)) ?: [];
+
+        return array_values(array_filter(array_map(
+            fn (string $part): string => trim(preg_replace('/^\s*[-•*]\s+/', '', $part) ?? $part),
+            $parts,
+        ), fn (string $part): bool => $part !== ''));
     }
 }

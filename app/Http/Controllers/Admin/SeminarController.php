@@ -9,13 +9,22 @@ use App\Models\FormSubmission;
 use App\Models\Seminar;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 
 /**
- * Sessions de séminaires et formations (page Services › Séminaires et formulaire d'inscription).
+ * Sessions de séminaires et formations (catalogue Services › Séminaires, fiche et page d'inscription de chaque formation).
  * Les sessions passées restent ici mais ne sont plus proposées sur le site.
+ * Les images envoyées (image principale et galerie) sont stockées sur le disque public (storage/app/public/seminars).
  */
 class SeminarController extends Controller
 {
+    /**
+     * Préfixe des images envoyées depuis l'administration (servies par le lien public/storage).
+     */
+    private const UPLOAD_PREFIX = 'storage/';
+
     public function index(): View
     {
         return view('admin.seminars.index', [
@@ -35,6 +44,8 @@ class SeminarController extends Controller
     {
         $seminar = new Seminar($this->attributes($request));
         $seminar->slug = Seminar::uniqueSlug($seminar->title);
+        $seminar->image = $this->storeImage($request->file('image'));
+        $seminar->gallery = $this->storeGallery($request) ?: null;
         $seminar->save();
 
         return to_route('admin.seminars.index')->with('status', 'La session « '.$seminar->title.' » a été ajoutée.');
@@ -47,17 +58,30 @@ class SeminarController extends Controller
 
     public function update(SeminarRequest $request, Seminar $seminar): RedirectResponse
     {
-        $seminar->update($this->attributes($request));
+        $seminar->fill($this->attributes($request));
+
+        $newImage = $this->storeImage($request->file('image'));
+        if ($newImage !== null || $request->boolean('remove_image')) {
+            $this->deleteUploadedImage($seminar->image);
+            $seminar->image = $newImage;
+        }
+
+        $removed = array_values(array_intersect($seminar->gallery ?? [], (array) $request->validated('remove_gallery', [])));
+        array_map($this->deleteUploadedImage(...), $removed);
+        $seminar->gallery = [...array_values(array_diff($seminar->gallery ?? [], $removed)), ...$this->storeGallery($request)] ?: null;
+
+        $seminar->save();
 
         return to_route('admin.seminars.index')->with('status', 'La session « '.$seminar->title.' » a été mise à jour.');
     }
 
     /**
-     * Les inscriptions déjà reçues sont conservées dans les demandes.
+     * Les inscriptions déjà reçues sont conservées dans les demandes ; les images envoyées sont supprimées.
      */
     public function destroy(Seminar $seminar): RedirectResponse
     {
         $seminar->delete();
+        array_map($this->deleteUploadedImage(...), [$seminar->image, ...($seminar->gallery ?? [])]);
 
         return to_route('admin.seminars.index')->with('status', 'La session « '.$seminar->title.' » a été supprimée.');
     }
@@ -68,9 +92,35 @@ class SeminarController extends Controller
     private function attributes(SeminarRequest $request): array
     {
         return [
-            ...$request->validated(),
+            ...Arr::except($request->validated(), ['image', 'remove_image', 'gallery', 'remove_gallery']),
             'sort_order' => (int) $request->validated('sort_order'),
             'translations' => Seminar::cleanTranslations($request->validated('translations')),
         ];
+    }
+
+    private function storeImage(?UploadedFile $file): ?string
+    {
+        return $file ? self::UPLOAD_PREFIX.$file->store('seminars', 'public') : null;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function storeGallery(SeminarRequest $request): array
+    {
+        return array_values(array_map(
+            fn (UploadedFile $file): string => (string) $this->storeImage($file),
+            (array) $request->file('gallery', []),
+        ));
+    }
+
+    /**
+     * Supprime une image envoyée depuis l'administration (les photos fournies avec le site restent intactes).
+     */
+    private function deleteUploadedImage(?string $image): void
+    {
+        if ($image !== null && str_starts_with($image, self::UPLOAD_PREFIX.'seminars/')) {
+            Storage::disk('public')->delete(substr($image, strlen(self::UPLOAD_PREFIX)));
+        }
     }
 }

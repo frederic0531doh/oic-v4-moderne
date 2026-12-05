@@ -7,6 +7,7 @@ return [
     'site_name' => 'Office Ivoirien des Chargeurs',
 
     'back_to_top' => 'Revenir en haut de la page',
+    'chatbot_too_many' => 'Vous avez posé beaucoup de questions en peu de temps. Patientez une minute avant de continuer.',
 
     'header' => [
         'online' => 'Plateformes en ligne 24h/7',

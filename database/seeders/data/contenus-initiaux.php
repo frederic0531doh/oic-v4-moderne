@@ -211,6 +211,8 @@ return [
             'place' => 'Abidjan',
             'title' => 'Techniques du commerce international pour les chargeurs',
             'audience' => 'Importateurs, exportateurs, transitaires',
+            'image' => 'images/oic/photos/port-abidjan.jpg',
+            'image_alt' => 'Port autonome d’Abidjan',
         ],
         [
             'id' => 'bsc-dut',
@@ -218,6 +220,8 @@ return [
             'place' => 'San Pedro',
             'title' => 'Maîtriser le BSC en ligne et le DUT',
             'audience' => 'Chargeurs, commissionnaires en douane',
+            'image' => 'images/oic/photos/dut-camion-conteneur.jpg',
+            'image_alt' => 'Camion transportant un conteneur',
         ],
         [
             'id' => 'sysanev',
@@ -225,6 +229,8 @@ return [
             'place' => 'Abidjan',
             'title' => 'Anticiper ses coûts d’importation avec SYSANEV',
             'audience' => 'Importateurs, banques',
+            'image' => 'images/oic/photos/sysanev-donnees.jpg',
+            'image_alt' => 'Données de la plateforme SYSANEV',
         ],
         [
             'id' => 'logistique-durable',
@@ -232,6 +238,8 @@ return [
             'place' => 'Bouaké',
             'title' => 'Logistique durable et responsabilité sociétale',
             'audience' => 'Acteurs de la chaîne logistique',
+            'image' => 'images/oic/photos/logistique-durable.jpg',
+            'image_alt' => 'Logistique durable',
         ],
     ],
 ];

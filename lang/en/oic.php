@@ -16,6 +16,7 @@ return array_replace_recursive(require __DIR__.'/../fr/oic.php', [
     'site_name' => 'Office Ivoirien des Chargeurs',
 
     'back_to_top' => 'Back to top',
+    'chatbot_too_many' => 'You have asked many questions in a short time. Please wait a minute before continuing.',
 
     'header' => [
         'press' => 'Press room',

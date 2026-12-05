@@ -10,6 +10,29 @@
 .svc-tab{border:0;cursor:pointer;padding:12px 24px;border-radius:999px;background:transparent;color:var(--bleu-nuit)}
 .svc-tab.on{background:var(--bleu);color:var(--on-inverse)}
 
-/* Séminaires : carte de session (renderVals() : « base » + bordure selon la sélection). */
-.sem-card{border:1px solid var(--border)}
-.sem-card.on{border:2px solid var(--bleu)}
+/* Séminaires : catalogue des formations (cartes), étapes d'inscription, fiche et page d'inscription. */
+.sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px}
+.sem-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.sem-card__img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bleu-brume)}
+.sem-card__body{flex:1 1 auto;display:flex;flex-direction:column;gap:14px;padding:22px}
+.sem-card:hover,.sem-card:focus-within{border-color:var(--bleu);box-shadow:var(--shadow-sm)}
+.sem-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.sem-steps li{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:var(--radius-lg);background:var(--surface-alt)}
+.sem-steps__num{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--bleu);color:var(--on-inverse);font-weight:700}
+.sem-layout{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.sem-main{flex:1 1 620px;min-width:0;display:flex;flex-direction:column;gap:36px}
+.sem-aside{flex:1 1 340px;min-width:0;position:sticky;top:96px;display:flex;flex-direction:column;gap:16px;padding:28px;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);background:var(--surface)}
+.sem-facts{margin:0;display:flex;flex-direction:column;gap:14px}
+.sem-facts div{display:flex;gap:12px;align-items:flex-start}
+.sem-facts dt{flex:none;color:var(--bleu)}
+.sem-facts dd{margin:0}
+.sem-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.sem-program{list-style:none;margin:0;padding:0;counter-reset:sem;display:flex;flex-direction:column;gap:12px}
+.sem-program li{counter-increment:sem;display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:var(--radius-md);background:var(--surface-alt)}
+.sem-program li::before{content:counter(sem,decimal-leading-zero);flex:none;color:var(--bleu);font-family:var(--font-condensed);font-size:22px;line-height:24px;font-weight:600}
+.sem-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.sem-gallery a{display:block;overflow:hidden;border-radius:var(--radius-md)}
+.sem-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.sem-gallery a:hover img,.sem-gallery a:focus-visible img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.sem-gallery img{transition:none}}
+@media (max-width:960px){.sem-aside{position:static}}

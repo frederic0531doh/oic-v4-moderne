@@ -78,7 +78,7 @@
                 <p class="small" style="margin: 0; color: var(--ink-muted);{{ $pageCards !== [] ? ' display: none;' : '' }}" x-show="dirty ? count === 0 : initial.length === 0">{{ $noResults }}</p>
 
                 @if ($lastPage > 1)
-                    <nav aria-label="Pagination" x-show="! dirty" style="display: flex; gap: 8px; justify-content: center;">
+                    <nav aria-label="Pagination" x-show="! dirty" class="nw-pager">
                         @for ($n = 1; $n <= $lastPage; $n++)
                             <a href="{{ $pageUrl($category, $n) }}" class="button nw-page" @if ($n === $page) aria-current="page" @endif>{{ $n }}</a>
                         @endfor

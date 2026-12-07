@@ -13,7 +13,9 @@
 .nw a.rs-filter{color:var(--bleu-nuit)}
 .nw a.rs-filter.on{color:var(--on-inverse)}
 
-/* Actualités : pagination (styles inline de la maquette ; la page courante est pleine). */
+/* Actualités : pagination (styles de la maquette ; la page courante est pleine).
+   Mise en ligne dans une classe et non en style inline : x-show (Alpine) retire « display » du style inline en affichant la barre. */
+.nw-pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .nw-page{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);text-decoration:none}
 .nw a.nw-page[aria-current="page"]{border:0;background:var(--bleu);color:var(--on-inverse)}
 .nw-page--next{width:auto;padding:0 16px;border-radius:999px}

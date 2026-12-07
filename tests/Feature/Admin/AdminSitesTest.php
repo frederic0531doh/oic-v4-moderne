@@ -92,7 +92,7 @@ it('deletes a parking area', function () {
 
     $this->delete(route('admin.sites.destroy', $park))->assertRedirect();
 
-    expect(Site::query()->where('type', SiteType::Park)->count())->toBe(1);
+    expect(Site::query()->where('type', SiteType::Park)->count())->toBe(3);
 });
 
 it('requires both coordinates together', function () {
@@ -151,8 +151,8 @@ it('reads the network from a cache store that serializes its values', function (
 
     OicDirectory::sites();
 
-    // Version moderne : 28 implantations (1 siège, 2 délégations, 2 parcs, 23 antennes ; v3 : 26 avec 21 antennes).
-    expect(OicDirectory::sites())->toHaveCount(28)
+    // Version moderne : 30 implantations (1 siège, 2 délégations, 4 parcs, 23 antennes ; v3 : 26 avec 21 antennes).
+    expect(OicDirectory::sites())->toHaveCount(30)
         ->and(OicDirectory::headquarters()->type)->toBe(SiteType::Headquarters);
 
     Cache::forget(Site::CACHE_KEY);

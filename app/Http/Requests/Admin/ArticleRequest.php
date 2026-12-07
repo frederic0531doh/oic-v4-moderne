@@ -50,6 +50,8 @@ class ArticleRequest extends FormRequest
             'remove_image' => ['boolean'],
             'image_alt' => ['nullable', 'string', 'max:255'],
             'image_caption' => ['nullable', 'string', 'max:255'],
+            'source_name' => ['nullable', 'string', 'max:255'],
+            'source_url' => ['nullable', 'url:http,https', 'max:500'],
             'is_featured' => ['boolean'],
             'home_position' => ['nullable', 'integer', 'between:1,'.Article::HOME_SLOTS],
             'is_published' => ['boolean'],

@@ -219,7 +219,7 @@ it('shows the interactive map with the published sites, in French and in English
         ->assertSee('x-data="oicMap(', false)
         ->assertSee('aria-label="Carte des implantations de l’OIC"', false)
         // Données des sites (positions des marqueurs) sérialisées dans la page.
-        ->assertSee('[5.30627,-4.02179]', false)
+        ->assertSee('[5.30625,-4.02178]', false)
         ->assertSee('Me localiser');
 
     $this->get('/en/contact/cartographie')

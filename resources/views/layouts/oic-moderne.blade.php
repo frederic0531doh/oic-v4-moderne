@@ -3,7 +3,8 @@
     - Le conteneur racine porte .th-moderne : active resources/css/oic/theme-moderne.css.
     - L'accueil (AccueilModerne.dc.html) a son propre menu flottant : la vue définit
       @section('hide_header', true) pour ne pas afficher l'en-tête commun.
-    - Variables attendues : $active (rubrique du menu), @section('title'), @section('description').
+    - Variables attendues : $active (rubrique du menu), @section('title'), @section('description'),
+      @section('canonical') facultative (URL canonique, par défaut l'adresse de la page).
 --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -33,7 +34,8 @@
     @endif
     {{-- Versions linguistiques de la page (comme la v3) : /… en français, /en/… en anglais. --}}
     @php($alternates = \App\Support\Localization::alternates())
-    <link rel="canonical" href="{{ $alternates[app()->getLocale()] ?? url()->current() }}">
+    {{-- Article repris d'un média : la vue définit @section('canonical') avec l'URL de la source. --}}
+    <link rel="canonical" href="@hasSection('canonical')@yield('canonical')@else{{ $alternates[app()->getLocale()] ?? url()->current() }}@endif">
     @foreach ($alternates as $alternateLocale => $alternateUrl)
         <link rel="alternate" hreflang="{{ $alternateLocale }}" href="{{ $alternateUrl }}">
     @endforeach

@@ -16,8 +16,9 @@ use Illuminate\Support\Str;
  * Le corps (« body ») est un texte simple : paragraphes séparés par une ligne vide,
  * « ## » en début de bloc pour un intertitre, « > » pour une citation. Aucun HTML n'est interprété.
  * Version anglaise facultative dans « translations » (HasTranslations), avec repli sur le français.
+ * Article repris d'un média : « source_name » et « source_url » (lien affiché et URL canonique de la page).
  */
-#[Fillable(['slug', 'category', 'date_label', 'title', 'headline', 'crumb', 'excerpt', 'home_excerpt', 'lead', 'body', 'reading_time', 'image', 'image_alt', 'image_caption', 'cta', 'related', 'is_featured', 'home_position', 'is_published', 'published_at', 'sort_order', 'translations'])]
+#[Fillable(['slug', 'category', 'date_label', 'title', 'headline', 'crumb', 'excerpt', 'home_excerpt', 'lead', 'body', 'reading_time', 'image', 'image_alt', 'image_caption', 'source_name', 'source_url', 'cta', 'related', 'is_featured', 'home_position', 'is_published', 'published_at', 'sort_order', 'translations'])]
 class Article extends Model
 {
     /** @use HasFactory<ArticleFactory> */
@@ -163,6 +164,7 @@ class Article extends Model
             'home_excerpt' => $this->translated('home_excerpt'),
             'image' => $this->image,
             'image_alt' => (string) $this->translated('image_alt'),
+            'source' => $this->source_url ? ['name' => $this->source_name ?: parse_url($this->source_url, PHP_URL_HOST), 'url' => $this->source_url] : null,
             'article' => [
                 'crumb' => $this->translated('crumb'),
                 'title' => $this->translated('headline'),

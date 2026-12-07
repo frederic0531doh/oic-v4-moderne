@@ -2,6 +2,7 @@
 
 use App\Models\Article;
 use App\Models\User;
+use Database\Seeders\ArticleSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -111,6 +112,58 @@ it('converts the article body between text and blocks', function () {
     $blocks = [['type' => 'p', 'text' => 'Texte.'], ['type' => 'h2', 'text' => 'Titre'], ['type' => 'quote', 'text' => '« Citation »']];
 
     expect(Article::blocksFromText(Article::textFromBlocks($blocks)))->toBe($blocks);
+});
+
+it('publishes the seeded AIP article with its source as canonical URL', function () {
+    $sourceUrl = 'https://www.aip.ci/cote-divoire-aip-le-sysanev-presente-aux-operateurs-economiques-de-san-pedro-pour-mieux-maitriser-les-couts-dimportation/';
+
+    $this->get(route('news.show', 'sysanev-presente-aux-operateurs-economiques-de-san-pedro'))
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="'.$sourceUrl.'">', false)
+        ->assertSee('images/oic/photos/sysanev-sensibilisation-san-pedro.jpg')
+        ->assertSeeInOrder(['Luc Kambou', 'Source :', 'Agence Ivoirienne de Presse (AIP)']);
+
+    $this->get(route('news.show', 'lancement-de-sysanev'))
+        ->assertSee('<link rel="canonical" href="'.route('news.show', 'lancement-de-sysanev').'">', false)
+        ->assertDontSee('Source :');
+});
+
+it('opens the home slider with the AIP article, in French and in English', function () {
+    $this->get(route('home'))
+        ->assertSeeInOrder([
+            'images/oic/photos/sysanev-sensibilisation-san-pedro.jpg',
+            'images/oic/photos/sysanev-donnees.jpg',
+            'Le SYSANEV présenté aux opérateurs économiques de San Pedro',
+            'href="'.route('news.show', 'sysanev-presente-aux-operateurs-economiques-de-san-pedro').'"',
+            'Anticipez et maîtrisez le coût de vos importations',
+        ], false)
+        ->assertSee('01</span> / 08', false);
+
+    $this->get('/en')->assertSee('SYSANEV presented to economic operators in San Pedro');
+});
+
+it('adds the later news items to a filled database only once', function () {
+    $slug = 'sysanev-presente-aux-operateurs-economiques-de-san-pedro';
+    Article::query()->where('slug', $slug)->delete();
+
+    (new ArticleSeeder)->seedAddedArticles();
+    (new ArticleSeeder)->seedAddedArticles();
+
+    expect(Article::query()->where('slug', $slug)->count())->toBe(1)
+        ->and(Article::query()->where('slug', 'lancement-de-sysanev')->count())->toBe(1);
+});
+
+it('saves the source of a news item taken from another media', function () {
+    $this->post(route('admin.articles.store'), articlePayload([
+        'source_name' => 'AIP',
+        'source_url' => 'https://www.aip.ci/un-article/',
+    ]))->assertRedirect();
+
+    expect(Article::query()->where('slug', 'atelier-sysanev-a-san-pedro')->sole()->only(['source_name', 'source_url']))
+        ->toBe(['source_name' => 'AIP', 'source_url' => 'https://www.aip.ci/un-article/']);
+
+    $this->post(route('admin.articles.store'), articlePayload(['title' => 'Autre', 'source_url' => 'javascript:alert(1)']))
+        ->assertSessionHasErrors('source_url');
 });
 
 /*

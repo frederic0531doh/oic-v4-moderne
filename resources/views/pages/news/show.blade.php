@@ -4,6 +4,7 @@
     Article lu en base par son slug (App\Support\OicNews, NewsController@show) ; 404 s'il est absent ou non publié.
     $content : contenu de la page article (Article::toPresentation()['article']). Sans corps fourni, l'emplacement
     entre crochets de la v3 reste visible.
+    Article repris d'un média ($article['source']) : lien « Source » sous le corps, et URL de la source en URL canonique.
     Partage : liens réels des réseaux (comme la v3) ; « Copier le lien » utilise le presse-papiers (Alpine).
 --}}
 @extends('layouts.oic-moderne')
@@ -24,6 +25,9 @@
 
 @section('title', $title)
 @section('description', $content['lead'] ?? $article['excerpt'])
+@if ($article['source'])
+    @section('canonical', $article['source']['url'])
+@endif
 
 @section('content')
 <div class="nw" style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
@@ -69,6 +73,10 @@
             @empty
                 <p class="body" style="margin: 0; color: var(--ink-muted);">{{ $bodyPlaceholder }}</p>
             @endforelse
+
+            @if ($article['source'])
+                <p class="caption" style="margin: 8px 0 0; color: var(--ink-muted);">{{ __('Source :') }} <a href="{{ $article['source']['url'] }}" target="_blank" rel="noopener" style="color: var(--bleu); text-decoration: underline;">{{ $article['source']['name'] }}</a></p>
+            @endif
 
             @if ($cta)
                 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 24px; border-radius: var(--radius-lg); background: var(--bleu-nuit); color: var(--on-inverse); align-items: center; justify-content: space-between;">

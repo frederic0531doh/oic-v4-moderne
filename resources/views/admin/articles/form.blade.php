@@ -112,6 +112,14 @@
                     <x-admin.field label="Texte alternatif" name="image_alt" :value="$article->image_alt" help="Décrit l’image pour les lecteurs d’écran." />
                     <x-admin.field label="Légende" name="image_caption" :value="$article->image_caption" />
                 </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header"><h2 class="card-title h6 mb-0">Source</h2></div>
+                <div class="card-body">
+                    <x-admin.field label="Média d’origine" name="source_name" :value="$article->source_name" help="Pour un article repris d’un autre média, ex. Agence Ivoirienne de Presse (AIP)." />
+                    <x-admin.field label="Adresse de l’article d’origine" name="source_url" type="url" :value="$article->source_url" help="Affichée sous l’article et utilisée comme URL canonique de la page." />
+                </div>
                 <div class="card-footer d-flex justify-content-between">
                     <a href="{{ route('admin.articles.index') }}" class="btn btn-outline-secondary">Annuler</a>
                     <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Enregistrer</button>

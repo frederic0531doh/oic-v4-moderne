@@ -17,11 +17,21 @@ return [
     // AccueilModerne.dc.html
     'home' => [
 
-        // Bandeau plein écran : 7 diapositives, une par offre de l'OIC (SYSANEV, DUT, BSC, Bourse de Fret,
+        // Bandeau plein écran : 8 diapositives. D'abord l'actualité SYSANEV à San Pedro (article repris de l'AIP,
+        // database/seeders/data/actualites-ajoutees.php), puis une par offre de l'OIC (SYSANEV, DUT, BSC, Bourse de Fret,
         // parcs de stationnement, services logistiques, séminaires de formation) ; textes repris du Portail Chargeurs
         // (« portal » ci-dessous) et de la page Séminaires & formations.
         // :delegations et :antennas restent disponibles dans « subtitle » (chiffres du réseau, HomeController).
         'slides' => [
+            [
+                'image' => 'images/oic/photos/sysanev-sensibilisation-san-pedro.jpg',
+                'eyebrow' => 'Actualité · San Pedro',
+                'title' => 'Le SYSANEV présenté aux opérateurs économiques de San Pedro',
+                'subtitle' => 'L’OIC a présenté sa plateforme d’anticipation des coûts et des risques d’importation aux acteurs privés et publics de San Pedro.',
+                'cta' => 'Lire l’article',
+                'route' => 'news.show',
+                'params' => ['slug' => 'sysanev-presente-aux-operateurs-economiques-de-san-pedro'],
+            ],
             [
                 'image' => 'images/oic/photos/sysanev-donnees.jpg',
                 'eyebrow' => 'Nouveau · SYSANEV',

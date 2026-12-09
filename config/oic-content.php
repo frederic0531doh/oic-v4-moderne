@@ -251,6 +251,16 @@ return [
 
     // Seminaires.dc.html
     'seminars' => [
+        // Vidéo de présentation du catalogue des formations 2026-2028, avant le catalogue (fichier dans public/,
+        // sans sous-titres pour l'instant).
+        'video' => [
+            'src' => 'videos/oic/catalogue-formations-2026-2028.mp4',
+            'title' => 'Le catalogue des formations de l’OIC 2026-2028 en vidéo',
+            'lead' => 'Découvrez en images les axes et les modules du catalogue des formations 2026-2028 de l’Office Ivoirien des Chargeurs, conçus pour renforcer les capacités des opérateurs économiques.',
+            'duration' => '6 min 22 s',
+            'poster' => null,
+            'captions' => null,
+        ],
         // Les formations (tableau « list ») sont en base, gérées dans l'administration › Séminaires : les 22 modules
         // du catalogue de l'OIC (database/seeders/data/modules-formation.php), regroupés par axe (Seminar::AXES).
         // « Inscriptions & renseignements » des fiches des modules (numéros au format à 10 chiffres en vigueur).

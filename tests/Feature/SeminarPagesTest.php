@@ -43,6 +43,12 @@ it('lists each training with links to its page and its registration page', funct
         ->assertDontSee('name="session_id"', false);
 });
 
+it('shows the 2026-2028 catalogue presentation video on the catalogue page', function () {
+    $this->get(route('services.seminars'))
+        ->assertOk()
+        ->assertSee(asset('videos/oic/catalogue-formations-2026-2028.mp4'), false);
+});
+
 it('shows the training page with its overview, objectives, programme and practical information', function () {
     detailedSeminar();
 

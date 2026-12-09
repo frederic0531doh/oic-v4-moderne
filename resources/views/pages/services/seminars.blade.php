@@ -5,6 +5,7 @@
     par axe ; contacts et supports dans config/oic-content.php (« seminars »), via ServiceController@seminars.
     Styles : resources/css/oic/pages/services.css. Pas de trans_choice : sans fr.json, il prendrait le texte anglais (fallback_locale). Un module sans date affiche son numéro à la place de la date.
     Chaque carte mène à la fiche de la formation (seminars.show) et à sa page d'inscription (seminars.registration).
+    Vidéo de présentation du catalogue 2026-2028 (x-oic.video, « seminars.video ») avant le catalogue.
     Sans formation, le message de la v3 « Aucune session n’est programmée pour le moment. » remplace la liste.
 --}}
 @extends('layouts.oic-moderne')
@@ -20,6 +21,16 @@
         :lead="__('L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.')"
         :image="asset('images/oic/photos/seminaire-formation.jpg')"
     />
+
+    <section style="padding: 64px 24px 0;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+            <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+                <x-oic.section-title :strong="__('Catalogue')" :light="__('2026-2028 en vidéo')" />
+                <p class="body" style="margin: 0;">{{ $video['lead'] }}</p>
+            </div>
+            <x-oic.video :src="$video['src']" :title="$video['title']" :duration="$video['duration']" :poster="$video['poster']" :captions="$video['captions']" style="flex: 2 1 560px; min-width: 0;" />
+        </div>
+    </section>
 
     <section style="padding: 64px 24px;">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">

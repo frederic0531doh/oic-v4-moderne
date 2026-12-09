@@ -76,6 +76,7 @@ class ServiceController extends Controller
             'active' => self::ACTIVE,
             'sessions' => $sessions->all(),
             'groups' => $groups,
+            'video' => config('oic-content.seminars.video'),
             'contact' => config('oic-content.seminars.contact'),
             'materials' => config('oic-content.seminars.materials'),
         ]);

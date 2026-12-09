@@ -197,12 +197,12 @@ it('seeds the English version of the initial news items and seminars', function 
 
     expect($article->translated('title', 'en'))->toBe('The OIC officially launches SYSANEV, a platform serving importers')
         ->and($article->translated('body', 'en'))->toContain('## Forecast, assess, simulate, optimise')
-        ->and(Seminar::query()->where('slug', 'bsc-dut')->sole()->translated('title', 'en'))->toBe('Mastering the online BSC and the DUT');
+        ->and(Seminar::query()->where('slug', 'zlecaf')->sole()->translated('title', 'en'))->toBe('AfCFTA');
 });
 
 it('shows the English seminar titles in /en', function () {
-    $this->get('/en/services/seminaires')->assertSee('Mastering the online BSC and the DUT');
-    $this->get('/services/seminaires')->assertDontSee('Mastering the online BSC and the DUT');
+    $this->get('/en/services/seminaires')->assertSee('AfCFTA');
+    $this->get('/services/seminaires')->assertDontSee('AfCFTA');
 });
 
 it('restores the French configuration after an English page', function () {

@@ -1,7 +1,9 @@
 {{--
     Séminaires & formations — catalogue. Source : docs/oic/maquette/Seminaires.dc.html, habillée par theme-moderne.css.
     Contenus : formations en base (Seminar::toPresentation()), publiées et à venir (administration › Séminaires),
-    supports dans config/oic-content.php (« seminars »), via ServiceController@seminars. Styles : resources/css/oic/pages/services.css.
+    regroupées par axe de formation (« groups » : Axe 01 à Axe 05, puis les sessions hors catalogue), avec une navigation
+    par axe ; contacts et supports dans config/oic-content.php (« seminars »), via ServiceController@seminars.
+    Styles : resources/css/oic/pages/services.css. Pas de trans_choice : sans fr.json, il prendrait le texte anglais (fallback_locale). Un module sans date affiche son numéro à la place de la date.
     Chaque carte mène à la fiche de la formation (seminars.show) et à sa page d'inscription (seminars.registration).
     Sans formation, le message de la v3 « Aucune session n’est programmée pour le moment. » remplace la liste.
 --}}
@@ -20,43 +22,83 @@
     />
 
     <section style="padding: 64px 24px;">
-        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
-            <x-oic.section-title :strong="__('Prochaines')" :light="__('sessions')">@if ($sessions !== []){{ __('Découvrez le programme de chaque formation, puis inscrivez-vous en ligne.') }}@endif</x-oic.section-title>
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+            <x-oic.section-title :strong="__('Catalogue')" :light="__('des formations')">@if ($sessions !== []){{ count($sessions) === 1 ? __('1 formation. Découvrez son programme, puis inscrivez-vous en ligne.') : __(':count formations. Découvrez le programme de chacune, puis inscrivez-vous en ligne.', ['count' => count($sessions)]) }}@endif</x-oic.section-title>
 
             @if ($sessions === [])
                 <p class="body" style="margin: 0; color: var(--ink-muted);">{{ __('Aucune session n’est programmée pour le moment.') }}</p>
             @else
-                <div class="sem-grid">
-                    @foreach ($sessions as $s)
-                        <article class="sem-card">
-                            <img class="sem-card__img" src="{{ $s['image'] }}" alt="" loading="lazy">
-                            <div class="sem-card__body">
-                            <div style="display: flex; gap: 16px; align-items: flex-start;">
-                                <div style="flex: none; width: 76px; text-align: center; padding: 8px 0; border-radius: var(--radius-md); background: var(--bleu-brume);">
-                                    <p class="caption" style="margin: 0; color: var(--bleu); text-transform: uppercase;">{{ $s['month'] }}</p>
-                                    <p class="stat" style="margin: 0; color: var(--bleu); font-family: var(--font-condensed); font-size: 32px; line-height: 36px;">{{ $s['day'] }}</p>
-                                </div>
-                                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
-                                    <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{ $s['kind'] }} · {{ $s['place'] }}</span>
-                                    <h3 class="h4" style="margin: 0; font-family: var(--font-display);"><a href="{{ $s['url'] }}" style="color: var(--bleu-nuit); text-decoration: none;">{{ $s['title'] }}</a></h3>
-                                </div>
-                            </div>
-                            @if ($s['summary'] !== '')
-                                <p class="small" style="margin: 0;">{{ $s['summary'] }}</p>
-                            @endif
-                            @if ($s['audience'] !== '')
-                                <p class="small" style="margin: 0; color: var(--ink-muted);"><strong>{{ __('Public visé') }} :</strong> {{ $s['audience'] }}</p>
-                            @endif
-                            <div style="margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px;">
-                                <a href="{{ $s['url'] }}" class="oic-btn oic-btn--secondary oic-btn--sm button">{{ __('Voir le programme') }}<span class="oic-sr"> : {{ $s['title'] }}</span></a>
-                                <a href="{{ $s['register_url'] }}" class="oic-btn oic-btn--primary oic-btn--sm button">{{ __('S’inscrire') }}<span class="oic-sr"> : {{ $s['title'] }}</span></a>
-                            </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                @if (count($groups) > 1)
+                    <nav class="sem-axes" aria-label="{{ __('Axes de formation') }}">
+                        <ul role="list">
+                            @foreach ($groups as $group)
+                                <li>
+                                    <a href="#{{ $group['id'] }}">
+                                        @if ($group['number'])<span class="sem-axes__num">{{ __('Axe :number', ['number' => $group['number']]) }}</span>@endif
+                                        <span>{{ $group['name'] }}</span>
+                                        <span class="sem-axes__count">{{ count($group['sessions']) }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </nav>
+                @endif
+
+                @foreach ($groups as $group)
+                    <section id="{{ $group['id'] }}" class="sem-axis" aria-labelledby="{{ $group['id'] }}-title">
+                        <header class="sem-axis__head">
+                            @if ($group['number'])<span class="sem-axis__num">{{ __('Axe :number', ['number' => $group['number']]) }}</span>@endif
+                            <h2 id="{{ $group['id'] }}-title" class="h3" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{ $group['name'] }}</h2>
+                            <span class="caption" style="color: var(--ink-muted);">{{ count($group['sessions']) === 1 ? __('1 module') : __(':count modules', ['count' => count($group['sessions'])]) }}</span>
+                        </header>
+                        <div class="sem-grid">
+                            @foreach ($group['sessions'] as $s)
+                                @php
+                                    // Module sans date : son numéro remplace la date ; le lieu (« À préciser ») est omis.
+                                    $showsModuleTag = ! $s['dated'] && $s['module'] !== null;
+                                    $eyebrow = collect([
+                                        $s['module'] !== null && ! $showsModuleTag ? __('Module :number', ['number' => $s['module']]) : $s['kind'],
+                                        $showsModuleTag ? null : $s['place'],
+                                        $s['duration'] ?: null,
+                                    ])->filter()->implode(' · ');
+                                @endphp
+                                <article class="sem-card">
+                                    <img class="sem-card__img" src="{{ $s['image'] }}" alt="" loading="lazy">
+                                    <div class="sem-card__body">
+                                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                                        <div class="sem-card__tag">
+                                            <p class="caption" style="margin: 0; text-transform: uppercase;">{{ $showsModuleTag ? __('Module') : $s['month'] }}</p>
+                                            <p class="sem-card__tag-num">{{ $showsModuleTag ? $s['module'] : $s['day'] }}</p>
+                                        </div>
+                                        <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+                                            <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{ $eyebrow }}</span>
+                                            <h3 class="h4" style="margin: 0; font-family: var(--font-display);"><a href="{{ $s['url'] }}" style="color: var(--bleu-nuit); text-decoration: none;">{{ $s['title'] }}</a></h3>
+                                        </div>
+                                    </div>
+                                    @if ($s['summary'] !== '')
+                                        <p class="small sem-card__summary" style="margin: 0;">{{ $s['summary'] }}</p>
+                                    @endif
+                                    @if ($s['audience'] !== '')
+                                        <p class="small" style="margin: 0; color: var(--ink-muted);"><strong>{{ __('Public visé') }} :</strong> {{ $s['audience'] }}</p>
+                                    @endif
+                                    <div style="margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px;">
+                                        <a href="{{ $s['url'] }}" class="oic-btn oic-btn--secondary oic-btn--sm button">{{ __('Voir le programme') }}<span class="oic-sr"> : {{ $s['title'] }}</span></a>
+                                        <a href="{{ $s['register_url'] }}" class="oic-btn oic-btn--primary oic-btn--sm button">{{ __('S’inscrire') }}<span class="oic-sr"> : {{ $s['title'] }}</span></a>
+                                    </div>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </section>
+                @endforeach
+
                 @if (collect($sessions)->contains('dated', false))
-                    <p class="caption" style="margin: 0; color: var(--ink-muted);">{{ __('[Calendrier et lieux à fournir par la DACCSL]') }}</p>
+                    <x-oic.notice tone="info" :title="__('Inscriptions & renseignements')">
+                        {{ __('Les dates, lieux et tarifs des sessions sont à préciser. Inscrivez-vous en ligne pour être informé de la programmation, ou contactez l’OIC') }} :
+                        @foreach ($contact['phones'] as $phone)
+                            <a href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}" style="white-space: nowrap;">{{ $phone }}</a>@if (! $loop->last) / @endif
+                        @endforeach
+                    </x-oic.notice>
                 @endif
             @endif
         </div>

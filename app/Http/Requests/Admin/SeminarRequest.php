@@ -33,6 +33,8 @@ class SeminarRequest extends FormRequest
     {
         return [
             'kind' => ['required', Rule::in(Seminar::KINDS)],
+            'module_number' => ['nullable', 'integer', 'min:1', 'max:999'],
+            'axis' => ['nullable', Rule::in(array_keys(Seminar::AXES))],
             'title' => ['required', 'string', 'max:200'],
             'place' => ['required', 'string', 'max:150'],
             'audience' => ['nullable', 'string', 'max:255'],

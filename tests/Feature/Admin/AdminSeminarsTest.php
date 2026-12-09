@@ -10,10 +10,10 @@ beforeEach(function () {
     $this->actingAs(User::factory()->create());
 });
 
-it('lists the seeded sessions', function () {
+it('lists the seeded training modules', function () {
     $this->get(route('admin.seminars.index'))
         ->assertOk()
-        ->assertSeeInOrder(['Techniques du commerce international pour les chargeurs', 'Maîtriser le BSC en ligne et le DUT', 'Logistique durable et responsabilité sociétale']);
+        ->assertSeeInOrder(['Tableau de bord et pilotage', 'Statut OEA', 'ZLECAf', 'Logistique durable']);
 });
 
 it('adds a dated session that appears on the public page', function () {
@@ -37,27 +37,27 @@ it('adds a dated session that appears on the public page', function () {
 });
 
 it('keeps the session identifier when the title changes', function () {
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
 
     $this->put(route('admin.seminars.update', $seminar), [
         'kind' => 'Atelier',
-        'title' => 'SYSANEV : anticiper ses coûts',
+        'title' => 'Statut OEA : réussir son agrément',
         'place' => 'Abidjan',
         'is_published' => '1',
     ])->assertRedirect(route('admin.seminars.index'));
 
-    expect($seminar->fresh())->slug->toBe('sysanev')->title->toBe('SYSANEV : anticiper ses coûts');
+    expect($seminar->fresh())->slug->toBe('statut-oea')->title->toBe('Statut OEA : réussir son agrément');
 });
 
 it('hides unpublished and past sessions from the page and the registration form', function () {
-    Seminar::query()->where('slug', 'bsc-dut')->update(['is_published' => false]);
-    Seminar::query()->where('slug', 'sysanev')->update(['starts_on' => today()->subDay()]);
+    Seminar::query()->where('slug', 'zlecaf')->update(['is_published' => false]);
+    Seminar::query()->where('slug', 'statut-oea')->update(['starts_on' => today()->subDay()]);
 
     $this->get(route('services.seminars'))
-        ->assertDontSee('Maîtriser le BSC en ligne et le DUT')
-        ->assertDontSee('Anticiper ses coûts d’importation avec SYSANEV');
+        ->assertDontSee('ZLECAf')
+        ->assertDontSee('Statut OEA');
 
-    $this->post(route('seminars.register'), ['session_id' => 'sysanev', 'nom' => 'Awa Koné', 'entreprise' => 'SARL', 'email' => 'awa@example.ci'])
+    $this->post(route('seminars.register'), ['session_id' => 'statut-oea', 'nom' => 'Awa Koné', 'entreprise' => 'SARL', 'email' => 'awa@example.ci'])
         ->assertSessionHasErrors('session_id');
 
     $this->get(route('admin.seminars.index'))->assertSee('Passée')->assertSee('Masquée');
@@ -72,32 +72,34 @@ it('shows a message when no session is scheduled', function () {
         ->assertDontSee('id="inscription"', false);
 });
 
-it('hides the calendar placeholder once every session is dated', function () {
+it('hides the scheduling notice once every session is dated', function () {
+    $this->get(route('services.seminars'))->assertSee('Inscriptions & renseignements');
+
     Seminar::query()->update(['starts_on' => today()->addMonth()]);
 
-    $this->get(route('services.seminars'))->assertDontSee('[Calendrier et lieux à fournir par la DACCSL]');
+    $this->get(route('services.seminars'))->assertDontSee('Inscriptions & renseignements');
 });
 
 it('records a registration and lists it under its session', function () {
     Mail::fake();
 
-    $this->post(route('seminars.register'), ['session_id' => 'bsc-dut', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'])
+    $this->post(route('seminars.register'), ['session_id' => 'zlecaf', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'])
         ->assertSessionHas('oic_form_sent');
 
-    expect(FormSubmission::query()->where('type', FormType::Seminar)->sole()->subject)->toBe('Maîtriser le BSC en ligne et le DUT');
+    expect(FormSubmission::query()->where('type', FormType::Seminar)->sole()->subject)->toBe('ZLECAf');
 
     $this->get(route('admin.seminars.index'))->assertSee('1 inscription');
 
-    $this->get(route('admin.submissions.index', ['session' => 'bsc-dut']))
-        ->assertSee('Inscriptions à la session « Maîtriser le BSC en ligne et le DUT »')
+    $this->get(route('admin.submissions.index', ['session' => 'zlecaf']))
+        ->assertSee('Inscriptions à la session « ZLECAf »')
         ->assertSee('Awa Koné');
 
-    $this->get(route('admin.submissions.index', ['session' => 'sysanev']))->assertDontSee('Awa Koné');
+    $this->get(route('admin.submissions.index', ['session' => 'statut-oea']))->assertDontSee('Awa Koné');
 });
 
 it('deletes a session and keeps its registrations', function () {
-    $submission = FormSubmission::factory()->create(['type' => FormType::Seminar, 'data' => ['session_id' => 'sysanev']]);
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $submission = FormSubmission::factory()->create(['type' => FormType::Seminar, 'data' => ['session_id' => 'statut-oea']]);
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
 
     $this->delete(route('admin.seminars.destroy', $seminar))->assertRedirect(route('admin.seminars.index'));
 
@@ -138,10 +140,10 @@ it('adds a dated session (admin)', function () {
 });
 
 it('flags unpublished and past sessions (admin)', function () {
-    Seminar::query()->where('slug', 'bsc-dut')->update(['is_published' => false]);
-    Seminar::query()->where('slug', 'sysanev')->update(['starts_on' => today()->subDay()]);
+    Seminar::query()->where('slug', 'zlecaf')->update(['is_published' => false]);
+    Seminar::query()->where('slug', 'statut-oea')->update(['starts_on' => today()->subDay()]);
 
-    expect(Seminar::query()->published()->upcoming()->pluck('slug')->all())->not->toContain('bsc-dut', 'sysanev');
+    expect(Seminar::query()->published()->upcoming()->pluck('slug')->all())->not->toContain('zlecaf', 'statut-oea');
 
     $this->get(route('admin.seminars.index'))->assertSee('Passée')->assertSee('Masquée');
 });
@@ -149,15 +151,15 @@ it('flags unpublished and past sessions (admin)', function () {
 it('lists the registrations under their session (admin)', function () {
     FormSubmission::factory()->ofType(FormType::Seminar)->create([
         'name' => 'Awa Koné',
-        'subject' => 'Maîtriser le BSC en ligne et le DUT',
-        'data' => ['session_id' => 'bsc-dut', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'],
+        'subject' => 'ZLECAf',
+        'data' => ['session_id' => 'zlecaf', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'],
     ]);
 
     $this->get(route('admin.seminars.index'))->assertSee('1 inscription');
 
-    $this->get(route('admin.submissions.index', ['session' => 'bsc-dut']))
-        ->assertSee('Inscriptions à la session « Maîtriser le BSC en ligne et le DUT »')
+    $this->get(route('admin.submissions.index', ['session' => 'zlecaf']))
+        ->assertSee('Inscriptions à la session « ZLECAf »')
         ->assertSee('Awa Koné');
 
-    $this->get(route('admin.submissions.index', ['session' => 'sysanev']))->assertDontSee('Awa Koné');
+    $this->get(route('admin.submissions.index', ['session' => 'statut-oea']))->assertDontSee('Awa Koné');
 });

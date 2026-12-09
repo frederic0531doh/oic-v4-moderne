@@ -22,7 +22,11 @@
                     <x-admin.field label="Intitulé" name="title" :value="$seminar->title" :required="true" help="Ex. : Techniques du commerce international pour les chargeurs" />
                     <div class="row">
                         <x-admin.field class="col-md-6" label="Type" name="kind" as="select" :options="array_combine(\App\Models\Seminar::KINDS, \App\Models\Seminar::KINDS)" :value="$seminar->kind" :required="true" />
-                        <x-admin.field class="col-md-6" label="Lieu" name="place" :value="$seminar->place" :required="true" help="Ex. : Abidjan" />
+                        <x-admin.field class="col-md-6" label="Lieu" name="place" :value="$seminar->place" :required="true" help="Ex. : Abidjan, ou « À préciser »" />
+                    </div>
+                    <div class="row">
+                        <x-admin.field class="col-md-6" label="Axe de formation" name="axis" as="select" :options="['' => 'Hors catalogue'] + \App\Models\Seminar::AXES" :value="$seminar->axis" help="Regroupe la formation sous son axe dans le catalogue." />
+                        <x-admin.field class="col-md-6" label="N° de module" name="module_number" type="number" min="1" :value="$seminar->module_number" help="Ex. : 9 pour « Module 09 »." />
                     </div>
                     <div class="row">
                         <x-admin.field class="col-md-3" label="Date de début" name="starts_on" type="date" :value="$seminar->starts_on?->format('Y-m-d')" help="Vide tant que la date n’est pas fixée." />
@@ -38,10 +42,10 @@
                 <div class="card-header"><h2 class="card-title h6 mb-0"><i class="bi bi-file-text me-1" aria-hidden="true"></i>Fiche de la formation (page publique)</h2></div>
                 <div class="card-body">
                     <p class="small text-body-secondary">Un champ laissé vide affiche « à fournir par la DACCSL » sur la fiche.</p>
-                    <x-admin.field label="Résumé" name="summary" as="textarea" :rows="2" :value="$seminar->summary" help="Une ou deux phrases, affichées sur la carte du catalogue et en tête de la fiche (300 caractères au plus)." />
-                    <x-admin.field label="Présentation" name="description" as="textarea" :rows="6" :value="$seminar->description" help="Séparez les paragraphes par une ligne vide." />
+                    <x-admin.field label="Résumé" name="summary" as="textarea" :rows="2" :value="$seminar->summary" help="Problématique ou résumé en une ou deux phrases, affiché sur la carte du catalogue et en tête de la fiche (300 caractères au plus)." />
+                    <x-admin.field label="Présentation" name="description" as="textarea" :rows="6" :value="$seminar->description" help="Séparez les paragraphes par une ligne vide. Le premier paragraphe (ex. : sous-titre du module) s’affiche en tête de la fiche." />
                     <x-admin.field label="Objectifs pédagogiques" name="objectives" as="textarea" :rows="5" :value="$seminar->objectives" help="Un objectif par ligne." />
-                    <x-admin.field label="Programme" name="program" as="textarea" :rows="6" :value="$seminar->program" help="Un module ou une séquence par ligne, dans l’ordre." />
+                    <x-admin.field label="Programme" name="program" as="textarea" :rows="6" :value="$seminar->program" help="Une séquence par ligne, dans l’ordre. Une ligne « Jour 1 — 6 heures » ouvre une journée." />
                 </div>
             </div>
 

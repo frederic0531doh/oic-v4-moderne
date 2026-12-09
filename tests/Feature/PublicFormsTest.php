@@ -108,13 +108,13 @@ it('offers the published sites for an appointment', function () {
 });
 
 it('records a seminar registration under a session of the database', function () {
-    $this->post(route('seminars.register'), ['session_id' => 'sysanev', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'])
+    $this->post(route('seminars.register'), ['session_id' => 'statut-oea', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'])
         ->assertSessionHas('oic_form_sent');
 
     $this->post(route('seminars.register'), ['session_id' => 'sysanev-abidjan', 'nom' => 'Awa Koné', 'entreprise' => 'SARL Koné', 'email' => 'awa@example.ci'])
         ->assertSessionHasErrors('session_id');
 
-    expect(FormSubmission::query()->where('type', FormType::Seminar)->sole()->subject)->toBe('Anticiper ses coûts d’importation avec SYSANEV');
+    expect(FormSubmission::query()->where('type', FormType::Seminar)->sole()->subject)->toBe('Statut OEA');
 });
 
 it('records an anonymous ethics report without identity nor acknowledgement', function () {

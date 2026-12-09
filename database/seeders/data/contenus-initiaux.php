@@ -2,11 +2,11 @@
 
 /*
 |--------------------------------------------------------------------------
-| Contenus initiaux de la base (seeders SiteSeeder, ArticleSeeder, SeminarSeeder)
+| Contenus initiaux de la base (seeders SiteSeeder et ArticleSeeder ; formations : modules-formation.php)
 |--------------------------------------------------------------------------
 |
 | Repris tels quels de la v3 (oic-v3/config/oic.php « contact » et « network »,
-| oic-v3/config/oic-content.php « home.news », « news.articles » et « seminars.sessions »).
+| oic-v3/config/oic-content.php « home.news », « news.articles »).
 | Seule différence : les 2 antennes non nommées par la v3 sont ajoutées entre crochets
 | (23 antennes, CLAUDE.md), comme dans config/oic-content.php « map.antennas ».
 | Ces contenus ne servent qu'au premier remplissage : ils se gèrent ensuite dans l'administration.
@@ -202,44 +202,6 @@ return [
             'excerpt' => '[Résumé à rédiger]',
             'image' => null,
             'image_alt' => '',
-        ],
-    ],
-    'seminars' => [
-        [
-            'id' => 'commerce-international',
-            'kind' => 'Séminaire',
-            'place' => 'Abidjan',
-            'title' => 'Techniques du commerce international pour les chargeurs',
-            'audience' => 'Importateurs, exportateurs, transitaires',
-            'image' => 'images/oic/photos/port-abidjan.jpg',
-            'image_alt' => 'Port autonome d’Abidjan',
-        ],
-        [
-            'id' => 'bsc-dut',
-            'kind' => 'Atelier',
-            'place' => 'San Pedro',
-            'title' => 'Maîtriser le BSC en ligne et le DUT',
-            'audience' => 'Chargeurs, commissionnaires en douane',
-            'image' => 'images/oic/photos/dut-camion-conteneur.jpg',
-            'image_alt' => 'Camion transportant un conteneur',
-        ],
-        [
-            'id' => 'sysanev',
-            'kind' => 'Atelier',
-            'place' => 'Abidjan',
-            'title' => 'Anticiper ses coûts d’importation avec SYSANEV',
-            'audience' => 'Importateurs, banques',
-            'image' => 'images/oic/photos/sysanev-donnees.jpg',
-            'image_alt' => 'Données de la plateforme SYSANEV',
-        ],
-        [
-            'id' => 'logistique-durable',
-            'kind' => 'Colloque',
-            'place' => 'Bouaké',
-            'title' => 'Logistique durable et responsabilité sociétale',
-            'audience' => 'Acteurs de la chaîne logistique',
-            'image' => 'images/oic/photos/logistique-durable.jpg',
-            'image_alt' => 'Logistique durable',
         ],
     ],
 ];

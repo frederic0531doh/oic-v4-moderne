@@ -4,6 +4,7 @@ use App\Enums\FormType;
 use App\Models\FormSubmission;
 use App\Models\Seminar;
 use App\Models\User;
+use Database\Seeders\SeminarSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -57,11 +58,53 @@ it('shows the training page with its overview, objectives, programme and practic
 });
 
 it('shows placeholders for the details not provided yet', function () {
-    $this->get(route('seminars.show', ['slug' => 'sysanev']))
+    $this->get(route('seminars.show', ['slug' => 'statut-oea']))
         ->assertOk()
-        ->assertSee('[Présentation de la formation à fournir par la DACCSL]')
         ->assertSee('[Programme détaillé à fournir par la DACCSL]')
-        ->assertSee('[Date à fournir par la DACCSL]');
+        ->assertSee('À préciser')
+        ->assertDontSee('[Présentation de la formation à fournir par la DACCSL]');
+});
+
+it('groups the training modules of the OIC by area in the catalogue', function () {
+    $this->get(route('services.seminars'))
+        ->assertOk()
+        ->assertSee('href="#axe-1"', false)
+        ->assertSeeInOrder([
+            'Management & qualité', 'Tableau de bord et pilotage', 'Management et leadership',
+            'Douane & commerce international', 'Statut OEA', 'Guichet unique et dématérialisation',
+            'Transport & ports', 'Santé, sécurité et sûreté portuaires',
+            'Assurance & risques', 'Gestion des risques logistiques',
+            'Performance & innovation', 'Logistique durable',
+        ])
+        ->assertSee('2 jours (12 heures)')
+        ->assertSee('+225 27 21 25 99 33')
+        ->assertSee('22 formations. Découvrez le programme de chacune, puis inscrivez-vous en ligne.')
+        ->assertSee('4 modules')
+        ->assertDontSee('courses')
+        ->assertDontSee('[Mois]');
+
+    $this->get('/en/services/seminaires')->assertSee('22 courses. Discover the programme of each one, then register online.');
+});
+
+it('shows the key question, the area and the programme of a module day by day', function () {
+    $this->get(route('seminars.show', ['slug' => 'tableau-de-bord-et-pilotage']))
+        ->assertOk()
+        ->assertSee('Module 01')
+        ->assertSee('Axe 01 · Management & qualité')
+        ->assertSee('Comment surveiller et améliorer la performance de l’entreprise via la gestion permanente des tableaux de bord.')
+        ->assertSeeInOrder(['Jour 1 — 6 heures', 'Approche conceptuelle du Tableau de bord et Pilotage', 'Représentation graphique des tableaux de bord', 'Jour 2 — 6 heures', 'Le pilotage des tableaux de bord'])
+        ->assertSee('2 jours (12 heures)');
+});
+
+it('replaces the v3 example sessions with the training modules in an existing database', function () {
+    $example = Seminar::factory()->create(['slug' => 'sysanev', 'title' => 'Anticiper ses coûts d’importation avec SYSANEV']);
+    Seminar::query()->where('slug', 'zlecaf')->delete();
+
+    (new SeminarSeeder)->seedTrainingModules(hideV3Examples: true);
+
+    expect($example->fresh()->is_published)->toBeFalse()
+        ->and(Seminar::query()->whereNotNull('module_number')->count())->toBe(22)
+        ->and(Seminar::query()->where('slug', 'zlecaf')->sole())->axis->toBe(2)->module_number->toBe(10);
 });
 
 it('shows the English version of the training page in /en', function () {
@@ -117,26 +160,30 @@ it('lists the upcoming training pages in the sitemap', function () {
 
 it('saves the training page details from the administration', function () {
     $this->actingAs(User::factory()->create());
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
 
     $this->put(route('admin.seminars.update', $seminar), [
         'kind' => 'Atelier',
         'title' => $seminar->title,
         'place' => 'Abidjan',
-        'summary' => 'Estimer ses coûts avant l’importation.',
-        'program' => "Présentation de SYSANEV\nSimulation",
+        'summary' => 'Réussir sa démarche d’agrément OEA.',
+        'axis' => '2',
+        'module_number' => '9',
+        'program' => "Présentation du statut OEA\nAutodiagnostic",
         'starts_on' => '2099-05-04',
         'ends_on' => '2099-05-05',
         'fee' => 'Gratuit',
-        'translations' => ['en' => ['program' => "SYSANEV overview\nSimulation"]],
+        'translations' => ['en' => ['program' => "AEO status overview\nSelf-assessment"]],
         'is_published' => '1',
     ])->assertRedirect(route('admin.seminars.index'));
 
     expect($seminar->fresh())
-        ->summary->toBe('Estimer ses coûts avant l’importation.')
+        ->summary->toBe('Réussir sa démarche d’agrément OEA.')
+        ->axis->toBe(2)
+        ->module_number->toBe(9)
         ->fee->toBe('Gratuit')
         ->ends_on->format('Y-m-d')->toBe('2099-05-05')
-        ->translations->toBe(['en' => ['program' => "SYSANEV overview\nSimulation"]]);
+        ->translations->toBe(['en' => ['program' => "AEO status overview\nSelf-assessment"]]);
 });
 
 it('refuses an end date before the start date', function () {
@@ -148,7 +195,7 @@ it('refuses an end date before the start date', function () {
 
 it('shows the image of each training in the catalogue and on its page, with a generic photo by default', function () {
     detailedSeminar(['image' => 'images/oic/photos/port-grue.jpg', 'gallery' => ['images/oic/photos/port-abidjan.jpg', 'images/oic/photos/train-camions.jpg']]);
-    Seminar::query()->where('slug', 'bsc-dut')->update(['image' => null]);
+    Seminar::query()->where('slug', 'zlecaf')->update(['image' => null]);
 
     $this->get(route('services.seminars'))
         ->assertSee(asset('images/oic/photos/port-grue.jpg'), false)
@@ -160,15 +207,15 @@ it('shows the image of each training in the catalogue and on its page, with a ge
         ->assertSeeInOrder([asset('images/oic/photos/port-abidjan.jpg'), asset('images/oic/photos/train-camions.jpg')], false)
         ->assertSee('Photo 2 de la formation « Incoterms en pratique »');
 
-    $this->get(route('seminars.show', ['slug' => 'sysanev']))
-        ->assertSee(asset('images/oic/photos/sysanev-donnees.jpg'), false)
+    $this->get(route('seminars.show', ['slug' => 'statut-oea']))
+        ->assertSee(asset('images/oic/photos/port-abidjan.jpg'), false)
         ->assertDontSee('sem-gallery', false);
 });
 
 it('uploads, replaces and removes the images of a training from the administration', function () {
     Storage::fake('public');
     $this->actingAs(User::factory()->create());
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
     $fields = ['kind' => 'Atelier', 'title' => $seminar->title, 'place' => 'Abidjan', 'is_published' => '1'];
 
     $this->put(route('admin.seminars.update', $seminar), [
@@ -206,19 +253,19 @@ it('uploads, replaces and removes the images of a training from the administrati
 it('keeps the photos of the site when an image is replaced', function () {
     Storage::fake('public');
     $this->actingAs(User::factory()->create());
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
 
     $this->put(route('admin.seminars.update', $seminar), ['kind' => 'Atelier', 'title' => $seminar->title, 'place' => 'Abidjan', 'remove_image' => '1'])
         ->assertSessionHasNoErrors();
 
     expect($seminar->fresh()->image)->toBeNull()
-        ->and(file_exists(public_path('images/oic/photos/sysanev-donnees.jpg')))->toBeTrue();
+        ->and(file_exists(public_path('images/oic/photos/port-abidjan.jpg')))->toBeTrue();
 });
 
 it('refuses non-image files and galleries over the limit', function () {
     Storage::fake('public');
     $this->actingAs(User::factory()->create());
-    $seminar = Seminar::query()->where('slug', 'sysanev')->sole();
+    $seminar = Seminar::query()->where('slug', 'statut-oea')->sole();
     $fields = ['kind' => 'Atelier', 'title' => $seminar->title, 'place' => 'Abidjan'];
 
     $this->put(route('admin.seminars.update', $seminar), [...$fields, 'image' => UploadedFile::fake()->create('programme.pdf', 100, 'application/pdf')])

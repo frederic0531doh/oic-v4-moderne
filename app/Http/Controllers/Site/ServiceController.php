@@ -53,15 +53,30 @@ class ServiceController extends Controller
 
     /**
      * Séminaires & formations (Seminaires.dc.html) : catalogue des formations publiées et à venir de la base
-     * (administration › Séminaires) ; chacune mène à sa fiche et à sa page d'inscription. Supports dans la config.
+     * (administration › Séminaires), regroupées par axe de formation (Seminar::AXES, puis les sessions hors catalogue) ;
+     * chacune mène à sa fiche et à sa page d'inscription. Contacts et supports dans la config.
      */
     public function seminars(): View
     {
+        $sessions = Seminar::query()->published()->upcoming()->ordered()->get()
+            ->map(fn (Seminar $seminar): array => $seminar->toPresentation());
+
+        $groups = $sessions->groupBy(fn (array $session): int => $session['axis'] ?? PHP_INT_MAX)
+            ->sortKeys()
+            ->map(fn ($items, int $axis): array => [
+                'id' => $axis === PHP_INT_MAX ? 'autres-sessions' : 'axe-'.$axis,
+                'number' => $axis === PHP_INT_MAX ? null : sprintf('%02d', $axis),
+                'name' => $axis === PHP_INT_MAX ? __('Autres sessions') : __(Seminar::AXES[$axis]),
+                'sessions' => $items->values()->all(),
+            ])
+            ->values()
+            ->all();
+
         return view('pages.services.seminars', [
             'active' => self::ACTIVE,
-            'sessions' => Seminar::query()->published()->upcoming()->ordered()->get()
-                ->map(fn (Seminar $seminar): array => $seminar->toPresentation())
-                ->all(),
+            'sessions' => $sessions->all(),
+            'groups' => $groups,
+            'contact' => config('oic-content.seminars.contact'),
             'materials' => config('oic-content.seminars.materials'),
         ]);
     }

@@ -251,8 +251,12 @@ return [
 
     // Seminaires.dc.html
     'seminars' => [
-        // Les sessions (tableau « list ») sont en base, gérées dans l'administration › Séminaires
-        // (Seminar::toPresentation(), identifiant = slug de la v3 : commerce-international, bsc-dut, sysanev, logistique-durable).
+        // Les formations (tableau « list ») sont en base, gérées dans l'administration › Séminaires : les 22 modules
+        // du catalogue de l'OIC (database/seeders/data/modules-formation.php), regroupés par axe (Seminar::AXES).
+        // « Inscriptions & renseignements » des fiches des modules (numéros au format à 10 chiffres en vigueur).
+        'contact' => [
+            'phones' => ['+225 27 21 25 99 33', '+225 27 21 25 27 21'],
+        ],
         'profiles' => ['Importateur', 'Exportateur', 'Transitaire', 'Commissionnaire en douane', 'Transporteur', 'Autre'],
         // « Supports à télécharger » : liens vers le Centre de documentation.
         'materials' => [

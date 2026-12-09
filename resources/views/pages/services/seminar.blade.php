@@ -2,8 +2,9 @@
     Fiche d'une formation (Services › Séminaires & formations › formation), d'après le catalogue Seminaires.dc.html.
     Contenu : Seminar::toDetail() via ServiceController@seminar (formation publiée, 404 sinon). Styles : services.css (.sem-*).
     Image de la formation dans le bandeau ; galerie « En images » si des photos ont été ajoutées.
-    Présentation, objectifs et programme se saisissent dans l'administration › Séminaires ; vides, ils affichent leur
-    emplacement entre crochets. Le bouton « S'inscrire » mène à la page d'inscription (seminars.registration) ;
+    Problématique (résumé), présentation, objectifs et programme se saisissent dans l'administration › Séminaires ;
+    objectifs et programme vides affichent leur emplacement entre crochets, la présentation vide est omise.
+    Le programme s'affiche par journée (« Jour 1 — 6 heures »), comme sur les fiches des modules de l'OIC. Le bouton « S'inscrire » mène à la page d'inscription (seminars.registration) ;
     une formation passée reste consultable, avec la mention « Inscriptions closes ».
 --}}
 @extends('layouts.oic-moderne')
@@ -16,7 +17,7 @@
     <x-oic.page-head
         :crumb="__('Séminaires & formations')"
         :title="$seminar['title']"
-        :lead="$seminar['summary'] !== '' ? $seminar['summary'] : null"
+        :lead="$seminar['description'][0] ?? null"
         :image="$seminar['image']"
     />
 
@@ -28,23 +29,38 @@
         <div class="sem-layout">
             <div class="sem-main">
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                    <x-oic.badge tone="info" :icon="false">{{ $seminar['kind'] }}</x-oic.badge>
+                    @if ($seminar['module'] !== null)
+                        <x-oic.badge tone="info" :icon="false">{{ __('Module :number', ['number' => $seminar['module']]) }}</x-oic.badge>
+                    @else
+                        <x-oic.badge tone="info" :icon="false">{{ $seminar['kind'] }}</x-oic.badge>
+                    @endif
+                    @if ($seminar['axis_label'] !== null)
+                        <x-oic.badge tone="neutre" :icon="false">{{ $seminar['axis_label'] }}</x-oic.badge>
+                    @endif
                     @if ($seminar['closed'])
                         <x-oic.badge tone="neutre" :icon="false">{{ __('Inscriptions closes') }}</x-oic.badge>
                     @endif
                 </div>
 
-                <div style="display: flex; flex-direction: column; gap: 16px;">
-                    <x-oic.section-title :strong="__('Présentation')" />
-                    @forelse ($seminar['description'] as $paragraph)
-                        <p class="body" style="margin: 0;">{{ $paragraph }}</p>
-                    @empty
-                        <p class="body" style="margin: 0; color: var(--ink-muted);">{{ __('[Présentation de la formation à fournir par la DACCSL]') }}</p>
-                    @endforelse
-                    @if ($seminar['audience'] !== '')
-                        <p class="body" style="margin: 0;"><strong style="color: var(--bleu-nuit);">{{ __('Public visé') }} :</strong> {{ $seminar['audience'] }}</p>
-                    @endif
-                </div>
+                @if ($seminar['summary'] !== '')
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <x-oic.section-title :strong="__('Problématique')" />
+                        <p class="body sem-problem">{{ $seminar['summary'] }}</p>
+                    </div>
+                @endif
+
+                @php($overview = array_slice($seminar['description'], 1))
+                @if ($overview !== [] || $seminar['audience'] !== '')
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <x-oic.section-title :strong="__('Présentation')" />
+                        @foreach ($overview as $paragraph)
+                            <p class="body" style="margin: 0;">{{ $paragraph }}</p>
+                        @endforeach
+                        @if ($seminar['audience'] !== '')
+                            <p class="body" style="margin: 0;"><strong style="color: var(--bleu-nuit);">{{ __('Public visé') }} :</strong> {{ $seminar['audience'] }}</p>
+                        @endif
+                    </div>
+                @endif
 
                 <div style="display: flex; flex-direction: column; gap: 16px;">
                     <x-oic.section-title :strong="__('Objectifs')" :light="__('pédagogiques')" />
@@ -61,10 +77,27 @@
 
                 <div style="display: flex; flex-direction: column; gap: 16px;">
                     <x-oic.section-title :strong="__('Programme')" />
-                    @if ($seminar['program'] !== [])
+                    @if (collect($seminar['program'])->contains(fn (array $day): bool => $day['day'] !== null))
+                        <div class="sem-days">
+                            @foreach ($seminar['program'] as $day)
+                                <section class="sem-day">
+                                    @if ($day['day'] !== null)
+                                        <h3 class="sem-day__title">{{ $day['day'] }}</h3>
+                                    @endif
+                                    <ol class="sem-program small">
+                                        @foreach ($day['items'] as $item)
+                                            <li>{{ $item }}</li>
+                                        @endforeach
+                                    </ol>
+                                </section>
+                            @endforeach
+                        </div>
+                    @elseif ($seminar['program'] !== [])
                         <ol class="sem-program body">
-                            @foreach ($seminar['program'] as $item)
-                                <li>{{ $item }}</li>
+                            @foreach ($seminar['program'] as $day)
+                                @foreach ($day['items'] as $item)
+                                    <li>{{ $item }}</li>
+                                @endforeach
                             @endforeach
                         </ol>
                     @else

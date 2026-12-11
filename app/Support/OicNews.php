@@ -67,6 +67,50 @@ class OicNews
     }
 
     /**
+     * Actualités publiées, au format des documents du chatbot (App\Support\OicDocumentSearch) :
+     * une section « ## » par article (version française), précédée de la liste des actualités.
+     * Le chatbot les lit ainsi à jour, sans fichier à maintenir quand une actualité change dans l'administration.
+     */
+    public static function chatbotDocument(): string
+    {
+        // Les articles encore à rédiger (titre « [À compléter] » de la maquette) ne sont pas repris.
+        $articles = Article::query()->published()->orderByDesc('published_at')->orderByDesc('id')->get()
+            ->reject(fn (Article $article): bool => str_starts_with(trim($article->title), '['))
+            ->values();
+
+        $updatedAt = $articles->max('updated_at');
+        $document = "---\n"
+            ."titre: Actualités publiées sur le site de l'Office Ivoirien des Chargeurs\n"
+            ."court: Actualités du site\n"
+            .'version: '.($updatedAt ? $updatedAt->format('d/m/Y') : now()->format('d/m/Y'))."\n"
+            ."classification: Non classifié\n"
+            ."remarque: Les articles repris d'un média (Agence Ivoirienne de Presse…) rapportent les propos des intervenants cités.\n"
+            ."---\n\n";
+
+        $document .= "## Actualités : liste des actualités et communiqués publiés, des plus récents aux plus anciens\n"
+            .'Source : '.route('news.index')."\n"
+            .$articles->map(fn (Article $article): string => sprintf(
+                '- %s (%s) : « %s » – %s',
+                $article->date_label,
+                $article->category,
+                $article->title,
+                $article->excerpt,
+            ))->implode("\n")."\n";
+
+        foreach ($articles as $article) {
+            // Un intertitre « ## » du corps couperait la section : il devient une ligne de texte.
+            $body = preg_replace('/^#+\s*/m', '', (string) $article->body);
+
+            $document .= "\n## ".$article->category.' – '.$article->date_label.' : '.($article->headline ?: $article->title)."\n"
+                .'Source : '.route('news.show', ['slug' => $article->slug])
+                .($article->source_name ? ' (article repris de : '.$article->source_name.')' : '')."\n"
+                .trim(implode("\n\n", array_filter([$article->lead ?: $article->excerpt, $body])))."\n";
+        }
+
+        return $document;
+    }
+
+    /**
      * Ajoute l'URL de l'article et l'URL de l'image (null sans photo).
      *
      * @param  array<string, mixed>  $article

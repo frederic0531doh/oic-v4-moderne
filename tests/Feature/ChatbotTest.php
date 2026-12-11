@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Article;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
@@ -84,6 +85,32 @@ it('streams the answer written from the public documents only', function () {
             && collect($request['messages'])->pluck('content')->slice(1)->values()->all() === [
                 'Bonjour', 'Bonjour, que puis-je faire pour vous ?', 'Comment obtenir le BSC ?',
             ];
+    });
+});
+
+it('answers from the published news of the site, read in the database', function () {
+    Http::fake(['ollama.test/*' => Http::response(ollamaStream('Le comité s’est réuni à Korhogo.'))]);
+
+    Article::factory()->create([
+        'slug' => 'assemblee-generale-a-korhogo',
+        'title' => 'Assemblée générale du comité des chargeurs à Korhogo',
+        'body' => "## Les difficultés des transporteurs\n\nLes tracasseries routières coûtent entre 150 000 et 200 000 FCFA par mois à chaque poids lourd.",
+        'source_name' => 'Agence Ivoirienne de Presse (AIP)',
+    ]);
+    Article::factory()->draft()->create(['title' => 'Brouillon sur Korhogo', 'body' => 'Tracasseries routières : chiffres non validés.']);
+    Article::factory()->create(['title' => '[Compte rendu à rédiger sur Korhogo]']);
+
+    $response = $this->postJson(route('chatbot.messages'), ['message' => 'Combien coûtent les tracasseries routières à Korhogo ?']);
+
+    expect($response->streamedContent())->toBe('Le comité s’est réuni à Korhogo.');
+
+    Http::assertSent(function (Request $request) {
+        $system = $request['messages'][0]['content'];
+
+        return str_contains($system, 'entre 150 000 et 200 000 FCFA par mois')
+            && str_contains($system, route('news.show', 'assemblee-generale-a-korhogo').' (article repris de : Agence Ivoirienne de Presse (AIP))')
+            && ! str_contains($system, 'chiffres non validés')
+            && ! str_contains($system, 'Compte rendu à rédiger');
     });
 });
 

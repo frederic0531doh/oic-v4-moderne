@@ -5,7 +5,8 @@ namespace App\Support;
 /**
  * Recherche documentaire du chatbot « Assistant virtuel » (reprise de l'Assistant OIC, oic-gpt).
  *
- * Lit les documents texte du dossier config('oic.chatbot.documents'), les découpe en extraits aux titres « ## »,
+ * Lit les documents texte du dossier config('oic.chatbot.documents'), plus les actualités publiées du site
+ * (lues en base, OicNews::chatbotDocument()), les découpe en extraits aux titres « ## »,
  * et retrouve les extraits les plus proches d'une question avec l'algorithme BM25 (mots-clés pondérés).
  * Aucune base vectorielle ni modèle d'embedding.
  *
@@ -81,14 +82,19 @@ class OicDocumentSearch
 
     private float $averageLength = 1.0;
 
-    public function __construct(private string $directory, private ?string $indexFile = null)
+    /**
+     * @param  array<string, string>  $documents  documents supplémentaires (nom => texte au format ci-dessus), lus avec ceux du dossier
+     */
+    public function __construct(private string $directory, private ?string $indexFile = null, private array $documents = [])
     {
         $this->load();
     }
 
     public static function fromConfig(): self
     {
-        return new self(config('oic.chatbot.documents'), config('oic.chatbot.index'));
+        return new self(config('oic.chatbot.documents'), config('oic.chatbot.index'), [
+            'actualites-du-site' => OicNews::chatbotDocument(),
+        ]);
     }
 
     /**
@@ -135,7 +141,17 @@ class OicDocumentSearch
     {
         $files = glob(rtrim($this->directory, '/\\').'/*.txt') ?: [];
         sort($files);
-        $fingerprint = md5(implode('|', array_map(fn (string $file): string => basename($file).filemtime($file).filesize($file), $files)));
+        $sources = [];
+        foreach ($files as $file) {
+            $sources[basename($file)] = (string) file_get_contents($file);
+        }
+        $sources = [...$sources, ...$this->documents];
+        // L'index est recalculé dès qu'un document ou une actualité change.
+        $fingerprint = md5(implode('|', array_map(
+            fn (string $name, string $text): string => $name.md5($text),
+            array_keys($sources),
+            $sources,
+        )));
 
         if ($this->indexFile && is_file($this->indexFile)) {
             $index = json_decode((string) file_get_contents($this->indexFile), true);
@@ -146,8 +162,8 @@ class OicDocumentSearch
             }
         }
 
-        foreach ($files as $file) {
-            array_push($this->excerpts, ...$this->split($file));
+        foreach ($sources as $name => $text) {
+            array_push($this->excerpts, ...$this->split((string) $name, $text));
         }
 
         $total = max(count($this->excerpts), 1);
@@ -177,11 +193,11 @@ class OicDocumentSearch
      *
      * @return array<int, array{source: string, short: string, version: string, classification: string, note: string, section: string, text: string, words: array<string, int>, length: int}>
      */
-    private function split(string $file): array
+    private function split(string $name, string $text): array
     {
-        $text = str_replace("\r", '', (string) file_get_contents($file));
+        $text = str_replace("\r", '', $text);
         // Sans en-tête, un document est considéré « Usage interne » (charte de l'OIC) : il n'est pas consulté.
-        $meta = ['titre' => basename($file), 'court' => '', 'version' => '', 'classification' => 'Usage interne', 'remarque' => ''];
+        $meta = ['titre' => $name, 'court' => '', 'version' => '', 'classification' => 'Usage interne', 'remarque' => ''];
 
         if (preg_match('/^---\n(.*?)\n---\n/s', $text, $header)) {
             foreach (explode("\n", $header[1]) as $line) {
@@ -209,7 +225,7 @@ class OicDocumentSearch
                     $this->words($short),
                 ));
                 $excerpts[] = [
-                    'source' => basename($file),
+                    'source' => $name,
                     'short' => $short,
                     'version' => $meta['version'],
                     'classification' => $meta['classification'],

@@ -119,7 +119,7 @@ return [
             ],
             'related' => [
                 'sysanev-et-bourse-de-fret',
-                'seminaire-formation-chargeurs-compte-rendu',
+                'comite-chargeurs-man-qualification-conducteurs-routiers',
                 'sysanev-presente-aux-operateurs-economiques-de-san-pedro',
             ],
         ],
@@ -181,7 +181,7 @@ return [
             ],
             'related' => [
                 'transporteurs-assemblee-generale-comite-chargeurs-korhogo',
-                'seminaire-formation-chargeurs-compte-rendu',
+                'sysanev-presente-aux-operateurs-economiques-de-san-pedro',
                 'sysanev-et-bourse-de-fret',
             ],
         ],

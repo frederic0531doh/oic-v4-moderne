@@ -182,22 +182,8 @@ Pour qui ? Importateurs, commissionnaires en douane, institutions publiques, ban
 Comment y accéder ? Créer son compte sur la plateforme SYSANEV, renseigner son opération d'importation, puis consulter l'analyse, la simulation de coût et l'évaluation des risques. Une vidéo (3 min 36 s) montre comment simuler le coût d'une importation.
 Questions fréquentes : SYSANEV remplace-t-il le simulateur de coûts ? Oui, il reprend la simulation du coût total d'une importation et y ajoute la prévision, l'évaluation des risques douaniers et l'optimisation. Mes données sont-elles protégées ? Oui, SYSANEV relève de la politique de sécurité de l'information (ISO 27001) et de protection des données personnelles (ISO 27701) de l'OIC. Les conditions d'accès et les tarifs ne sont pas encore publiés.
 
-## Actualité : lancement officiel de SYSANEV – communiqué du 20 mai 2026
-Source : https://oic.laravel.cloud/actualites/lancement-de-sysanev
-Le 19 mai 2026 à Abidjan, l'Office Ivoirien des Chargeurs a présenté son Système d'Analyse et d'Évaluation des Opérations d'Importation (SYSANEV), un outil moderne d'aide à la décision. Face à l'imprévisibilité des coûts d'importation, SYSANEV met à la disposition des chargeurs, et en premier lieu des importateurs, un espace d'intelligence économique pour piloter leur chaîne d'approvisionnement de façon efficace et rentable.
-La plateforme permet de prévoir les importations, d'évaluer les risques douaniers, de simuler le coût total d'une opération et d'optimiser les opérations commerciales. Elle vise une meilleure planification financière, une réduction du risque lié aux variations de coûts et une compétitivité accrue des importateurs.
-SYSANEV s'adresse aux importateurs, aux commissionnaires en douane, aux institutions publiques, aux banques et aux organes de régulation. Il remplace le simulateur de coûts et s'inscrit dans l'orientation du PSD 2025-2029 qui mise sur le digital pour mieux servir les chargeurs.
-
-## Actualités : liste des actualités et communiqués publiés
-Source : https://oic.laravel.cloud/actualites et https://oic.laravel.cloud/espace-presse
-Actualités annoncées sur le nouveau site (le contenu détaillé de la plupart des articles n'est pas encore publié) :
-- Octobre 2026 : hommage à M. Issoufou SIDIBÉ, Directeur Général de l'OIC ;
-- 23 mai 2026 : « Renforcer la transparence et l'efficacité des importations grâce aux outils technologiques » (les autorités misent sur le numérique pour fluidifier les opérations d'importation) ;
-- 20 mai 2026 : lancement officiel de SYSANEV ;
-- Mai 2026 : « SYSANEV et Bourse de Fret : des outils de digitalisation de l'importation et du transport » ;
-- 25 février 2026 : la Direction générale renouvelle son engagement pour une logistique moderne et durable (gouvernance, qualité de service, responsabilité sociétale et performance) ;
-- Fin 2024 : l'OIC adopte son Plan Stratégique de Développement 2025-2029 ;
-- Octobre 2024 : trois distinctions pour la performance et la gouvernance de l'OIC.
+## Espace presse : communiqués, dossier de presse et logos
+Source : https://oic.laravel.cloud/espace-presse
 Espace presse : communiqués de presse en PDF, dossier de presse (présentation de l'OIC, chiffres clés, services et PSD 2025-2029), logos officiels (à utiliser sans modification, largeur minimale de 60 px à l'écran) et galerie photos. Contact presse : Département Communication, Commercial et Marketing, +225 27 21 25 99 33.
 
 ## Services : séminaires et formations des chargeurs

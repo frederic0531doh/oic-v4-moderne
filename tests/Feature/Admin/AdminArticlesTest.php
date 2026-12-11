@@ -128,6 +128,35 @@ it('publishes the seeded AIP article with its source as canonical URL', function
         ->assertDontSee('Source :');
 });
 
+it('lists the AIP article on the Korhogo shippers committee with its source as canonical URL', function () {
+    $slug = 'transporteurs-assemblee-generale-comite-chargeurs-korhogo';
+    $sourceUrl = 'https://www.aip.ci/cote-divoire-aip-transport-routier-les-transporteurs-exposent-leurs-difficultes-a-lassemblee-generale-du-comite-des-chargeurs-a-korhogo/';
+
+    $this->get(route('news.index'))
+        ->assertOk()
+        ->assertSee(route('news.show', $slug));
+
+    $this->get(route('news.show', $slug))
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="'.$sourceUrl.'">', false)
+        ->assertSee('images/oic/photos/assemblee-generale-comite-chargeurs-korhogo.jpg')
+        ->assertSeeInOrder(['Karim Diarrassouba', 'Source :', 'Agence Ivoirienne de Presse (AIP)']);
+});
+
+it('lists the AIP article on the Man shippers committee with its source as canonical URL', function () {
+    $slug = 'comite-chargeurs-man-qualification-conducteurs-routiers';
+    $sourceUrl = 'https://www.aip.ci/cote-divoire-aip-le-comite-des-chargeurs-de-man-plaide-pour-une-meilleure-qualification-des-conducteurs-routiers/';
+
+    $this->get(route('news.index'))
+        ->assertOk()
+        ->assertSee(route('news.show', $slug));
+
+    $this->get(route('news.show', $slug))
+        ->assertOk()
+        ->assertSee('<link rel="canonical" href="'.$sourceUrl.'">', false)
+        ->assertSeeInOrder(['Djè Bi Irié Wilson', 'Source :', 'Agence Ivoirienne de Presse (AIP)']);
+});
+
 it('opens the home slider with the AIP article, in French and in English', function () {
     $this->get(route('home'))
         ->assertSeeInOrder([

@@ -38,6 +38,7 @@
                         $isExternal = $o['href'] !== '#';
                     @endphp
                     <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 14px; background: var(--surface);">
+                        <img class="portal-offer-image" src="{{ asset($o['image']) }}" alt="{{ $o['title'] }}" loading="lazy">
                         <div style="display: flex; gap: 16px; align-items: center;">
                             <span style="flex: none; width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--bleu-brume); color: var(--bleu); display: grid; place-items: center; font-family: var(--font-condensed); font-weight: 800; font-size: 20px;">{{ $o['sigle'] }}</span>
                             <div><h2 class="h3" style="margin: 0; color: var(--bleu); font-family: var(--font-display);">{{ $o['title'] }}</h2><p class="caption" style="margin: 2px 0 0; color: var(--ink-muted);">{{ $o['since'] }}</p></div>
@@ -62,6 +63,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px;">
                 @foreach ($field as $o)
                     <article style="padding: 28px; border-radius: var(--radius-lg); background: var(--surface-alt); display: flex; flex-direction: column; gap: 12px;">
+                        <img class="portal-offer-image" src="{{ asset($o['image']) }}" alt="{{ $o['title'] }}" loading="lazy">
                         <span class="eyebrow" style="color: var(--ink-muted); text-transform: uppercase;">{{ $o['kind'] }}</span>
                         <h2 class="h3" style="margin: 0; color: var(--bleu-nuit); font-family: var(--font-display);">{{ $o['title'] }}</h2>
                         <p class="small" style="margin: 0;">{{ $o['text'] }}</p>

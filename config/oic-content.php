@@ -140,8 +140,10 @@ return [
         // Onglet « Offres numériques » (tableau « digital ») ; « platform » = clé de config('oic.platforms').
         'digital' => [
             [
+                'id' => 'bsc',
                 'sigle' => 'BSC',
                 'title' => 'Bordereau de Suivi des Cargaisons',
+                'image' => 'images/oic/photos/port-grue.jpg',
                 'since' => 'Arrimé au GUCE depuis le 18 septembre 2020',
                 'text' => 'Outil électronique de traçabilité des marchandises en provenance et à destination de la Côte d’Ivoire, qui facilite et anticipe la procédure de dédouanement.',
                 'points' => ['Collecte de données pour les statistiques d’import et d’export', 'Fenêtre « Navire-équipage » : sûreté et sécurité des marchandises et du navire', 'Obtention en ligne, 24h/7'],
@@ -149,8 +151,10 @@ return [
                 'platform' => 'bsc',
             ],
             [
+                'id' => 'dut',
                 'sigle' => 'DUT',
                 'title' => 'Document Unique de Transport',
+                'image' => 'images/oic/photos/dut-camion-conteneur.jpg',
                 'since' => 'En vigueur depuis le 1er juin 2018',
                 'text' => 'Outil de suivi du trafic routier de marchandises, il remplace la lettre de voiture nationale, internationale et la feuille de route.',
                 'points' => ['Traçabilité du voyage et matérialisation du contrat', 'Sécurisation des relations entre transporteur et affréteur', 'Statistiques sur le trafic de marchandises et de camions'],
@@ -158,8 +162,10 @@ return [
                 'platform' => 'dut',
             ],
             [
+                'id' => 'bourse-fret',
                 'sigle' => 'FRET',
                 'title' => 'Bourse de Fret électronique',
+                'image' => 'images/oic/photos/convoi-savane.jpg',
                 'since' => 'Projet de l’OIC',
                 'text' => 'Plateforme de mise en relation des chargeurs et des transporteurs routiers pour une gestion rationnelle du fret.',
                 'points' => ['Offres de fret et capacités de transport', 'Mise en relation chargeurs et transporteurs', '[Fonctionnalités détaillées à confirmer]'],
@@ -167,8 +173,10 @@ return [
                 'platform' => 'bourse_fret',
             ],
             [
+                'id' => 'geolocalisation',
                 'sigle' => 'GEO',
                 'title' => 'Géolocalisation des convois',
+                'image' => 'images/oic/photos/autoroute-camions.jpg',
                 'since' => 'Suivi du transport routier',
                 'text' => 'Suivi en temps réel des camions de transport de marchandises sur le territoire ivoirien.',
                 'points' => ['Position de l’ensemble des camions du convoi', 'Historique des déplacements et points d’intérêt', 'Zones de geofencing et corridors'],
@@ -179,11 +187,11 @@ return [
 
         // Onglet « Offres de terrain » (tableau « field »).
         'field' => [
-            ['kind' => 'Infrastructure', 'title' => 'Parcs de stationnement des camions', 'text' => 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.', 'points' => ['Formalités avant le départ des camions', 'Espaces de repos pour les chauffeurs', 'Gardiennage 24h/24'], 'cta' => 'Voir sur la carte', 'route' => 'contact.map'],
-            ['kind' => 'Infrastructure', 'title' => 'Entrepôt réel sous douane', 'text' => 'Infrastructure d’appui au commerce pour les opérateurs économiques à l’import.', 'points' => ['Dédouanement fractionné des marchandises', 'Stockage de longue durée', 'Tarifs préférentiels'], 'cta' => 'Demander une réservation', 'route' => 'contact.index'],
-            ['kind' => 'Service', 'title' => 'Transit', 'text' => 'Facilite et sécurise le transfert et la mise en entrepôt des marchandises à l’import, conformément au régime douanier IM 7 (ex D11).', 'points' => ['Transfert sécurisé', 'Mise en entrepôt conforme'], 'cta' => 'Nous contacter', 'route' => 'contact.index'],
-            ['kind' => 'Service', 'title' => 'Escorte', 'text' => 'Suivi physique des véhicules de transport de marchandises, du départ à l’arrivée, avec la participation des forces de défense et de sécurité.', 'points' => ['Sur tout le territoire ivoirien', 'Couplée à la géolocalisation'], 'cta' => 'Demander une escorte', 'route' => 'contact.index'],
-            ['kind' => 'Adhésion', 'title' => 'Carte du chargeur', 'text' => 'Service d’adhésion qui identifie le chargeur auprès de l’OIC et facilite l’accès à ses services.', 'points' => ['[Modalités d’adhésion à confirmer]', 'Accès facilité aux offres'], 'cta' => 'Prendre rendez-vous', 'route' => 'contact.appointment'],
+            ['id' => 'parcs-stationnement', 'kind' => 'Infrastructure', 'title' => 'Parcs de stationnement des camions', 'image' => 'images/oic/photos/parc-stationnement-camions.jpg', 'text' => 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.', 'points' => ['Formalités avant le départ des camions', 'Espaces de repos pour les chauffeurs', 'Gardiennage 24h/24'], 'cta' => 'Voir sur la carte', 'route' => 'contact.map'],
+            ['id' => 'entrepot-sous-douane', 'kind' => 'Infrastructure', 'title' => 'Entrepôt réel sous douane', 'image' => 'images/oic/photos/port-abidjan.jpg', 'text' => 'Infrastructure d’appui au commerce pour les opérateurs économiques à l’import.', 'points' => ['Dédouanement fractionné des marchandises', 'Stockage de longue durée', 'Tarifs préférentiels'], 'cta' => 'Demander une réservation', 'route' => 'contact.index'],
+            ['id' => 'transit', 'kind' => 'Service', 'title' => 'Transit', 'image' => 'images/oic/photos/abidjan-multimodal.jpg', 'text' => 'Facilite et sécurise le transfert et la mise en entrepôt des marchandises à l’import, conformément au régime douanier IM 7 (ex D11).', 'points' => ['Transfert sécurisé', 'Mise en entrepôt conforme'], 'cta' => 'Nous contacter', 'route' => 'contact.index'],
+            ['id' => 'escorte', 'kind' => 'Service', 'title' => 'Escorte', 'image' => 'images/oic/photos/convoi-savane.jpg', 'text' => 'Suivi physique des véhicules de transport de marchandises, du départ à l’arrivée, avec la participation des forces de défense et de sécurité.', 'points' => ['Sur tout le territoire ivoirien', 'Couplée à la géolocalisation'], 'cta' => 'Demander une escorte', 'route' => 'contact.index'],
+            ['id' => 'carte-chargeur', 'kind' => 'Adhésion', 'title' => 'Carte du chargeur', 'image' => 'images/oic/photos/logistique-durable.jpg', 'text' => 'Service d’adhésion qui identifie le chargeur auprès de l’OIC et facilite l’accès à ses services.', 'points' => ['[Modalités d’adhésion à confirmer]', 'Accès facilité aux offres'], 'cta' => 'Prendre rendez-vous', 'route' => 'contact.appointment'],
         ],
 
         // « Procédures et formulaires » (tableau « forms ») : liens vers le Centre de documentation.

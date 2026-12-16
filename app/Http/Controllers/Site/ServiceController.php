@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\PortalServiceContent;
 use App\Models\Seminar;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -15,7 +16,7 @@ class ServiceController extends Controller
     /** Portail Chargeurs (PortailChargeurs.dc.html). */
     public function portal(): View
     {
-        $content = config('oic-content.portal');
+        $content = PortalServiceContent::content();
 
         $digital = collect($content['digital'])->map(fn (array $offer) => [
             ...$offer,

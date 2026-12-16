@@ -9,6 +9,7 @@
 /* Onglets en pastille (renderVals() : styles « on » / « off ») — Portail Chargeurs et Ticketing. */
 .svc-tab{border:0;cursor:pointer;padding:12px 24px;border-radius:999px;background:transparent;color:var(--bleu-nuit)}
 .svc-tab.on{background:var(--bleu);color:var(--on-inverse)}
+.portal-offer-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);background:var(--bleu-brume)}
 
 /* Séminaires : catalogue des formations (cartes), étapes d'inscription, fiche et page d'inscription. */
 .sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px}

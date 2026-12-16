@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PasswordController;
+use App\Http\Controllers\Admin\PortalServiceController;
 use App\Http\Controllers\Admin\SeminarController;
 use App\Http\Controllers\Admin\SiteController;
 use App\Http\Controllers\Admin\SubmissionController;
@@ -38,6 +39,9 @@ Route::prefix('admin')->name('admin.')->middleware('locale.default:fr')->group(f
         Route::resource('implantations', SiteController::class)->except('show')->parameters(['implantations' => 'site'])->names('sites');
         Route::resource('actualites', ArticleController::class)->except('show')->parameters(['actualites' => 'article'])->names('articles');
         Route::resource('seminaires', SeminarController::class)->except('show')->parameters(['seminaires' => 'seminar'])->names('seminars');
+
+        Route::get('portail-chargeurs', [PortalServiceController::class, 'edit'])->name('portal-services.edit');
+        Route::put('portail-chargeurs', [PortalServiceController::class, 'update'])->name('portal-services.update');
 
         Route::get('demandes', [SubmissionController::class, 'index'])->name('submissions.index');
         Route::get('demandes/{submission:reference}', [SubmissionController::class, 'show'])->name('submissions.show');

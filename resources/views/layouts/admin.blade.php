@@ -96,6 +96,11 @@
                             <i class="nav-icon bi bi-mortarboard"></i><p>Séminaires</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.portal-services.edit') }}" @class(['nav-link', 'active' => request()->routeIs('admin.portal-services.*')])>
+                            <i class="nav-icon bi bi-box-seam"></i><p>Portail Chargeurs</p>
+                        </a>
+                    </li>
                     <li @class(['nav-item', 'menu-open' => request()->routeIs('admin.sites.*')])>
                         <a href="#" @class(['nav-link', 'active' => request()->routeIs('admin.sites.*')])>
                             <i class="nav-icon bi bi-geo-alt"></i><p>Implantations<i class="nav-arrow bi bi-chevron-right"></i></p>

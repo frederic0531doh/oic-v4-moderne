@@ -11,6 +11,17 @@
     @csrf
     @method('PUT')
 
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+            <p class="mb-1">Les modifications ne sont pas enregistrées. Corrigez les erreurs suivantes :</p>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     @foreach (['digital' => ['title' => 'Offres numériques', 'offers' => $digital], 'field' => ['title' => 'Offres de terrain', 'offers' => $field]] as $type => $section)
         <h2 class="h4 mt-4 mb-3">{{ $section['title'] }}</h2>
         @foreach ($section['offers'] as $offer)
@@ -36,7 +47,7 @@
                         </div>
                         <div class="col-lg-4">
                             <img src="{{ asset($offer['image']) }}" alt="" class="img-fluid rounded mb-2" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
-                            <x-admin.field label="Remplacer l’image" name="{{ $type }}[{{ $offer['id'] }}][image]" type="file" accept="image/jpeg,image/png,image/webp" help="JPG, PNG ou WebP, 4 Mo maximum. Laissez vide pour garder l’image actuelle." />
+                            <x-admin.field label="Remplacer l’image" name="{{ $type }}[{{ $offer['id'] }}][image]" type="file" accept="image/jpeg,image/png,image/webp" help="JPG, PNG ou WebP, 2 Mo maximum. Laissez vide pour garder l’image actuelle." />
                         </div>
                     </div>
                 </div>

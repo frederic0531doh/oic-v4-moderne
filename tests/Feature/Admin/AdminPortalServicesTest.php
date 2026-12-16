@@ -83,6 +83,16 @@ it('validates required service content and keeps the configured portal unchanged
     expect(PortalServiceContent::query()->find(1))->toBeNull();
 });
 
+it('rejects portal images larger than the server upload limit', function () {
+    $payload = portalServiceAdminPayload();
+    $payload['digital']['bsc']['image'] = UploadedFile::fake()->image('bsc.jpg')->size(2049);
+
+    $this->put(route('admin.portal-services.update'), $payload)
+        ->assertSessionHasErrors('digital.bsc.image');
+
+    expect(PortalServiceContent::query()->find(1))->toBeNull();
+});
+
 it('requires authentication to manage portal services', function () {
     auth()->logout();
 

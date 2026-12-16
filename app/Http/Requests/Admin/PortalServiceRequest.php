@@ -31,7 +31,7 @@ class PortalServiceRequest extends FormRequest
                 $rules[$prefix.'.text'] = ['required', 'string', 'max:3000'];
                 $rules[$prefix.'.points_text'] = ['required', 'string', 'max:2000'];
                 $rules[$prefix.'.cta'] = ['required', 'string', 'max:120'];
-                $rules[$prefix.'.image'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'];
+                $rules[$prefix.'.image'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
 
                 if ($type === 'digital') {
                     $keys[] = 'since';

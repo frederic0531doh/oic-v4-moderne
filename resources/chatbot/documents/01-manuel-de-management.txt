@@ -808,189 +808,92 @@ budgétaire…), informatique interne (office, cloud, badge...), applications
 opérationnelles (DUT, BSC, gestion entrepôt, gestion des pénalités, escorte...), parc
 automobile (voiture de fonction, véhicule de service) ...
 
-Pour la maîtrise des activités sensibles, d’autres dispositions utiles sont mises en place.
-Pour cela, l’OIC a commencé par cartographier les activités par processus [fiche
-processus], à les structurer par macro-activités, puis à caractériser les activités
-significatives sous forme d’une description, d’une date, d’éléments d’entrée et de sortie
-significatifs. Pour chaque activité, les dispositions de maîtrise sont rappelées [documents
-de maîtrise].
+Pour la maîtrise des activités sensibles, d’autres dispositions utiles sont mises en place. Pour cela, l’OIC a commencé par cartographier les activités par processus [fiche processus], à les structurer par macro-activités, puis à caractériser les activités significatives sous forme d’une description, d’une date, d’éléments d’entrée et de sortie significatifs. Pour chaque activité, les dispositions de maîtrise sont rappelées [documents de maîtrise].
 
-Notre système de management s’appuie fortement sur le système d’information pour
-son déploiement. Ainsi, tout agent de l’OIC dispose dans le [Cloud Maîtrise], de tous les
-documents de maîtrise relatifs aux différents processus (voir ci-après une capture de
-l’arborescence des dispositions de maîtrise dans ledit cloud et un exemple de contenu
-d’un processus). Seule la version numérique fait foi.
+Notre système de management s’appuie fortement sur le système d’information pour son déploiement. Ainsi, tout agent de l’OIC dispose dans le [Cloud Maîtrise], de tous les documents de maîtrise relatifs aux différents processus (voir ci-après une capture de l’arborescence des dispositions de maîtrise dans ledit cloud et un exemple de contenu d’un processus). Seule la version numérique fait foi.
 
-La gestion des dispositions de maîtrise est sous l’autorité du responsable du département
-Pilotage Stratégique et Management de la Performance (qui s’assure par tous moyens
-qu’il juge utiles de leurs revues et validation). Les modalités d’accès/diffusion sont
-administrées par une gestion des droits d'accès en modification, lecture, écriture
-(validée en revue de management). Les documents sont identifiés par un nom et une
-date de version. Seule la dernière version est accessible dans le [Cloud Maîtrise]. Les
-versions antérieures sont archivées par le responsable du département Pilotage
-Stratégique et Management de la Performance.
+La gestion des dispositions de maîtrise est sous l’autorité du responsable du département Pilotage Stratégique et Management de la Performance (qui s’assure par tous moyens qu’il juge utiles de leurs revues et validation). Les modalités d’accès/diffusion sont administrées par une gestion des droits d'accès en modification, lecture, écriture (validée en revue de management). Les documents sont identifiés par un nom et une date de version. Seule la dernière version est accessible dans le [Cloud Maîtrise]. Les versions antérieures sont archivées par le responsable du département Pilotage Stratégique et Management de la Performance.
 
 Figure 2: Présentation du Cloud « DOCUMENTS de MAITRISE »
 
-Ce qui est couramment appelé "manuel de procédures" est donc représenté à l’OIC
-par [fiche processus] pour déterminer les activités souhaitées, identifier les [documents
-de maîtrise] utiles et y accéder en mode synchrone sur le [Cloud Maîtrise] accessible
-de tout bureau de l’OIC. Le manuel de procédures de l’OIC est documenté, validé par
-le conseil d’administration et mis à disposition de l’ensemble du personnel OIC dans le
-[Cloud Maîtrise].
+Ce qui est couramment appelé "manuel de procédures" est donc représenté à l’OIC par [fiche processus] pour déterminer les activités souhaitées, identifier les [documents de maîtrise] utiles et y accéder en mode synchrone sur le [Cloud Maîtrise] accessible de tout bureau de l’OIC. Le manuel de procédures de l’OIC est documenté, validé par le conseil d’administration et mis à disposition de l’ensemble du personnel OIC dans le [Cloud Maîtrise].
 
 ## 11.2 GESTION DES ENREGISTREMENTS ET CONNAISSANCES
+
 11.2. GESTION DES ENREGISTREMENTS ET CONNAISSANCES
-Les activités générant des preuves et traces (comptes rendus de réunions, rapports
-d’études, fiche de présence, formulaire, support de formation…) sont appelées
-enregistrements. Ils sont importants car ils démontrent le fonctionnement pertinent des
-activités. Ils sont sous la conduite des Correspondants Système de Management au sein
-des différentes directions et départements en cohérence avec les obligations légales,
-réglementaires et normatives.
 
-Les documents d’origine extérieure sont gérés par l’entité appropriée (projet, direction,
-offre…) comme tout autre document par le responsable concerné.
+Les activités générant des preuves et traces (comptes rendus de réunions, rapports d’études, fiche de présence, formulaire, support de formation…) sont appelées enregistrements. Ils sont importants car ils démontrent le fonctionnement pertinent des activités. Ils sont sous la conduite des Correspondants Système de Management au sein des différentes directions et départements en cohérence avec les obligations légales, réglementaires et normatives.
 
-Documents « papier » : Stockés dans les bureaux de chaque responsable puis acheminés
-aux archives au bout d’un (01) an, sauf besoin particulier et archivage légal.
+Les documents d’origine extérieure sont gérés par l’entité appropriée (projet, direction, offre…) comme tout autre document par le responsable concerné.
 
-Documents dématérialisés : Stockés dans le cloud dans un répertoire dédié à chaque
-processus sous la responsabilité du pilote de processus, chaque direction sous la
-responsabilité du directeur (destruction, archivage…), et tous cela chapeauté par le
-responsable du département Pilotage Stratégique et Management de la Performance.
+Documents « papier » : Stockés dans les bureaux de chaque responsable puis acheminés aux archives au bout d’un (01) an, sauf besoin particulier et archivage légal.
+
+Documents dématérialisés : Stockés dans le cloud dans un répertoire dédié à chaque processus sous la responsabilité du pilote de processus, chaque direction sous la responsabilité du directeur (destruction, archivage…), et tous cela chapeauté par le responsable du département Pilotage Stratégique et Management de la Performance.
 
 Figure 3: Exemple de répertoire d'enregistrement « Processus PERFORMANCE »
 
-Concernant le partage des connaissances en lien avec le fonctionnement de l’activité,
-il est sous la responsabilité de chaque expert de l’OIC. Les connaissances regroupent les
-informations pertinentes :
+Concernant le partage des connaissances en lien avec le fonctionnement de l’activité, il est sous la responsabilité de chaque expert de l’OIC. Les connaissances regroupent les informations pertinentes :
 
-• À conserver (support de formation, rapport technique, articles, livrables de projets,
-revues de presse...). Ceux-ci sont dématérialisés et conservés sur le Cloud « Partage
-des connaissances ».
-• À partager via des réseaux de correspondant (sécurité de l’information,
-communauté des chargeurs, managers de projets, correspondants budgétaires,
-correspondant continuité…). Ils sont animés par les responsables ad’hoc.
+• À conserver (support de formation, rapport technique, articles, livrables de projets, revues de presse...). Ceux-ci sont dématérialisés et conservés sur le Cloud « Partage des connaissances ».
+• À partager via des réseaux de correspondant (sécurité de l’information, communauté des chargeurs, managers de projets, correspondants budgétaires, correspondant continuité…). Ils sont animés par les responsables ad’hoc.
 
 ## 11.3 MAÎTRISE DU SYSTÈME D’INFORMATION
+
 11.3. MAÎTRISE DU SYSTÈME D’INFORMATION
-Le Système d’Information joue un rôle important dans la production des services de l’OIC
-(applications BSC, DUT, SYGESTRAN…). Il est encadré par un [schéma directeur]
-contenant les orientations stratégiques du système d’information, la description du
-système existant, les évolutions souhaitées, les solutions possibles, la description du
-système cible retenu et le plan d’action de mise en œuvre. Son suivi est assuré par le
-[plan projet] et la fiche [suivi de projet].
 
-La mise en œuvre du système d’information et sa sécurité sont définies par le [Dossier
-d’architecture].
+Le Système d’Information joue un rôle important dans la production des services de l’OIC (applications BSC, DUT, SYGESTRAN…). Il est encadré par un [schéma directeur] contenant les orientations stratégiques du système d’information, la description du système existant, les évolutions souhaitées, les solutions possibles, la description du système cible retenu et le plan d’action de mise en œuvre. Son suivi est assuré par le [plan projet] et la fiche [suivi de projet].
 
-Les dispositions en matière de Sécurité de l’information sont présentées dans la
-[Déclaration d’Applicabilité] (DdA).
+La mise en œuvre du système d’information et sa sécurité sont définies par le [Dossier d’architecture].
 
-Les dispositions en matière de continuité d’activité sont définies dans le [Plan de
-Continuité Numérique] qui s’appuie les points clés suivants :
+Les dispositions en matière de Sécurité de l’information sont présentées dans la [Déclaration d’Applicabilité] (DdA).
 
-▪ Au niveau des infrastructures : serveurs dédiés, hébergés en divers Datacentres
-internes et externes, selon la nature du service.
-▪ Au niveau des accès : gestion des droits d'accès logiques nominatifs, mots de
-passe, badges nominatifs, garantie de confidentialité...
-▪ Au niveau de la veille : assurée par les experts de l'OIC chacun dans son domaine,
-et les partenaires technologiques.
-▪ Au niveau des réseaux : Accessibilité via le réseau internet ou local aux
-applications métiers, disponibilité des accès aux applications, …
-▪ Au niveau des applications métiers : Développement d’applications spécifiques
-en propre ou en partenariat, intégrité des Bases de Données.
-▪ Au niveau du service utilisateurs : mise à disposition des utilisateurs internes et
-externes de numéros de téléphones et d’adresses courriels dédiés, cloud Office
-365.
-▪ Au niveau du pilotage : Schéma directeur, tableau de bord de pilotage-contrôle-
-surveillance, plan projet, fiche Suivi projet.
+Les dispositions en matière de continuité d’activité sont définies dans le [Plan de Continuité Numérique] qui s’appuie les points clés suivants :
+
+▪ Au niveau des infrastructures : serveurs dédiés, hébergés en divers Datacentres internes et externes, selon la nature du service.
+▪ Au niveau des accès : gestion des droits d'accès logiques nominatifs, mots de passe, badges nominatifs, garantie de confidentialité...
+▪ Au niveau de la veille : assurée par les experts de l'OIC chacun dans son domaine, et les partenaires technologiques.
+▪ Au niveau des réseaux : Accessibilité via le réseau internet ou local aux applications métiers, disponibilité des accès aux applications, …
+▪ Au niveau des applications métiers : Développement d’applications spécifiques en propre ou en partenariat, intégrité des Bases de Données.
+▪ Au niveau du service utilisateurs : mise à disposition des utilisateurs internes et externes de numéros de téléphones et d’adresses courriels dédiés, cloud Office 365.
+▪ Au niveau du pilotage : Schéma directeur, tableau de bord de pilotage-contrôle-surveillance, plan projet, fiche Suivi projet.
 
 ## 11.4 GESTION DU PORTEFEUILLE DE PROJETS
+
 11.4. GESTION DU PORTEFEUILLE DE PROJETS
-Certaines lignes d’actions du PSD donnent lieu à des projets (celles non portées par des
-activités). Chaque projet, identifié par son nom, a été confié à une équipe projet qui
-établit un [plan de projet] et en effectue le suivi [fiche de suivi projet].
 
-L’OIC a mis en place un bureau de projets [COPIL Projet], permettant d’harmoniser, de
-coordonner et de suivre l’ensemble de ces projets, sous la responsabilité d’un Conseiller
-Technique et du responsable du département Pilotage de la Stratégie et Management
-de la Performance. Aussi le processus « Études et Projets » est également chargé de
-mener des études qui aboutiront potentiellement à des projets, qui seront alors intégrés
-dans le portefeuille projet.
+Certaines lignes d’actions du PSD donnent lieu à des projets (celles non portées par des activités). Chaque projet, identifié par son nom, a été confié à une équipe projet qui établit un [plan de projet] et en effectue le suivi [fiche de suivi projet].
 
-Un état mensuel d’avancement des projets est produit et présenté en Comité de
-Direction par le Conseiller technique en charge des projets.
+L’OIC a mis en place un bureau de projets [COPIL Projet], permettant d’harmoniser, de coordonner et de suivre l’ensemble de ces projets, sous la responsabilité d’un Conseiller Technique et du responsable du département Pilotage de la Stratégie et Management de la Performance. Aussi le processus « Études et Projets » est également chargé de mener des études qui aboutiront potentiellement à des projets, qui seront alors intégrés dans le portefeuille projet.
+
+Un état mensuel d’avancement des projets est produit et présenté en Comité de Direction par le Conseiller technique en charge des projets.
 
 ## 12 SURVEILLANCE, MESURE, CONFORMITE ET AMELIORATION
+
 12.SURVEILLANCE, MESURE, CONFORMITE ET AMELIORATION
-Chaque pilote de processus a en charge la surveillance de son processus (audit
-processus, liste de contrôle système de management, revue de processus, indicateur…)
-dont la synthèse est effectuée trimestriellement en revue de processus, celle du
-quatrième trimestre consolidée servant de préalable à la revue de management. Le
-Comité de Direction est garant des moyens à mettre en œuvre et des résultats sur
-l'ensemble des processus du SMI en s'appuyant notamment sur la contribution de
-l'ensemble des pilotes et copilotes de processus.
 
-Des tests, revues techniques et surveillances spécifiques complètent ces revues : test de
-continuité d’activité, test de restauration, test de pénétration numérique, exercice
-d’évacuation, revues de droits, revue de code...
-Des audits internes (audit de contrôle interne, audit système, audit technique, audit de
-performance…) sont réalisés conformément à un programme d’audit par des auditeurs
-internes formés et font l’objet de rapports selon un modèle [rapport d’audit] répondant
-au double besoin d’audit de contrôle interne et d’audit interne de système de
-management.
+Chaque pilote de processus a en charge la surveillance de son processus (audit processus, liste de contrôle système de management, revue de processus, indicateur…) dont la synthèse est effectuée trimestriellement en revue de processus, celle du quatrième trimestre consolidée servant de préalable à la revue de management. Le Comité de Direction est garant des moyens à mettre en œuvre et des résultats sur l'ensemble des processus du SMI en s'appuyant notamment sur la contribution de l'ensemble des pilotes et copilotes de processus.
 
-Le département Audit Interne et Contrôle de Gestion a en charge la gestion budgétaire,
-le dispositif d’audit interne et le contrôle de gestion (Tableau de Bord, reporting,
-comptabilité analytique…).
+Des tests, revues techniques et surveillances spécifiques complètent ces revues : test de continuité d’activité, test de restauration, test de pénétration numérique, exercice d’évacuation, revues de droits, revue de code...
+Des audits internes (audit de contrôle interne, audit système, audit technique, audit de performance…) sont réalisés conformément à un programme d’audit par des auditeurs internes formés et font l’objet de rapports selon un modèle [rapport d’audit] répondant au double besoin d’audit de contrôle interne et d’audit interne de système de management.
 
-Le département Pilotage de la stratégie et management de la performance est chargé
-de :
-• Gérer le système de management (définition, suivi, cohérence, surveillance…), de
-la mise en place des dispositions de contrôle interne tenant compte des risques et
+Le département Audit Interne et Contrôle de Gestion a en charge la gestion budgétaire, le dispositif d’audit interne et le contrôle de gestion (Tableau de Bord, reporting, comptabilité analytique…).
 
-d’établir un tableau de bord de performance, présenté mensuellement en Comité
-de direction pour actions-décisions et du dispositif de contrôle interne (analyse de
-risques, point de contrôle interne, dispositions de maîtrises…).
-• Centraliser les dysfonctionnements-incidents – non-conformités - retours
-d'expérience – suggestions – réclamations - préoccupations relatives aux clients et
-partenaires..., de la coordination des analyses et du suivi des actions-décisions
-associées.
-• Établir l’état de conformité pour chacune des normes associées aux thématiques
-de management.
-• S’assurer du respect des usages conformément à la [Charte de management
-responsable intégrée].
+Le département Pilotage de la stratégie et management de la performance est chargé de:
+• Gérer le système de management (définition, suivi, cohérence, surveillance…), de la mise en place des dispositions de contrôle interne tenant compte des risques et d’établir un tableau de bord de performance, présenté mensuellement en Comité de direction pour actions-décisions et du dispositif de contrôle interne (analyse de risques, point de contrôle interne, dispositions de maîtrises…).
+• Centraliser les dysfonctionnements-incidents – non-conformités - retours d'expérience – suggestions – réclamations - préoccupations relatives aux clients et partenaires..., de la coordination des analyses et du suivi des actions-décisions associées.
+• Établir l’état de conformité pour chacune des normes associées aux thématiques de management.
+• S’assurer du respect des usages conformément à la [Charte de management responsable intégrée].
 
-Le département Pilotage de la stratégie et management de la performance est
-responsable, une fois par an, d’une revue de management permettant d’arbitrer sur :
+Le département Pilotage de la stratégie et management de la performance est responsable, une fois par an, d’une revue de management permettant d’arbitrer sur :
 
 ▪ Les opportunités d’amélioration du système, des processus, des offres…
-▪ Des besoins de changements à apporter au système de management (offres,
-partenaires, alignement stratégique et politiques, gouvernance, risques et
-opportunités, dispositions de maîtrise, moyens de surveillance…)
+▪ Des besoins de changements à apporter au système de management (offres, partenaires, alignement stratégique et politiques, gouvernance, risques et opportunités, dispositions de maîtrise, moyens de surveillance…)
 ▪ Les besoins en ressources en rapport avec les points ci-avant
-▪ Le bilan du système de management et son état de conformité légal,
-réglementaire et normatif.
+▪ Le bilan du système de management et son état de conformité légal, réglementaire et normatif.
 
-La revue statue et planifie les perspectives et propositions d’amélioration. Lorsque
-nécessaire, ces revues de management sont complétées lorsque nécessaire par une
-revue stratégique (analyse, décision, action conformément au Plan Stratégique de
-Développement).
+La revue statue et planifie les perspectives et propositions d’amélioration. Lorsque nécessaire, ces revues de management sont complétées lorsque nécessaire par une revue stratégique (analyse, décision, action conformément au Plan Stratégique de Développement).
 
-A l’issue de ces revue, audits, contrôles et surveillance un [Reporting de responsabilité
-sociétale] est établi se basant sur les bonnes pratiques du Global Reporting Initiative
-(GRI), composé de deux parties :
-
-• Un rappel des fondamentaux en matière d’engagement sociétal : chaîne de
-valeur, parties intéressées pertinentes, enjeux et attentes significatifs,
-responsabilités et pouvoirs, risques et contrôle interne, respects des aspects
-sociaux-santé-sécurité-bien être, politiques-engagements-ressources sociétales....
-
-• Un état de avancées de l’année écoulée en matière de responsabilité sociétale :
-montée en compétences-connaissances, actions de communication,
-investissement-achats, mécénat et actions sociétales, réduction des impacts
-opérationnels, actions sur les partenaires et fournisseurs, non-conformités, résultats
-sociaux-environnementaux et performance extra-financière,
-
+A l’issue de ces revue, audits, contrôles et surveillance un [Reporting de responsabilité sociétale] est établi se basant sur les bonnes pratiques du Global Reporting Initiative (GRI), composé de deux parties :
+• Un rappel des fondamentaux en matière d’engagement sociétal : chaîne de valeur, parties intéressées pertinentes, enjeux et attentes significatifs, responsabilités et pouvoirs, risques et contrôle interne, respects des aspects sociaux-santé-sécurité-bien être, politiques-engagements-ressources sociétales....
+• Un état de avancées de l’année écoulée en matière de responsabilité sociétale: montée en compétences-connaissances, actions de communication, investissement-achats, mécénat et actions sociétales, réduction des impacts opérationnels, actions sur les partenaires et fournisseurs, non-conformités, résultats sociaux-environnementaux et performance extra-financière,
 • Un état de conformité légale-réglementaire-environnementale-sociale-sociétale.

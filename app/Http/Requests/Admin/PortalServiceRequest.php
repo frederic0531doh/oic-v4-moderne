@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PortalServiceRequest extends FormRequest
@@ -16,33 +17,55 @@ class PortalServiceRequest extends FormRequest
      */
     public function rules(): array
     {
-        $rules = [];
+        if ($this->routeIs('admin.portal-services.image.update')) {
+            return [
+                'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            ];
+        }
 
-        foreach (['digital', 'field'] as $type) {
-            $offers = config('oic-content.portal.'.$type);
-            $ids = array_column($offers, 'id');
-            $rules[$type] = ['required', 'array:'.implode(',', $ids)];
+        $type = $this->route('type');
+        $offerId = $this->route('offer');
+        $offer = collect(config('oic-content.portal.'.$type))->firstWhere('id', $offerId);
 
-            foreach ($offers as $offer) {
-                $prefix = $type.'.'.$offer['id'];
-                $keys = ['title', 'text', 'points_text', 'cta', 'image'];
-                $rules[$prefix] = ['required', 'array:'.implode(',', $keys)];
-                $rules[$prefix.'.title'] = ['required', 'string', 'max:255'];
-                $rules[$prefix.'.text'] = ['required', 'string', 'max:3000'];
-                $rules[$prefix.'.points_text'] = ['required', 'string', 'max:2000'];
-                $rules[$prefix.'.cta'] = ['required', 'string', 'max:120'];
-                $rules[$prefix.'.image'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
+        abort_unless(is_array($offer), 404);
 
-                if ($type === 'digital') {
-                    $keys[] = 'since';
-                    $rules[$prefix] = ['required', 'array:'.implode(',', $keys)];
-                    $rules[$prefix.'.since'] = ['required', 'string', 'max:255'];
-                } else {
-                    $keys[] = 'kind';
-                    $rules[$prefix] = ['required', 'array:'.implode(',', $keys)];
-                    $rules[$prefix.'.kind'] = ['required', 'string', 'max:100'];
-                }
-            }
+        $rules = [
+            'title' => ['required', 'string', 'max:255'],
+            'text' => ['required', 'string', 'max:3000'],
+            'points_text' => ['required', 'string', 'max:2000'],
+            'cta' => ['required', 'string', 'max:120'],
+            'url' => [
+                'required',
+                'string',
+                'max:2048',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (! is_string($value)) {
+                        $fail('Indiquez une URL complète, un chemin interne ou utilisez #.');
+
+                        return;
+                    }
+
+                    if ($value === '#') {
+                        return;
+                    }
+
+                    if (str_starts_with($value, '/') && ! str_starts_with($value, '//') && ! str_contains($value, '\\')) {
+                        return;
+                    }
+
+                    $scheme = parse_url($value, PHP_URL_SCHEME);
+
+                    if (! filter_var($value, FILTER_VALIDATE_URL) || ! in_array($scheme, ['http', 'https'], true)) {
+                        $fail('Indiquez une URL http:// ou https://, un chemin interne commençant par /, ou utilisez #.');
+                    }
+                },
+            ],
+        ];
+
+        if ($type === 'digital') {
+            $rules['since'] = ['required', 'string', 'max:255'];
+        } else {
+            $rules['kind'] = ['required', 'string', 'max:100'];
         }
 
         return $rules;

@@ -41,7 +41,12 @@ Route::prefix('admin')->name('admin.')->middleware('locale.default:fr')->group(f
         Route::resource('seminaires', SeminarController::class)->except('show')->parameters(['seminaires' => 'seminar'])->names('seminars');
 
         Route::get('portail-chargeurs', [PortalServiceController::class, 'edit'])->name('portal-services.edit');
-        Route::put('portail-chargeurs', [PortalServiceController::class, 'update'])->name('portal-services.update');
+        Route::put('portail-chargeurs/{type}/{offer}', [PortalServiceController::class, 'update'])
+            ->where('type', 'digital|field')
+            ->name('portal-services.update');
+        Route::put('portail-chargeurs/{type}/{offer}/image', [PortalServiceController::class, 'updateImage'])
+            ->where('type', 'digital|field')
+            ->name('portal-services.image.update');
 
         Route::get('demandes', [SubmissionController::class, 'index'])->name('submissions.index');
         Route::get('demandes/{submission:reference}', [SubmissionController::class, 'show'])->name('submissions.show');

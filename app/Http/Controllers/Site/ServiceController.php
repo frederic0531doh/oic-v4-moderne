@@ -17,16 +17,28 @@ class ServiceController extends Controller
     public function portal(): View
     {
         $content = PortalServiceContent::content();
+        $siteHost = parse_url(url('/'), PHP_URL_HOST);
 
-        $digital = collect($content['digital'])->map(fn (array $offer) => [
-            ...$offer,
-            'href' => config('oic.platforms.'.$offer['platform'], '#'),
-        ])->all();
+        $digital = collect($content['digital'])->map(function (array $offer) use ($siteHost): array {
+            $href = $offer['url'] ?? config('oic.platforms.'.$offer['platform'], '#');
 
-        $field = collect($content['field'])->map(fn (array $offer) => [
-            ...$offer,
-            'href' => route($offer['route']),
-        ])->all();
+            return [
+                ...$offer,
+                'href' => $href,
+                'isExternal' => $href !== '#' && parse_url($href, PHP_URL_HOST) !== $siteHost,
+            ];
+        })->all();
+
+        $field = collect($content['field'])->map(function (array $offer) use ($siteHost): array {
+            $href = $offer['url'] ?? route($offer['route']);
+            $hrefHost = parse_url($href, PHP_URL_HOST);
+
+            return [
+                ...$offer,
+                'href' => $href,
+                'isExternal' => $href !== '#' && $hrefHost !== null && $hrefHost !== $siteHost,
+            ];
+        })->all();
 
         return view('pages.services.portal', [
             'active' => self::ACTIVE,

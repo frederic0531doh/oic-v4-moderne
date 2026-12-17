@@ -15,7 +15,6 @@
         :crumb="__('À propos')"
         :title="__('Partenaires & Institutions')"
         :lead="__('L’OIC agit avec les ports, les administrations, le patronat et les organisations de transporteurs pour fluidifier la chaîne logistique ivoirienne.')"
-        :image="asset('images/oic/photos/abidjan-multimodal.jpg')"
     />
 
     <section style="padding: 72px 24px;">

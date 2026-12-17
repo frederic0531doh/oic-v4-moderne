@@ -7,57 +7,66 @@
 @endsection
 
 @section('content')
-<form method="POST" action="{{ route('admin.portal-services.update') }}" enctype="multipart/form-data">
-    @csrf
-    @method('PUT')
+@if ($errors->any())
+    <div class="alert alert-danger" role="alert">
+        <p class="mb-1">Cette offre n’a pas été enregistrée. Corrigez les erreurs suivantes :</p>
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
-    @if ($errors->any())
-        <div class="alert alert-danger" role="alert">
-            <p class="mb-1">Les modifications ne sont pas enregistrées. Corrigez les erreurs suivantes :</p>
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+<p class="text-body-secondary">Chaque offre s’enregistre séparément. Vous pouvez remplacer une seule image sans modifier les autres services.</p>
 
-    @foreach (['digital' => ['title' => 'Offres numériques', 'offers' => $digital], 'field' => ['title' => 'Offres de terrain', 'offers' => $field]] as $type => $section)
-        <h2 class="h4 mt-4 mb-3">{{ $section['title'] }}</h2>
-        @foreach ($section['offers'] as $offer)
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h3 class="card-title h6 mb-0">{{ $offer['title'] }}</h3>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-lg-8">
+@foreach (['digital' => ['title' => 'Offres numériques', 'offers' => $digital], 'field' => ['title' => 'Offres de terrain', 'offers' => $field]] as $type => $section)
+    <h2 class="h4 mt-4 mb-3">{{ $section['title'] }}</h2>
+    @foreach ($section['offers'] as $offer)
+        @php($pointsText = implode("\n", $offer['points']))
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title h6 mb-0">{{ $offer['title'] }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <form method="POST" action="{{ route('admin.portal-services.update', ['type' => $type, 'offer' => $offer['id']]) }}">
+                            @csrf
+                            @method('PUT')
                             <div class="row">
                                 @if ($type === 'digital')
-                                    <x-admin.field class="col-md-6" label="Sigle" name="digital[{{ $offer['id'] }}][sigle]" :value="$offer['sigle']" :disabled="true" />
-                                    <x-admin.field class="col-md-6" label="Repère" name="digital[{{ $offer['id'] }}][since]" :value="$offer['since']" :required="true" />
+                                    <x-admin.field class="col-md-6" label="Sigle" name="sigle" :value="$offer['sigle']" :disabled="true" />
+                                    <x-admin.field class="col-md-6" label="Repère" name="since" :value="$offer['since']" :required="true" />
                                 @else
-                                    <x-admin.field class="col-md-6" label="Type de service" name="field[{{ $offer['id'] }}][kind]" :value="$offer['kind']" :required="true" />
+                                    <x-admin.field class="col-md-6" label="Type de service" name="kind" :value="$offer['kind']" :required="true" />
                                 @endif
-                                <x-admin.field class="{{ $type === 'digital' ? 'col-12' : 'col-md-6' }}" label="Intitulé" name="{{ $type }}[{{ $offer['id'] }}][title]" :value="$offer['title']" :required="true" />
+                                <x-admin.field class="{{ $type === 'digital' ? 'col-12' : 'col-md-6' }}" label="Intitulé" name="title" :value="$offer['title']" :required="true" />
                             </div>
-                            <x-admin.field label="Description" name="{{ $type }}[{{ $offer['id'] }}][text]" as="textarea" :rows="3" :value="$offer['text']" :required="true" />
-                            <x-admin.field label="Points clés" name="{{ $type }}[{{ $offer['id'] }}][points_text]" as="textarea" :rows="3" :value="implode("\n", $offer['points'])" help="Un point par ligne." :required="true" />
-                            <x-admin.field label="Texte du bouton" name="{{ $type }}[{{ $offer['id'] }}][cta]" :value="$offer['cta']" :required="true" />
-                        </div>
-                        <div class="col-lg-4">
-                            <img src="{{ asset($offer['image']) }}" alt="" class="img-fluid rounded mb-2" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
-                            <x-admin.field label="Remplacer l’image" name="{{ $type }}[{{ $offer['id'] }}][image]" type="file" accept="image/jpeg,image/png,image/webp" help="JPG, PNG ou WebP, 2 Mo maximum. Laissez vide pour garder l’image actuelle." />
-                        </div>
+                            <x-admin.field label="Description" name="text" as="textarea" :rows="3" :value="$offer['text']" :required="true" />
+                            <x-admin.field label="Points clés" name="points_text" as="textarea" :rows="3" :value="$pointsText" help="Un point par ligne." :required="true" />
+                            <x-admin.field label="Texte du bouton" name="cta" :value="$offer['cta']" :required="true" />
+                            <x-admin.field label="Lien du bouton" name="url" :value="$offer['url']" help="URL http:// ou https://, chemin interne commençant par /, ou # pour désactiver le lien." :required="true" />
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-outline-primary"><i class="bi bi-check-lg me-1"></i>Enregistrer les textes et le lien</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-4">
+                        <img src="{{ asset($offer['image']) }}" alt="" class="img-fluid rounded mb-2" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
+                        <form method="POST" action="{{ route('admin.portal-services.image.update', ['type' => $type, 'offer' => $offer['id']]) }}" enctype="multipart/form-data">
+                            @csrf
+                            @method('PUT')
+                            <x-admin.field label="Nouvelle image" name="image" type="file" accept="image/jpeg,image/png,image/webp" help="JPG, PNG ou WebP, 2 Mo maximum." :required="true" />
+                            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-image me-1"></i>Enregistrer uniquement cette image</button>
+                        </form>
                     </div>
                 </div>
             </div>
-        @endforeach
+            <div class="card-footer text-end">
+                <a href="{{ route('services.portal') }}" target="_blank" rel="noopener">Voir le portail</a>
+            </div>
+        </div>
     @endforeach
-
-    <div class="d-flex justify-content-end gap-2 mb-4">
-        <a href="{{ route('services.portal') }}" class="btn btn-outline-secondary" target="_blank" rel="noopener">Voir le portail</a>
-        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Enregistrer les modifications</button>
-    </div>
-</form>
+@endforeach
 @endsection

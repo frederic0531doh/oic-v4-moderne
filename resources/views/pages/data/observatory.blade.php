@@ -15,7 +15,6 @@
         :crumb="__('Données & Statistiques')"
         :title="__('Observatoire logistique')"
         :lead="__('Une plateforme unique d’information sur la chaîne logistique ivoirienne, pour éclairer les décisions de l’ensemble des acteurs.')"
-        :image="asset('images/oic/photos/convoi-savane.jpg')"
     />
 
     <section style="padding: 64px 24px;">

@@ -13,9 +13,8 @@
 <div class="svc" style="font-family: var(--font-body); color: var(--ink); background: var(--surface);">
     <x-oic.page-head
         :crumb="__('Services')"
-        :title="__('Portail Chargeurs')"
+        :title="__('Portail des chargeurs')"
         :lead="__('Toutes les offres de l’OIC pour les chargeurs : plateformes numériques accessibles 24h/7 et services de terrain dans les zones portuaires et sur les corridors.')"
-        :image="asset('images/oic/photos/parc-stationnement-camions.jpg')"
     />
 
     <section style="padding: 56px 24px 80px;">
@@ -34,9 +33,6 @@
             <div id="pc-panel-num" role="tabpanel" aria-labelledby="pc-tab-num" x-show="tab === 'num'">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 24px;">
                 @foreach ($digital as $o)
-                    @php
-                        $isExternal = $o['href'] !== '#';
-                    @endphp
                     <article style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 14px; background: var(--surface);">
                         <img class="portal-offer-image" src="{{ asset($o['image']) }}" alt="{{ $o['title'] }}" loading="lazy">
                         <div style="display: flex; gap: 16px; align-items: center;">
@@ -51,7 +47,7 @@
                         </ul>
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto;">
                             {{-- Plateforme externe : URL dans config('oic.platforms') (« # » tant que l'OIC ne l'a pas fournie). --}}
-                            <a href="{{ $o['href'] }}" @if ($isExternal) target="_blank" rel="noopener" @endif class="oic-btn oic-btn--primary oic-btn--sm button">{{ $o['cta'] }} <span aria-hidden="true">↗</span>@if ($isExternal)<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
+                            <a href="{{ $o['href'] }}" @if ($o['isExternal']) target="_blank" rel="noopener" @endif class="oic-btn oic-btn--primary oic-btn--sm button">{{ $o['cta'] }} <span aria-hidden="true">↗</span>@if ($o['isExternal'])<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
                             <a href="{{ route('resources.faq') }}" class="oic-btn oic-btn--ghost oic-btn--sm button">{{ __('Guide et procédure') }}<span class="oic-sr"> : {{ $o['title'] }}</span></a>
                         </div>
                     </article>
@@ -72,7 +68,7 @@
                                 <li>{{ $p }}</li>
                             @endforeach
                         </ul>
-                        <a href="{{ $o['href'] }}" class="button" style="margin-top: auto; color: var(--bleu); text-decoration: none;">{{ $o['cta'] }}<span class="oic-sr"> : {{ $o['title'] }}</span> <span aria-hidden="true">→</span></a>
+                        <a href="{{ $o['href'] }}" @if ($o['isExternal']) target="_blank" rel="noopener" @endif class="button" style="margin-top: auto; color: var(--bleu); text-decoration: none;">{{ $o['cta'] }}<span class="oic-sr"> : {{ $o['title'] }}</span> <span aria-hidden="true">→</span>@if ($o['isExternal'])<span class="oic-sr"> {{ __('oic.common.new_tab') }}</span>@endif</a>
                     </article>
                 @endforeach
             </div>

@@ -19,7 +19,6 @@
         :crumb="__('Services')"
         :title="__('Séminaires & formations')"
         :lead="__('L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.')"
-        :image="asset('images/oic/photos/seminaire-formation.jpg')"
     />
 
     <section style="padding: 64px 24px 0;">

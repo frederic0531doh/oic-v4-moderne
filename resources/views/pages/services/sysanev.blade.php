@@ -22,7 +22,6 @@
         :crumb="__('Services')"
         :title="__('SYSANEV')"
         :lead="__('Le Système d’Analyse et d’Évaluation des Opérations d’Importation : un outil moderne d’aide à la décision pour maîtriser et anticiper le coût de vos importations.')"
-        :image="asset('images/oic/photos/port-grue.jpg')"
     />
 
     <section style="padding: 64px 24px;">

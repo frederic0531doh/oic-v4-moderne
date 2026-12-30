@@ -15,7 +15,6 @@
         :crumb="__('À propos')"
         :title="__('Valeurs & Engagements')"
         :lead="__('Sept valeurs cadrent l’action commune. L’OIC est certifié ISO 9001 et ISO 27001 par AFNOR Certification, au sein d’un système de management intégré.')"
-        :image="asset('images/oic/photos/logistique-durable.jpg')"
     />
 
     <section style="padding: 72px 24px;">

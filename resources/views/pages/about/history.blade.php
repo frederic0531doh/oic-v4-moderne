@@ -16,7 +16,6 @@
         :crumb="__('À propos')"
         :title="__('Histoire & Chiffres clés')"
         :lead="__('Plus de 55 ans au service des opérateurs économiques de la chaîne des transports, du Conseil Ivoirien des Chargeurs de 1969 à SYSANEV en 2026.')"
-        :image="asset('images/oic/photos/port-abidjan.jpg')"
     />
 
     <section style="padding: 72px 24px 0;">

@@ -14,7 +14,6 @@
         :crumb="__('À propos')"
         :title="__('Missions & Vision')"
         :lead="__('Premier conseil des chargeurs créé en Afrique au sud du Sahara, l’OIC représente et défend les intérêts des importateurs et exportateurs, utilisateurs des services de transport.')"
-        :image="asset('images/oic/photos/corridor-rail-route.jpg')"
     />
 
     <section style="padding: 72px 24px;">

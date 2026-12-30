@@ -77,15 +77,16 @@ it('allows administrators to edit portal services and replace their images', fun
 
     Storage::disk('public')->assertExists(substr($bscImage, strlen('storage/')));
 
-    $this->get(route('services.portal'))
+    $response = $this->get(route('services.portal'))
         ->assertOk()
         ->assertSee('BSC actualisé')
         ->assertSee('Description actualisée du BSC.')
         ->assertSee('Premier avantage')
         ->assertSee(asset($bscImage), false)
         ->assertSee('Transit actualisé')
-        ->assertSee('href="https://bsc.example.test/portail"', false)
-        ->assertSee('href="https://transit.example.test/service" target="_blank"', false);
+        ->assertSee('href="https://bsc.example.test/portail"', false);
+
+    expect($response->getContent())->toMatch('#href="https://transit\.example\.test/service"\s+target="_blank"#');
 });
 
 it('validates required service content and keeps the configured portal unchanged', function () {

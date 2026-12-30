@@ -87,6 +87,11 @@
 
                     <li class="nav-header">CONTENUS DU SITE</li>
                     <li class="nav-item">
+                        <a href="{{ route('admin.home-slides.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.home-slides.*')])>
+                            <i class="nav-icon bi bi-images"></i><p>Slide de l’accueil</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('admin.articles.index') }}" @class(['nav-link', 'active' => request()->routeIs('admin.articles.*')])>
                             <i class="nav-icon bi bi-newspaper"></i><p>Actualités</p>
                         </a>

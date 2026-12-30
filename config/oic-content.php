@@ -17,79 +17,8 @@ return [
     // AccueilModerne.dc.html
     'home' => [
 
-        // Bandeau plein écran : 8 diapositives. D'abord l'actualité SYSANEV à San Pedro (article repris de l'AIP,
-        // database/seeders/data/actualites-ajoutees.php), puis une par offre de l'OIC (SYSANEV, DUT, BSC, Bourse de Fret,
-        // parcs de stationnement, services logistiques, séminaires de formation) ; textes repris du Portail Chargeurs
-        // (« portal » ci-dessous) et de la page Séminaires & formations.
-        // :delegations et :antennas restent disponibles dans « subtitle » (chiffres du réseau, HomeController).
-        'slides' => [
-            [
-                'image' => 'images/oic/photos/sysanev-sensibilisation-san-pedro.jpg',
-                'eyebrow' => 'Actualité · San Pedro',
-                'title' => 'Le SYSANEV présenté aux opérateurs économiques de San Pedro',
-                'subtitle' => 'L’OIC a présenté sa plateforme d’anticipation des coûts et des risques d’importation aux acteurs privés et publics de San Pedro.',
-                'cta' => 'Lire l’article',
-                'route' => 'news.show',
-                'params' => ['slug' => 'sysanev-presente-aux-operateurs-economiques-de-san-pedro'],
-            ],
-            [
-                'image' => 'images/oic/photos/sysanev-donnees.jpg',
-                'eyebrow' => 'Nouveau · SYSANEV',
-                'title' => 'Anticipez et maîtrisez le coût de vos importations',
-                'subtitle' => 'Système d’Analyse et d’Évaluation des Opérations d’Importation.',
-                'cta' => 'Découvrir SYSANEV',
-                'route' => 'services.sysanev',
-            ],
-            [
-                'image' => 'images/oic/photos/dut-camion-conteneur.jpg',
-                'eyebrow' => 'DUT',
-                'title' => 'Document Unique de Transport',
-                'subtitle' => 'Suivi du transport routier de marchandises, en vigueur depuis 2018.',
-                'cta' => 'Éditer un DUT',
-                'route' => 'services.portal',
-            ],
-            [
-                'image' => 'images/oic/photos/port-grue.jpg',
-                'eyebrow' => 'BSC',
-                'title' => 'Bordereau de Suivi des Cargaisons',
-                'subtitle' => 'Traçabilité des marchandises à l’import et à l’export, arrimée au GUCE.',
-                'cta' => 'Accéder au BSC',
-                'route' => 'services.portal',
-            ],
-            [
-                'image' => 'images/oic/photos/convoi-savane.jpg',
-                'eyebrow' => 'Bourse de Fret',
-                'title' => 'Chargeurs et transporteurs routiers, mis en relation',
-                'subtitle' => 'Trouvez un transporteur ou du fret en quelques clics.',
-                'cta' => 'Portail Chargeurs',
-                'route' => 'services.portal',
-            ],
-            [
-                'image' => 'images/oic/photos/parc-stationnement-camions.jpg',
-                'eyebrow' => 'Parcs de stationnement',
-                'title' => 'Parcs de stationnement des camions',
-                'subtitle' => 'Dans les zones portuaires d’Abidjan et de San Pedro, ils fluidifient les axes routiers et offrent des espaces de repos aux équipages.',
-                'cta' => 'Voir sur la carte',
-                'route' => 'contact.map',
-            ],
-            [
-                'image' => 'images/oic/photos/abidjan-multimodal.jpg',
-                'eyebrow' => 'Services logistiques',
-                'title' => 'Aux côtés des chargeurs sur toute la chaîne des transports',
-                'subtitle' => 'Entrepôt réel sous douane, transit, escorte et géolocalisation des convois.',
-                'cta' => 'Découvrir nos services',
-                'route' => 'services.portal',
-            ],
-            [
-                // Même photo que l'en-tête de la page Séminaires & formations.
-                'image' => 'images/oic/photos/seminaire-formation.jpg',
-                'eyebrow' => 'Séminaires & formations',
-                'title' => 'Séminaires de formation',
-                'subtitle' => 'L’OIC encadre les chargeurs et renforce leurs capacités par la formation continue, des ateliers et des colloques sur le commerce international, la logistique et le management.',
-                'cta' => 'Voir le calendrier',
-                'route' => 'services.seminars',
-            ],
-        ],
+        // Bandeau plein écran : diapositives gérées dans l'administration (App\Models\HomeSlide),
+        // contenu initial dans database/seeders/data/diapositives-accueil.php.
 
         // Carte « Suivi express » (tableau « trackDefs »).
         'tracks' => [

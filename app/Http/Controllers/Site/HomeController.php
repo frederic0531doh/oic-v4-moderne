@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\HomeSlide;
+use App\Support\Localization;
 use App\Support\OicDirectory;
 use App\Support\OicNews;
 use Illuminate\Contracts\View\View;
 
 /**
- * Accueil moderne (AccueilModerne.dc.html). Contenus : config/oic-content.php (« home »), actualités placées
+ * Accueil moderne (AccueilModerne.dc.html). Contenus : config/oic-content.php (« home »), diapositives du
+ * bandeau gérées dans l'administration (HomeSlide), actualités placées
  * sur l'accueil dans l'administration (OicNews::home()) et chiffres du réseau calculés à partir des
  * implantations publiées (OicDirectory::counts()).
  */
@@ -23,12 +26,21 @@ class HomeController extends Controller
 
         $link = fn (array $item): string => route($item['route'], $item['params'] ?? []);
 
-        $slides = collect($content['slides'])->map(fn (array $slide) => [
-            ...$slide,
-            'subtitle' => strtr($slide['subtitle'], $figures),
-            'image' => asset($slide['image']),
-            'href' => $link($slide),
-        ])->all();
+        $slides = HomeSlide::query()->published()->ordered()->get()->map(function (HomeSlide $slide) use ($figures): array {
+            $pdf = $slide->noticePath('file');
+            $poster = $slide->noticePath('image');
+
+            return [
+                'eyebrow' => $slide->translated('eyebrow'),
+                'title' => $slide->translated('title'),
+                'subtitle' => strtr($slide->translated('subtitle'), $figures),
+                'cta' => $slide->translated('cta'),
+                'image' => asset($slide->image),
+                'href' => $pdf ? asset($pdf) : Localization::localizeUrl($slide->url ?? '#'),
+                'new_tab' => $pdf !== null || preg_match('#^https?://#i', (string) $slide->url) === 1,
+                'poster' => $poster ? asset($poster) : null,
+            ];
+        })->all();
 
         $services = collect($content['services'])->map(fn (array $service) => [
             ...$service,

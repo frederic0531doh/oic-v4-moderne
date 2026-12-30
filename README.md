@@ -273,10 +273,10 @@ Ne relancez **pas** `php artisan db:seed` lors d'une mise à jour. Le contenu aj
 
 | Contenu | Emplacement |
 | --- | --- |
-| Actualités, implantations, séminaires, demandes reçues | Administration (`/admin`) |
+| Slide de l'accueil, actualités, implantations, séminaires, demandes reçues | Administration (`/admin`) |
 | Contenu initial de la base (première installation) | `database/seeders/data/contenus-initiaux.php` |
 | Actualités ajoutées après la mise en ligne | `database/seeders/data/actualites-ajoutees.php` (+ une migration qui les insère en production) |
-| Textes des pages, diaporama de l'accueil | `config/oic-content.php` |
+| Textes des pages | `config/oic-content.php` |
 | Coordonnées du siège, plateformes externes, chatbot | `config/oic.php` et `.env` |
 | Traductions anglaises | `lang/en.json` (la clé est le texte français) |
 | Documents de l'assistant virtuel | `resources/chatbot/documents/` |

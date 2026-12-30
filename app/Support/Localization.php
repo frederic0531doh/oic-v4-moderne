@@ -213,6 +213,34 @@ class Localization
         return self::urlFor($locale, $route, $request);
     }
 
+    /**
+     * Lien saisi dans l'administration : un chemin interne du site s'ouvre dans la langue courante
+     * (« /contact » → /en/contact) ; fichiers et URL complètes restent inchangés.
+     */
+    public static function localizeUrl(string $url): string
+    {
+        if (! str_starts_with($url, '/')) {
+            return $url;
+        }
+
+        [$path, $fragment] = [...explode('#', $url, 2), null];
+        $request = Request::create(app('url')->to($path));
+
+        try {
+            $route = app('router')->getRoutes()->match($request);
+        } catch (HttpException) {
+            return url($url);
+        }
+
+        $locale = app()->getLocale();
+
+        if (self::isDefault() || ! app('router')->has(self::routeName((string) $route->getName(), $locale))) {
+            return url($url);
+        }
+
+        return self::urlFor($locale, $route, $request).($fragment === null ? '' : '#'.$fragment);
+    }
+
     private static function urlFor(string $locale, ?Route $route, Request $request): string
     {
         $routes = app('router')->getRoutes();

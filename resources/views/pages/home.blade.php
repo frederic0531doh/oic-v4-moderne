@@ -1,6 +1,7 @@
 {{--
     Accueil — version moderne. Source : docs/oic/maquette/AccueilModerne.dc.html.
-    Styles : resources/css/oic/pages/accueil.css. Contenus : config/oic-content.php (« home »), via HomeController.
+    Styles : resources/css/oic/pages/accueil.css. Contenus : config/oic-content.php (« home ») et
+    diapositives de l'administration (HomeSlide), via HomeController.
 
     Sans JavaScript, la page est complète : première diapositive affichée, sous-menus au survol / focus (CSS),
     menu mobile en <details>, compteurs à leur valeur finale. Les comportements (diaporama, onglets du suivi,
@@ -176,7 +177,9 @@
                                     style="margin: 20px 0 0; font-size: 20px; line-height: 30px; color: #D5DEEA; max-width: 56ch">
                                     {{ $s['subtitle'] }}</p>
                                 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-                                    <a href="{{ $s['href'] }}" class="mx-btn mx-btn--accent">{{ $s['cta'] }}
+                                    <a href="{{ $s['href'] }}" class="mx-btn mx-btn--accent"
+                                        @if ($s['new_tab']) target="_blank" rel="noopener" @endif>{{ $s['cta'] }}
+                                        @if ($s['new_tab'])<span class="oic-sr">{{ __('oic.common.new_tab') }}</span>@endif
                                         {!! $arrow !!}</a>
                                     <a href="{{ route('about.missions') }}"
                                         class="mx-btn mx-btn--glass">{{ __('Découvrir l\'OIC') }}</a>
@@ -199,6 +202,14 @@
                                 x-text="String(slide + 1).padStart(2, '0')">01</span> / {{ $slideCount }}</span>
                     </div>
                 </div>
+                {{-- Affiche d'un avis officiel : doublon visuel du bouton, donc hors navigation clavier et lecteurs d'écran. --}}
+                @foreach ($slides as $k => $s)
+                    @if ($s['poster'])
+                        <a href="{{ $s['href'] }}" @if ($s['new_tab']) target="_blank" rel="noopener" @endif tabindex="-1" aria-hidden="true"
+                            @class(['mx-notice', 'on' => $k === 0]) :class="{ on: slide === {{ $k }} }"><img
+                                src="{{ $s['poster'] }}" alt=""></a>
+                    @endif
+                @endforeach
             </div>
         </header>
 

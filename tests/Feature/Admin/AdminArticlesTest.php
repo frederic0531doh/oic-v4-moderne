@@ -157,7 +157,7 @@ it('lists the AIP article on the Man shippers committee with its source as canon
         ->assertSeeInOrder(['Djè Bi Irié Wilson', 'Source :', 'Agence Ivoirienne de Presse (AIP)']);
 });
 
-it('opens the home slider with the AIP article, in French and in English', function () {
+it('shows the AIP article in the home slider, before the services, in French and in English', function () {
     $this->get(route('home'))
         ->assertSeeInOrder([
             'images/oic/photos/sysanev-sensibilisation-san-pedro.jpg',
@@ -166,7 +166,7 @@ it('opens the home slider with the AIP article, in French and in English', funct
             'href="'.route('news.show', 'sysanev-presente-aux-operateurs-economiques-de-san-pedro').'"',
             'Anticipez et maîtrisez le coût de vos importations',
         ], false)
-        ->assertSee('01</span> / 08', false);
+        ->assertSee('01</span> / 09', false);
 
     $this->get('/en')->assertSee('SYSANEV presented to economic operators in San Pedro');
 });
